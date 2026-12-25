@@ -1,3 +1,5 @@
+import type { Tech } from "./tech";
+
 export type ProjectLink = { label: string; url: string };
 
 export type ProjectStatus = "live" | "in progress";
@@ -10,7 +12,7 @@ export type Project = {
   status: ProjectStatus;
   summary: string;
   description: string;
-  stack: string[];
+  stack: Tech[];
   links?: ProjectLink[];
   image?: string;
   tint: string;
@@ -27,8 +29,8 @@ export const projects: Project[] = [
     summary:
       "a household budget that shows what's safe to spend after every bill and goal.",
     description:
-      "A household finance app built around one loop: plan the month, see what's safe to spend after every expense and savings commitment, and track plan against actual as the month goes. Households have owners and members, and it installs as a PWA.",
-    stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query"],
+      "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA. Next up is an assistant for questions about your spending: Claude decides what to look up, and the database does the adding.",
+    stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
       { label: "Live", url: "https://finance-app-wluh-eight.vercel.app" },
     ],
@@ -43,8 +45,15 @@ export const projects: Project[] = [
     status: "in progress",
     summary: "rent and metered water billing for a small rental property.",
     description:
-      "A management system for a small rental property: billing cycles for rent and metered water, payments made outside the app and confirmed by staff, and email reminders, with admin, staff and tenant logins. Still in progress, so the code stays private.",
-    stack: ["Next.js", "NestJS", "Supabase", "Resend"],
+      "A management system for a small rental property. Rent is billed on each tenant's own rent day; water is billed for every unit at once, from sub-meter readings and the water district's bill. Tenants pay in cash or by transfer and report it, staff confirm it, and reminders go out by email and in the app. The owner, staff and tenants each get their own portal. Still in progress, so the code stays private.",
+    stack: [
+      "Next.js",
+      "NestJS",
+      "Supabase",
+      "Drizzle",
+      "TanStack Query",
+      "Resend",
+    ],
     tint: "#1e3a8a",
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },
   },

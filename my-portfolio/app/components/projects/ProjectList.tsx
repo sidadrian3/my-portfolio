@@ -50,7 +50,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
       <ul
         ref={listRef}
         data-reveal={phase}
-        className="ruled"
+        className="tiles space-y-3"
         onKeyDown={onKeyDown}
         onPointerLeave={() => setHoverSlug(null)}
       >
@@ -63,7 +63,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             <li
               key={project.slug}
               data-slug={project.slug}
-              className="pr-row"
+              className="pr-row overflow-hidden rounded-2xl bg-surface"
               style={
                 {
                   "--i": index,
@@ -99,7 +99,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                 }`}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <div className="flex flex-col gap-4 pb-5 pt-1 sm:flex-row">
+                  <div className="flex flex-col gap-4 px-4 pb-5 pt-3 sm:flex-row sm:px-5">
                     <div className="w-full shrink-0 sm:w-[150px]">
                       <ProjectPoster project={project} framed />
                     </div>

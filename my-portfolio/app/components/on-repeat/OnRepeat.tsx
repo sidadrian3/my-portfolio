@@ -133,7 +133,7 @@ export function OnRepeat() {
       <div
         role="group"
         aria-label="Track list"
-        className="mt-8 flex min-h-10 flex-wrap items-center gap-x-5"
+        className="mt-5 flex min-h-10 flex-wrap items-center gap-x-5"
       >
         {recentSettled &&
           visibleTabs.map((tab) => (

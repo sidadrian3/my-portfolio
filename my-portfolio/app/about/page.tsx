@@ -46,7 +46,7 @@ function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
                   }`}
                 />
               </span>
-              <div className="tl-text pb-7 transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+              <div className="tl-text pb-7 group-last:pb-0 transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                 <p className="text-[15px] font-medium text-ink">{entry.org}</p>
                 <p className="text-[15px] text-mute transition-colors duration-200 group-hover:text-ink/85">
                   {entry.role}
@@ -70,16 +70,18 @@ export default function About() {
   return (
     <div className="flex w-full flex-col">
       <PageHeader title="about">the longer version.</PageHeader>
-      <Section label="Snapshots" stacked className="text-center">
-        <PhotoFan photos={photos} />
+      <Section label="Snapshots">
+        <div className="text-center">
+          <PhotoFan photos={photos} />
+        </div>
       </Section>
-      <Section label="Experience" stacked className="[animation:none]">
+      <Section label="Experience" className="[animation:none]">
         <TimelineRail entries={experience} />
       </Section>
-      <Section label="Education" stacked className="[animation:none]">
+      <Section label="Education" className="[animation:none]">
         <TimelineRail entries={education} />
       </Section>
-      <Section label="Off the clock" stacked>
+      <Section label="Off the clock">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {hobbies.map((hobby) => (
             <div key={hobby.title}>

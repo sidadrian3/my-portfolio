@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { metaData } from "./config";
+import { metaData, socialLinks } from "./config";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
 import { Section } from "./components/Section";
@@ -27,7 +27,20 @@ export default function Page() {
         <ProjectList projects={projects} />
       </Section>
 
-      <Section label="Shipping" stacked className="[animation:none]">
+      <Section
+        label="Shipping"
+        className="[animation:none]"
+        aside={
+          <a
+            href={socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline"
+          >
+            github ↗
+          </a>
+        }
+      >
         <Suspense fallback={<ContributionGraphSkeleton />}>
           <ContributionGraph login="sidadrian3" />
         </Suspense>

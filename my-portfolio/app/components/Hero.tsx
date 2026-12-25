@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <header className="pt-8 pb-4 sm:pt-12">
+    <header className="pt-8 pb-1 sm:pb-2 sm:pt-12">
       <Image
         src="/myprofile.jpg"
         alt="Sid Adrian Digamon"

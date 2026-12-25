@@ -13,14 +13,14 @@ export default function Photos() {
     <div className="flex w-full flex-col">
       <PageHeader title="photos">bits of the last few years.</PageHeader>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {photos.map((photo) => (
+        {photos.map((photo, index) => (
           <figure key={photo.src}>
             <Image
               src={photo.src}
               alt={photo.alt}
               width={600}
               height={600}
-              priority
+              priority={index < 6}
               sizes="(min-width: 640px) 33vw, 50vw"
               className="aspect-square w-full rounded-[4px] object-cover"
             />

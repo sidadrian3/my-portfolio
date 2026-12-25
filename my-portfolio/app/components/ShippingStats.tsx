@@ -71,7 +71,7 @@ function StatButton({ stat, index, phase, active, pressed, onPreview, onToggle }
       aria-pressed={pressed}
       aria-label={`${stat.label}, ${formatNumber(stat.value)}${stat.unit}, highlight on graph`}
       style={{ "--i": index } as React.CSSProperties}
-      className={`ship-stat min-h-10 rounded-[4px] py-1 text-left outline-none transition-opacity duration-200 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
+      className={`ship-stat min-h-10 rounded-[4px] py-1 text-left outline-none transition-opacity duration-200 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
         dimmed ? "opacity-45" : ""
       }`}
       onPointerEnter={() => onPreview(stat.key)}

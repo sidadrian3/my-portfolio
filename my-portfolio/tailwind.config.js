@@ -14,6 +14,7 @@ module.exports = {
         faint: token("faint"),
         line: token("line"),
         hi: token("hi"),
+        surface: token("surface"),
         "accent-now": token("accent-now"),
         contrib: {
           0: token("contrib-0"),

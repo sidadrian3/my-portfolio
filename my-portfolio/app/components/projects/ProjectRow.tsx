@@ -34,7 +34,7 @@ export function ProjectRow({
       data-peek-row
       aria-expanded={isOpen}
       aria-controls={drawerId}
-      className="pr-row-button press flex w-full items-baseline gap-4 py-3.5 text-left"
+      className="pr-row-button press rounded-2xl focus-visible:outline-offset-[-2px] flex w-full items-baseline gap-4 px-4 py-4 text-left sm:px-5"
       ref={buttonRef}
       onClick={onToggle}
       onPointerEnter={(event) => {
@@ -53,12 +53,12 @@ export function ProjectRow({
           </span>
         </span>
         <span className="pr-mask mt-0.5 block">
-          <span className="pr-summary block text-[15px] text-mute">
+          <span className="pr-summary block text-pretty text-[15px] text-mute">
             {project.summary}
           </span>
         </span>
       </span>
-      <span className="ruled-arrow text-faint" aria-hidden="true">
+      <span className="tile-arrow text-faint" aria-hidden="true">
         {isOpen ? "↑" : "↓"}
       </span>
       <span className="pr-meta flex items-baseline gap-3 text-[13px] tabular-nums text-faint">

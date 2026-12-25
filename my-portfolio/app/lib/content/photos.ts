@@ -23,4 +23,49 @@ export const photos: Photo[] = [
     alt: "A crowded group selfie in a computer lab, with students smiling and giving thumbs up in front of rows of monitors",
     caption,
   },
+  {
+    src: "/photos/photo5.jpg",
+    alt: "Two men at a round table by large windows giving thumbs up, one holding a printed paper sign, with a green event banner along the edges",
+    caption,
+  },
+  {
+    src: "/photos/photo6.jpg",
+    alt: "A man and a woman laughing in a photo booth in front of a brown curtain, her arm around his shoulders",
+    caption,
+  },
+  {
+    src: "/photos/photo7.jpg",
+    alt: "A smiling young man in a black graduation gown with a gold collar and a university medallion, against a dark backdrop",
+    caption,
+  },
+  {
+    src: "/photos/photo8.jpg",
+    alt: "A man and a woman smiling at a street crossing at night, with trees, lit buildings and passing cars behind them",
+    caption,
+  },
+  {
+    src: "/photos/photo9.jpg",
+    alt: "Three graduates in black caps and gowns with gold sashes holding navy diplomas inside a large domed hall",
+    caption,
+  },
+  {
+    src: "/photos/photo10.jpg",
+    alt: "Five friends posing in a covered hall hung with colourful paper bunting, one giving a thumbs up",
+    caption,
+  },
+  {
+    src: "/photos/photo11.jpg",
+    alt: "A man in a light blue T-shirt holding an iced coffee with a straw at a metal cafe table, a second empty cup beside him",
+    caption,
+  },
+  {
+    src: "/photos/photo12.jpg",
+    alt: "A team announcement graphic titled Meet the ADTO Team, listing the members of a student systems development group by role",
+    caption,
+  },
+  {
+    src: "/photos/photo13.jpg",
+    alt: "A large group of students in light blue uniforms posed on a wide staircase beside tall glass windows",
+    caption,
+  },
 ];

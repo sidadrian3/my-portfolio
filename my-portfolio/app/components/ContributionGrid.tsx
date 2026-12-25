@@ -20,7 +20,9 @@ const DAYS_IN_WEEK = 7;
 const MONTH_ROW = 14;
 // Room on the right so today's ring and its pulse are not clipped by the viewBox.
 const VIEW_PAD = 6;
-const GRAPH_HEIGHT = MONTH_ROW + DAYS_IN_WEEK * STEP - GAP;
+// Keeps the bottom row, and today's ring when it lands there, inside the viewBox.
+const BOTTOM_PAD = 2;
+const GRAPH_HEIGHT = MONTH_ROW + DAYS_IN_WEEK * STEP - GAP + BOTTOM_PAD;
 const LENS_RADIUS = 4;
 const LENS_SCALE = [1.7, 1.3, 1.1, 1, 1];
 const LENS_GAP = 1.6;

@@ -36,23 +36,6 @@ export const projects: Project[] = [
     accent: { dark: "#8fae86", light: "#123351" },
   },
   {
-    slug: "fitlevelup",
-    title: "FitLevelUp",
-    year: 2026,
-    kind: "web",
-    status: "live",
-    summary: "workouts and runs, played like an RPG. xp, quests, streaks.",
-    description:
-      "A gamified fitness tracker. Log gym sessions and runs, earn XP, level up, clear daily and weekly quests, unlock achievements and keep a daily streak alive.",
-    stack: ["Next.js", "MongoDB", "Better Auth", "TanStack Query"],
-    links: [
-      { label: "Live", url: "https://fit-level-up-black.vercel.app" },
-      { label: "GitHub", url: "https://github.com/sidadrian3/fit_level_up" },
-    ],
-    tint: "#5d7400",
-    accent: { dark: "#d1ff1a", light: "#5b6e00" },
-  },
-  {
     slug: "apartment-system",
     title: "Apartment System",
     year: 2026,

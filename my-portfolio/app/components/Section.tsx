@@ -10,13 +10,13 @@ export function Section({
   id,
   children,
   className = "",
-  stacked = false,
+  aside,
 }: {
   label: string;
   id?: string;
   children: React.ReactNode;
   className?: string;
-  stacked?: boolean;
+  aside?: React.ReactNode;
 }) {
   const headingId = `${slugify(label)}-heading`;
 
@@ -24,16 +24,17 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-20 py-6 sm:py-8 ${
-        stacked ? "" : "sm:grid sm:grid-cols-[120px_minmax(0,1fr)] gap-x-5"
-      } ${className}`}
+      className={`mt-9 scroll-mt-20 sm:mt-10 ${className}`}
     >
-      <h2
-        id={headingId}
-        className={`mb-4 text-[15px] font-semibold text-ink ${stacked ? "" : "sm:mb-0"}`}
-      >
-        {label}
-      </h2>
+      <div className="mb-4 flex items-baseline justify-between gap-4">
+        <h2
+          id={headingId}
+          className="text-[22px] font-[650] leading-tight tracking-[-0.02em] text-ink"
+        >
+          {label}
+        </h2>
+        {aside}
+      </div>
       <div>{children}</div>
     </section>
   );

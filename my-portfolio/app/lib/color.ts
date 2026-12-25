@@ -1,4 +1,4 @@
-const DEFAULT_LAMP = "rgb(245 240 232)";
+const DEFAULT_LAMP = "rgb(242 242 242)";
 // Bounds sit just inside 55% / 35-60% so 8-bit rounding can't push a channel outside them
 const MAX_SATURATION = 0.54;
 const MIN_LIGHTNESS = 0.36;

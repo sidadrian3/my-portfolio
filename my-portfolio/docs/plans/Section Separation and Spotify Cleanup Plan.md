@@ -24,3 +24,4 @@
 - Verified: typecheck and production build pass. Home and About were checked in light and dark at 1280px and 390px, with no horizontal overflow. A two-line title with no cover image keeps the skeleton's height.
 - Finance App's copy is unchanged. Add the assistant once `staging` reaches the live site.
 - **Gaps tightened after comparing with phillipche.com.** Between sections: 40px desktop, 36px phone. Intro to Now: 48px and 40px. Featured track to tabs: 20px. Content width stays 664px.
+- **Background and palette.** Cream was replaced with neutral greys in both themes, over a fixed diagonal gradient with grain and no light beam. The light gradient stays darker than `--surface` so the blocks keep their edges. The contact card uses `--surface` too.

@@ -6,51 +6,56 @@
 :root {
   color-scheme: dark;
   --bg: 0 0 0;
-  --ink: 245 240 232;
-  --mute: 162 158 153;
-  --faint: 127 125 121;
-  --line: 29 29 28;
-  --hi: 15 14 14;
-  --surface: 20 19 19;
-  --contrib-0: 38 37 36;
+  --ink: 242 242 242;
+  --mute: 160 160 160;
+  --faint: 132 132 132;
+  --line: 32 32 32;
+  --hi: 15 15 15;
+  --surface: 24 24 24;
+  --contrib-0: 42 42 42;
   --contrib-1: 31 58 43;
   --contrib-2: 46 90 63;
   --contrib-3: 74 138 95;
   --contrib-4: 123 191 138;
   --accent-now: 123 191 138;
-  --grain-opacity: 0.07;
+  --grain-opacity: 0.05;
   --grain-blend: screen;
-  --lamp-base: rgb(245 240 232);
-  --lamp-highlight: transparent;
+  /* Grainy gradient backdrop: diagonal gradient, streak, grain */
+  --desk-from: #101010;
+  --desk-via: #080808;
+  --desk-to: #000000;
+  --desk-streak: rgb(255 255 255 / 0.015);
 }
 
-.light {
+:root.light {
   color-scheme: light;
-  --bg: 245 240 232;
-  --ink: 20 18 16;
-  --mute: 92 89 85;
-  --faint: 106 102 98;
-  --line: 218 213 206;
-  --hi: 234 229 221;
-  --surface: 254 252 248;
-  --contrib-0: 226 221 213;
+  --bg: 235 235 235;
+  --ink: 17 17 17;
+  --mute: 80 80 80;
+  --faint: 95 95 95;
+  --line: 212 212 212;
+  --hi: 226 226 226;
+  --surface: 255 255 255;
+  --contrib-0: 228 228 228;
   --contrib-1: 201 220 200;
   --contrib-2: 156 193 159;
   --contrib-3: 95 154 108;
   --contrib-4: 58 110 72;
   --accent-now: 58 110 72;
-  --grain-opacity: 0.09;
-  --grain-blend: multiply;
-  /* Light: no tint by default, just a soft lighter-than-paper highlight */
-  --lamp-base: transparent;
-  --lamp-highlight: rgb(255 255 255 / 0.55);
+  --grain-opacity: 0.42;
+  --grain-blend: soft-light;
+  /* Stays darker than --surface everywhere, so the filled blocks keep their edges */
+  --desk-from: #dedede;
+  --desk-via: #e7e7e7;
+  --desk-to: #ececec;
+  --desk-streak: rgb(255 255 255 / 0.2);
 }
 
 /* Typed so the lamp tint can transition; set on the lamp element only */
 @property --lamp {
   syntax: "<color>";
   inherits: false;
-  initial-value: rgb(245 240 232);
+  initial-value: transparent;
 }
 
 html {
@@ -69,16 +74,26 @@ body {
   min-height: 100vh;
 }
 
-body::before {
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: -1;
   pointer-events: none;
+}
+
+body::before {
+  background:
+    linear-gradient(20deg, transparent 12%, var(--desk-streak) 26%, transparent 40%),
+    linear-gradient(160deg, var(--desk-from) 0%, var(--desk-via) 45%, var(--desk-to) 100%);
+}
+
+body::after {
   opacity: var(--grain-opacity);
   mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 128px 128px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
 ::selection {
@@ -91,20 +106,18 @@ body::before {
   outline-offset: 2px;
 }
 
+/* Clear by default; glows from the bottom left in the cover colour while a track plays */
 .lamp {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 60vh;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  --lamp: var(--lamp-base);
-  background:
-    radial-gradient(
-      ellipse 70% 100% at 50% 0%,
-      color-mix(in srgb, var(--lamp) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(ellipse 70% 100% at 50% 0%, var(--lamp-highlight), transparent 70%);
+  --lamp: transparent;
+  background: radial-gradient(
+    60% 55% at 0% 85%,
+    color-mix(in srgb, var(--lamp) 24%, transparent),
+    transparent 65%
+  );
   transition: --lamp 800ms ease;
 }
 

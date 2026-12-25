@@ -27,7 +27,7 @@ export async function GET(request: Request) {
 
   return new ImageResponse(
     (
-      <div tw="flex flex-col justify-between w-full h-full bg-black p-20 text-[#F5F0E8]">
+      <div tw="flex flex-col justify-between w-full h-full bg-black p-20 text-[#F2F2F2]">
         <div tw="flex text-5xl font-bold">sid.</div>
         <div tw="flex text-8xl font-bold">{title}</div>
       </div>

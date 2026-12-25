@@ -17,8 +17,9 @@ export function Hero() {
         </span>
       </h1>
       <p className="mt-4 max-w-[540px] text-base text-mute">
-        cs grad from ateneo de davao. i build back-ends, lift, run, and eat an
-        honestly concerning amount of chicken and steak.
+        CS graduate from Ateneo de Davao. I build apps (with my best friend
+        Claude), lift, and run. May opportunities find me, or I&apos;ll find
+        them myself.
       </p>
     </header>
   );

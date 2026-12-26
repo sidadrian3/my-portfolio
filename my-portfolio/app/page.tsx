@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { metaData, socialLinks } from "./config";
+import { experience } from "./lib/content/experience";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
 import { Section } from "./components/Section";
+import { ExperienceRows } from "./components/ExperienceRows";
 import { FeaturedProject } from "./components/projects/FeaturedProject";
 import { ProjectList } from "./components/projects/ProjectList";
 import {
@@ -36,6 +38,18 @@ export default function Page() {
           ))}
           <ProjectList projects={otherProjects} />
         </div>
+      </Section>
+
+      <Section
+        label="Experience"
+        className="[animation:none]"
+        aside={
+          <Link href="/about#experience" className={ASIDE_LINK}>
+            full history →
+          </Link>
+        }
+      >
+        <ExperienceRows entries={experience} />
       </Section>
 
       <Section

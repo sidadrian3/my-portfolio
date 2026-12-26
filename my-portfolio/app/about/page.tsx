@@ -76,7 +76,7 @@ export default function About() {
           <PhotoFan photos={photos} />
         </div>
       </Section>
-      <Section label="Experience" className="[animation:none]">
+      <Section label="Experience" id="experience" className="[animation:none]">
         <TimelineRail entries={experience} />
       </Section>
       <Section label="Education" className="[animation:none]">

@@ -31,7 +31,7 @@ export const projects: Project[] = [
     featured: true,
     summary: "know what's safe to spend, after every bill and goal.",
     description:
-      "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA. Next up is an assistant for questions about your spending: Claude decides what to look up, and the database does the adding.",
+      "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA. Its AI advisor answers questions about your spending: Claude decides what to look up, and the database does the adding.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
       { label: "open app", url: "https://finance-app-wluh-eight.vercel.app" },

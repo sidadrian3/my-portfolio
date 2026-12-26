@@ -53,5 +53,5 @@
 - Both timelines reveal at `threshold={0}`. The longer text left a blank area under Experience on first load. The trade-off is that lower rows can finish animating before they are scrolled into view. Education shares the component, so it changes too.
 **Verification:** `npm run typecheck` and `npm run build` pass. UI verified in headless Chromium against the production build: `/about` and `/` × 360, 390, 1440 px × dark and light, with no horizontal scroll or console errors. Reduced motion and JavaScript off checked on `/about` at 390px. Two-axis review: Spec found nothing missing; Standards asked for this section and one setup note. Escalations: none.
 **Notes:**
-- The introduction says the finance app has an AI advisor. On 2026-12-26 that was only on the app's `staging` branch, not the live link, and the home card still said "Next up is an assistant". Update the card when it is released.
+- The introduction and the home page's Finance App card both say the app has an AI advisor. On 2026-12-26 that was only on the app's `staging` branch; the owner chose the wording because the release is due within days. Check the live link has it.
 - Graduation years are still missing; add `end` in `experience.ts`.

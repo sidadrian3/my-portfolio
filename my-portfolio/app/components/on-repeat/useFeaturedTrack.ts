@@ -77,7 +77,9 @@ export function useFeaturedTrack(): {
   const recentSettled = feeds.recent !== undefined;
   const recentOk = Boolean(feeds.recent);
   const everythingFailed = recentSettled && feeds.short_term === null && !recentOk && !isPlaying;
-  const headerSettled = nowSettled && recentSettled && (recentOk || feeds.short_term !== undefined);
+  // An empty recent list still has to wait for the top tracks, or the fallback flashes first
+  const headerSettled =
+    nowSettled && recentSettled && (Boolean(feeds.recent?.[0]) || feeds.short_term !== undefined);
 
   const status = everythingFailed ? "failed" : headerSettled ? "ready" : "loading";
 

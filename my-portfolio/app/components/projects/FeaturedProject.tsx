@@ -1,5 +1,7 @@
 import type { Project } from "app/lib/content/projects";
 import { RevealOnce } from "../RevealOnce";
+import { accentVars } from "./accentVars";
+import { ProjectLinks } from "./ProjectLinks";
 import { ProjectMeta } from "./ProjectMeta";
 import { ProjectPoster } from "./ProjectPoster";
 import { TechPills } from "./TechPills";
@@ -10,12 +12,7 @@ export function FeaturedProject({ project }: { project: Project }) {
     <RevealOnce threshold={0}>
       <article
         className="pr-row reveal-rise overflow-hidden rounded-2xl bg-surface"
-        style={
-          {
-            "--accent-dark": project.accent.dark,
-            "--accent-light": project.accent.light,
-          } as React.CSSProperties
-        }
+        style={accentVars(project) as React.CSSProperties}
       >
         <ProjectPoster project={project} large />
         <div className="space-y-3 px-4 pb-3 pt-4 sm:px-5">
@@ -29,19 +26,7 @@ export function FeaturedProject({ project }: { project: Project }) {
           <p className="text-[15px] leading-relaxed text-mute">{project.description}</p>
           <TechPills stack={project.stack} />
           {project.links && (
-            <p className="flex flex-wrap gap-x-4 text-[15px]">
-              {project.links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                >
-                  {link.label} ↗
-                </a>
-              ))}
-            </p>
+            <ProjectLinks links={project.links} linkClassName="inline-flex min-h-11 items-center" />
           )}
         </div>
       </article>

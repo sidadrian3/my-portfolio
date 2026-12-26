@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { resumePath, socialLinks } from "../config";
+import { ASIDE_LINK } from "./Section";
 
 const PILL = "press inline-flex min-h-11 items-center rounded-full px-[18px] text-sm";
-const TEXT_LINK =
-  "inline-flex min-h-11 items-center text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
+const TEXT_LINK = `inline-flex min-h-11 items-center ${ASIDE_LINK}`;
 
 const PROFILE_LINKS = [
   { label: "github ↗", href: socialLinks.github },

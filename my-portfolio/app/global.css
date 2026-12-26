@@ -74,8 +74,8 @@ body {
   min-height: 100vh;
 }
 
-/* The page transition server-renders main at opacity 0; nothing lifts that without JavaScript */
-@media (scripting: none) {
+/* The page transition server-renders main at opacity 0, which would hide the page until hydration */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
   main {
     opacity: 1 !important;
     transform: none !important;

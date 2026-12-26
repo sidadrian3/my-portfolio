@@ -4,7 +4,7 @@ import { socialLinks } from "./config";
 import { experience } from "./lib/content/experience";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
-import { Section } from "./components/Section";
+import { ASIDE_LINK, Section } from "./components/Section";
 import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
 import { FeaturedProject } from "./components/projects/FeaturedProject";
@@ -15,7 +15,6 @@ import {
 } from "./components/ContributionGraph";
 import { CurrentTrack } from "./components/on-repeat/CurrentTrack";
 
-const ASIDE_LINK = "text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
 const featuredProjects = projects.filter((project) => project.featured);
 const otherProjects = projects.filter((project) => !project.featured);
 

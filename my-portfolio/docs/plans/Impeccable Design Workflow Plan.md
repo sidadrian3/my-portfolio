@@ -85,3 +85,19 @@ Impeccable (`.agents/skills/impeccable`) leads UI design.
 - [ ] **Step 6:** Commit in each worktree: `chore(agents): add Impeccable to the design workflow`. Then `git worktree remove` it.
 - [ ] **Step 7:** Delete `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/style.impeccable.browser.json` and confirm it is gone.
 - [ ] **Step 8:** Confirm both current checkouts are on their original branch with a clean `git status`.
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** full
+**What was built:** Impeccable 4.13.21, without hooks, installed in `my-portfolio`, `apartment-system` and `finance-app`. It leads the design step, and its detector runs during verification and UI fixes.
+**Decisions made:**
+- Install once into an empty folder and copy: the installer replaces the `.claude/skills` symlink with a real folder.
+- Chrome registration removed: it is account-wide and unused by these pipelines.
+- `/impeccable init` waits for the first UI task in each project.
+- The other two projects branch from `origin/staging`: their `main` is far behind.
+- `my-portfolio` reviews the spec inline: `/impeccable critique` needs a rendered page.
+**Verification:** typecheck ✓ · skills symlink and detector checked in all three · URL scan checked on `my-portfolio` home · UI verified: n/a · Escalations: none
+**Notes:**
+- `AGENTS.md` rules apply on a branch only once `chore/impeccable-design-step` is merged into it. The `apartment-system` pipeline edits are live now and point at that section.
+- Existing finding, not fixed: pulsing dot `.pr-live` on the `my-portfolio` home page.

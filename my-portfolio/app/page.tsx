@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { metaData, socialLinks } from "./config";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
@@ -8,9 +9,11 @@ import {
   ContributionGraph,
   ContributionGraphSkeleton,
 } from "./components/ContributionGraph";
-import { OnRepeat } from "./components/on-repeat/OnRepeat";
+import { CurrentTrack } from "./components/on-repeat/CurrentTrack";
 import { NowLine } from "./components/NowLine";
 import { RevealOnce } from "./components/RevealOnce";
+
+const ASIDE_LINK = "text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
 
 export default function Page() {
   return (
@@ -35,7 +38,7 @@ export default function Page() {
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline"
+            className={ASIDE_LINK}
           >
             github ↗
           </a>
@@ -46,8 +49,15 @@ export default function Page() {
         </Suspense>
       </Section>
 
-      <Section label="On repeat">
-        <OnRepeat />
+      <Section
+        label="On repeat"
+        aside={
+          <Link href="/about#on-repeat" className={ASIDE_LINK}>
+            more music →
+          </Link>
+        }
+      >
+        <CurrentTrack />
       </Section>
     </div>
   );

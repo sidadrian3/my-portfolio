@@ -4,8 +4,7 @@ import { useRef, useState } from "react";
 import type { SpotifyTrack } from "app/lib/spotify";
 import { AlbumArt } from "./AlbumArt";
 import { sampleDominantColor } from "./coverColor";
-
-export const SHELF_COUNT = 5;
+import { SHELF_COUNT } from "./feeds";
 
 // Edge labels hug their side so they never spill past the content column
 const LABEL_ALIGN = {

@@ -58,7 +58,7 @@ The current refresh token was created without the `user-read-recently-played` sc
 
 1. Open Spotify (desktop, mobile or open.spotify.com), go to your **profile**, open the `…` menu and choose **Share → Copy link to profile**.
 2. The link looks like `https://open.spotify.com/user/<your-id>?si=…`. Delete everything from `?si=` onward; that part is only a tracking tag.
-3. Add it to `socialLinks` in `app/config.ts` as `spotify`, and in `app/components/OnRepeat.tsx` (search for `taking a break`) change the plain text into a link to `socialLinks.spotify`. Until then the fallback is plain text.
+3. Add it to `socialLinks` in `app/config.ts` as `spotify`, and in `app/components/on-repeat/CurrentTrack.tsx` (search for `taking a break`) change the plain text into a link to `socialLinks.spotify`. Until then the fallback is plain text.
 
 ## 2. Placeholders to fill
 

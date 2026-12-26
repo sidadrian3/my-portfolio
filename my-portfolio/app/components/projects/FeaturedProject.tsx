@@ -6,7 +6,8 @@ import { TechPills } from "./TechPills";
 
 export function FeaturedProject({ project }: { project: Project }) {
   return (
-    <RevealOnce>
+    // Taller than a phone screen's remainder, so the default 30% would leave a visible blank
+    <RevealOnce threshold={0}>
       <article
         className="pr-row reveal-rise overflow-hidden rounded-2xl bg-surface"
         style={

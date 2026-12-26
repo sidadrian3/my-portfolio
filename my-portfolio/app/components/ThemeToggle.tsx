@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { FiMoon, FiSun } from "react-icons/fi";
+import { playCue } from "app/lib/sound";
+import { IconToggle, IconTogglePlaceholder } from "./IconToggle";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -10,27 +12,20 @@ export function ThemeToggle() {
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return <span aria-hidden className="inline-block h-10 w-10" />;
+  if (!mounted) return <IconTogglePlaceholder />;
 
   const isDark = resolvedTheme !== "light";
 
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="press relative inline-flex h-10 w-10 items-center justify-center text-mute transition-colors hover:text-ink"
-    >
-      <FiSun
-        aria-hidden
-        size={18}
-        className={`absolute transition-opacity duration-150 motion-reduce:transition-none ${isDark ? "opacity-100" : "opacity-0"}`}
-      />
-      <FiMoon
-        aria-hidden
-        size={18}
-        className={`absolute transition-opacity duration-150 motion-reduce:transition-none ${isDark ? "opacity-0" : "opacity-100"}`}
-      />
-    </button>
+    <IconToggle
+      label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      on={isDark}
+      onIcon={FiSun}
+      offIcon={FiMoon}
+      onClick={() => {
+        setTheme(isDark ? "light" : "dark");
+        playCue("toggle", isDark ? "forward" : "back");
+      }}
+    />
   );
 }

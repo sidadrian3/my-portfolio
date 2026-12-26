@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { playCue } from "app/lib/sound";
 
 const RESET_MS = 1500;
 const label =
@@ -19,6 +20,7 @@ export function CopyEmailButton({ email }: { email: string }) {
       window.location.href = `mailto:${email}`;
       return;
     }
+    playCue("success");
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), RESET_MS);
@@ -28,6 +30,7 @@ export function CopyEmailButton({ email }: { email: string }) {
     <>
       <button
         type="button"
+        data-own-sound
         onClick={copy}
         className="press -mr-2 inline-grid min-h-10 min-w-10 items-center justify-items-end px-2 text-[15px] text-mute hover:text-ink"
       >

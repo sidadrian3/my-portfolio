@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
+import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
@@ -52,8 +53,8 @@ export function Navbar() {
         >
           sid.
         </Link>
-        <div className="flex items-center">
-          <div ref={linksRef} className="relative flex gap-1 text-sm sm:gap-2">
+        <div className="flex items-center max-sm:-mr-2.5">
+          <div ref={linksRef} className="relative flex gap-0 text-sm sm:gap-2">
             {navItems.map(({ href, name }) => {
               const isActive = pathname === href;
               return (
@@ -61,7 +62,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-2.5 py-2 transition-colors ${
+                  className={`px-1.5 py-2 transition-colors sm:px-2.5 ${
                     isActive ? "text-ink" : "text-mute hover:text-ink"
                   }`}
                 >
@@ -81,6 +82,7 @@ export function Navbar() {
               }}
             />
           </div>
+          <SoundToggle />
           <ThemeToggle />
         </div>
       </div>

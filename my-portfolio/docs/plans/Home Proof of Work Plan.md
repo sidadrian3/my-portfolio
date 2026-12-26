@@ -164,3 +164,21 @@ CSS class `.reveal-rise`, staggered by `--i`, which Task 3 also uses.
 - [ ] Reduced motion and JavaScript off: nothing stays hidden
 - [ ] Text contrast at least 4.5:1 on the featured card in both themes
 - [ ] Two-axis code review against the spec, then add the `## Outcome` section
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** full
+**What was built:** Home now runs intro, Projects (Finance App as an open card), Experience, Shipping, On repeat (one track) and Say hi. The full On repeat section moved to About, and Now is folded into the intro.
+**Decisions made:**
+- The featured card reveals at `threshold={0}`: at the default 30% it left a blank area on a 360×800 first load.
+- Home stays loading until top tracks settle when the recent list is empty. This differs from the plan's "inverse of `headerSettled`", which flashed the fallback sentence before "#1 this month".
+- `main` is forced visible under `scripting: none` and reduced motion. The page transition server-rendered it at opacity 0, which predates this work.
+- `ProjectMeta`, `ProjectLinks`, `accentVars` and `ASIDE_LINK` are shared to avoid duplicate markup.
+- Not changed: side-link tap targets (existing pattern), `public/myprofile.jpg` (the spec keeps it).
+**Verification:** `npm run typecheck` and `npm run build` pass. UI verified in headless Chromium against the production build: `/`, `/about`, `/contact` × 360, 390, 1440 px × dark and light, with no horizontal scroll or console errors. Reduced motion and JavaScript off checked. Featured card text contrast is at least 4.75:1. Escalations: none.
+**Notes:**
+- With JavaScript off, On repeat stays on its skeleton, because the track is fetched in the browser.
+- With all Spotify lists empty, About still shows the tabs with nothing under them, as before.
+- When a real screenshot is added, Next may warn that the featured image is the largest paint and wants `priority`.
+- The build logged one Spotify 401 while prerendering now-playing; the live routes returned 200 afterwards.

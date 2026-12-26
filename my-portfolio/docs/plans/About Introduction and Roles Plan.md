@@ -17,7 +17,7 @@
 **Experience**
 
 - **BANSAG** (2026): a startup a few of us from school started, to build systems for our community. it's shelved now.
-- **SAMAHAN Systems and Development** (2025–2026): ADTO is where Ateneo de Davao students find and join university events. i built the back end for managing organizations and event announcements, including who's allowed to change what, and wrote unit tests for it. later i added editing and deleting registrations to the admin site.
+- **SAMAHAN Systems and Development** (2025–2026): ADTO is where Ateneo de Davao students find and join university events. i extended the back end for organizations and event announcements with better validation, error handling and role checks, and wrote unit tests for organizations. later i added editing and deleting registrations to the admin site.
 - **Orange & Bronze** (2025): a workshop-based internship. our mentor gave us a codebase and challenged us to spot the code smells, then refactor it into a cleaner design that follows good coding principles.
 
 **Education** shows start years only, so visitors no longer see `[end]`.
@@ -48,7 +48,7 @@
 **Lane:** small-change
 **What was built:** `/about` opens with a two-paragraph introduction, each Experience entry says what the work was, and Education shows start years instead of `[end]`.
 **Decisions made:**
-- The SAMAHAN text and its `2025–2026` range come from the owner's commits in `adto-service` and `adto-admin`.
+- The SAMAHAN text and its `2025–2026` range come from the owner's commits in `adto-service` and `adto-admin`. It says "extended", not "built", because basic versions of both modules existed before those commits.
 - BANSAG only says it is shelved, at the owner's request.
 - Both timelines reveal at `threshold={0}`. The longer text left a blank area under Experience on first load. The trade-off is that lower rows can finish animating before they are scrolled into view. Education shares the component, so it changes too.
 **Verification:** `npm run typecheck` and `npm run build` pass. UI verified in headless Chromium against the production build: `/about` and `/` × 360, 390, 1440 px × dark and light, with no horizontal scroll or console errors. Reduced motion and JavaScript off checked on `/about` at 390px. Two-axis review: Spec found nothing missing; Standards asked for this section and one setup note. Escalations: none.

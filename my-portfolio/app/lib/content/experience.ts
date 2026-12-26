@@ -19,7 +19,7 @@ export const experience: TimelineEntry[] = [
     role: "Back-end developer",
     start: "2025",
     end: "2026",
-    line: "ADTO is where Ateneo de Davao students find and join university events. i built the back end for managing organizations and event announcements, including who's allowed to change what, and wrote unit tests for it. later i added editing and deleting registrations to the admin site.",
+    line: "ADTO is where Ateneo de Davao students find and join university events. i extended the back end for organizations and event announcements with better validation, error handling and role checks, and wrote unit tests for organizations. later i added editing and deleting registrations to the admin site.",
   },
   {
     org: "Orange & Bronze",

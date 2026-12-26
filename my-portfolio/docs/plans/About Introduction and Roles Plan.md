@@ -41,3 +41,17 @@
 - [x] Start each timeline's entrance as soon as it enters the screen (`threshold={0}`): the taller Experience list otherwise leaves a blank area on first load.
 - [x] Typecheck, build, and check `/about` and `/` in a browser at 360, 390 and 1440px in both themes.
 - [x] Commit: `feat(about): add an introduction and say what each role built`
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** small-change
+**What was built:** `/about` opens with a two-paragraph introduction, each Experience entry says what the work was, and Education shows start years instead of `[end]`.
+**Decisions made:**
+- The SAMAHAN text and its `2025–2026` range come from the owner's commits in `adto-service` and `adto-admin`.
+- BANSAG only says it is shelved, at the owner's request.
+- Both timelines reveal at `threshold={0}`. The longer text left a blank area under Experience on first load. The trade-off is that lower rows can finish animating before they are scrolled into view. Education shares the component, so it changes too.
+**Verification:** `npm run typecheck` and `npm run build` pass. UI verified in headless Chromium against the production build: `/about` and `/` × 360, 390, 1440 px × dark and light, with no horizontal scroll or console errors. Reduced motion and JavaScript off checked on `/about` at 390px. Two-axis review: Spec found nothing missing; Standards asked for this section and one setup note. Escalations: none.
+**Notes:**
+- The introduction says the finance app has an AI advisor. On 2026-12-26 that was only on the app's `staging` branch, not the live link, and the home card still said "Next up is an assistant". Update the card when it is released.
+- Graduation years are still missing; add `end` in `experience.ts`.

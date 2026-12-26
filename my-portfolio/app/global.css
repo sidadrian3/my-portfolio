@@ -12,11 +12,13 @@
   --line: 32 32 32;
   --hi: 15 15 15;
   --surface: 24 24 24;
-  --contrib-0: 42 42 42;
-  --contrib-1: 31 58 43;
-  --contrib-2: 46 90 63;
-  --contrib-3: 74 138 95;
-  --contrib-4: 123 191 138;
+  /* Flip board: the same black panel in both themes */
+  --board-panel: 11 11 11;
+  --board-off: 42 42 42;
+  --board-1: 31 107 66;
+  --board-2: 47 165 98;
+  --board-3: 85 221 136;
+  --board-4: 212 247 110;
   --accent-now: 123 191 138;
   --grain-opacity: 0.05;
   --grain-blend: screen;
@@ -36,11 +38,6 @@
   --line: 212 212 212;
   --hi: 226 226 226;
   --surface: 255 255 255;
-  --contrib-0: 228 228 228;
-  --contrib-1: 201 220 200;
-  --contrib-2: 156 193 159;
-  --contrib-3: 95 154 108;
-  --contrib-4: 58 110 72;
   --accent-now: 58 110 72;
   --grain-opacity: 0.42;
   --grain-blend: soft-light;
@@ -338,100 +335,41 @@ body::after {
   }
 }
 
-/* Contribution graph: wave-in once on first view, hover lens, active outline */
-.contrib-cell {
+/* Flip board: each dot that changes closes to a line, then opens in its new colour. Timing comes from FlipBoard. */
+.board-in,
+.board-out {
   transform-box: fill-box;
   transform-origin: center;
-  transition:
-    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.contrib-cell[data-dim] {
-  opacity: 0.18;
-}
-
-.contrib-cell[data-lit],
-.contrib-cell[data-best] {
-  stroke: rgb(var(--ink));
-  stroke-width: 1;
-}
-
-.contrib-month {
-  font-size: 11px;
-  fill: rgb(var(--faint));
-}
-
-.contrib-today {
-  fill: none;
-  stroke: rgb(var(--accent-now));
-  stroke-width: 1;
-  pointer-events: none;
-}
-
-.contrib-today-ping {
-  display: none;
-  pointer-events: none;
-}
-
-.contrib-cell[data-active] {
-  stroke: rgb(var(--ink));
-  stroke-width: 1.2;
+@media (prefers-reduced-motion: reduce) {
+  .board-out {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .contrib-cell[data-best] {
-    transform: scale(1.8);
-    transition-duration: 200ms;
+  .board-out {
+    animation: board-close var(--half-turn) ease-in calc(var(--col) * var(--sweep)) both;
   }
 
-  .contrib-today-ping {
-    display: block;
-    fill: none;
-    stroke: rgb(var(--accent-now));
-    stroke-width: 1;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: contrib-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  .board-in {
+    animation: board-open var(--half-turn) ease-out calc(var(--col) * var(--sweep) + var(--half-turn)) backwards;
   }
 
-  @keyframes contrib-ping {
-    from {
-      opacity: 0.8;
-      transform: scale(1);
-    }
+  .board-month {
+    animation: fade-in 300ms ease var(--sweep) backwards;
+  }
 
-    75%,
+  @keyframes board-close {
     to {
-      opacity: 0;
-      transform: scale(1.9);
+      transform: scaleY(0);
     }
   }
 
-  /* --lx/--ly/--ls are set per cell by ContributionGrid so magnified cells push neighbours apart */
-  .contrib-cell[data-lens] {
-    transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)) scale(var(--ls, 1));
-  }
-
-  /* Hidden only while scripting can reveal them; backwards fill leaves transforms free for the lens */
-  @media (scripting: enabled) {
-    .contrib-grid[data-wave="idle"] .contrib-cell,
-    .contrib-grid[data-wave="idle"] .contrib-month,
-    .contrib-grid[data-wave="idle"] .contrib-today {
-      opacity: 0;
-    }
-
-    .contrib-grid[data-wave="idle"] .contrib-today-ping {
-      display: none;
-    }
-
-    .contrib-grid[data-wave="play"] .contrib-month,
-    .contrib-grid[data-wave="play"] .contrib-today {
-      animation: contrib-label-in 380ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-    }
-
-    .contrib-grid[data-wave="play"] .contrib-cell {
-      animation: contrib-in 380ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  @keyframes board-open {
+    from {
+      transform: scaleY(0);
     }
   }
 
@@ -510,24 +448,6 @@ body::after {
 
     to {
       transform: none;
-    }
-  }
-
-  @keyframes contrib-label-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes contrib-in {
-    from {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-
-    to {
-      opacity: 1;
-      transform: scale(1);
     }
   }
 }

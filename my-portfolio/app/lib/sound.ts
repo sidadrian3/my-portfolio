@@ -10,19 +10,20 @@ let enabled: boolean | null = null;
 let library: Cuelume | null = null;
 let loading: Promise<Cuelume | null> | null = null;
 let latestRequest = 0;
+const listeners: (() => void)[] = [];
 
 function readChoice(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "on";
+    return localStorage.getItem(STORAGE_KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 
 function saveChoice(on: boolean) {
   try {
-    if (on) localStorage.setItem(STORAGE_KEY, "on");
-    else localStorage.removeItem(STORAGE_KEY);
+    if (on) localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, "off");
   } catch {
     // Blocked storage: the choice still holds until reload.
   }
@@ -44,8 +45,26 @@ function load() {
   return loading;
 }
 
+const notify = () => listeners.slice().forEach((listener) => listener());
+
+// Off until restoreSound has read the saved choice.
+export function isSoundOn(): boolean {
+  return enabled ?? false;
+}
+
+export function subscribeSound(listener: () => void): () => void {
+  listeners.push(listener);
+  return () => {
+    const index = listeners.indexOf(listener);
+    if (index >= 0) listeners.splice(index, 1);
+  };
+}
+
 export function restoreSound() {
-  enabled ??= readChoice();
+  if (enabled === null) {
+    enabled = readChoice();
+    notify();
+  }
   if (enabled) void load();
   return enabled;
 }
@@ -54,6 +73,7 @@ export async function setSound(on: boolean) {
   const request = ++latestRequest;
   enabled = on;
   saveChoice(on);
+  notify();
   if (!on) {
     library?.setEnabled(false);
     return;

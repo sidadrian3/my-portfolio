@@ -19,7 +19,7 @@ export function OnRepeatCard({
   return (
     <div className="rounded-2xl bg-surface p-4 sm:p-6">
       {featured ? <NowStrip {...featured} /> : <NowStripSkeleton />}
-      <div className="my-4 h-px bg-line sm:my-5" />
+      <div className="my-4 h-px bg-ink/10 sm:my-5" />
       {children}
     </div>
   );

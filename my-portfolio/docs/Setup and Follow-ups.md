@@ -27,9 +27,9 @@ Never paste these values into a chat, an issue or a commit.
 
 The graph shows private contributions only because your GitHub profile has **Contribution settings → Private contributions** turned on. That shows anonymous counts and dates, never repo names. Turn it off there and the graph drops back to your public total.
 
-### 1b. Re-authorize Spotify (needed for "Recently played")
+### 1b. Re-authorize Spotify (needed for the last played song)
 
-The current refresh token was created without the `user-read-recently-played` scope, so the site falls back to "#1 this month" and hides the Recently played tab. To fix it, make a new refresh token with all three scopes the code uses:
+The current refresh token was created without the `user-read-recently-played` scope, so when nothing is playing the On repeat card shows "#1, last 4 weeks" instead of the last song played. To fix it, make a new refresh token with all three scopes the code uses:
 
 `user-read-currently-playing user-top-read user-read-recently-played`
 
@@ -52,13 +52,13 @@ The current refresh token was created without the `user-read-recently-played` sc
    ```
 
 5. Copy `refresh_token` from the JSON response into `SPOTIFY_REFRESH_TOKEN` (local and Vercel). `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` stay as they are.
-6. Check: `curl -s "http://localhost:3000/api/spotify/recently-played?limit=1"` should return `{"items":[…]}` instead of `{"error":"scope"}`. The home page then shows "Last played" and a Recently played tab.
+6. Check: `curl -s "http://localhost:3000/api/spotify/recently-played?limit=1"` should return `{"items":[…]}` instead of `{"error":"scope"}`. When nothing is playing, the card then shows "last played" and how long ago.
 
 ### 1c. Spotify profile link (for the error fallback)
 
 1. Open Spotify (desktop, mobile or open.spotify.com), go to your **profile**, open the `…` menu and choose **Share → Copy link to profile**.
 2. The link looks like `https://open.spotify.com/user/<your-id>?si=…`. Delete everything from `?si=` onward; that part is only a tracking tag.
-3. Add it to `socialLinks` in `app/config.ts` as `spotify`, and in `app/components/on-repeat/CurrentTrack.tsx` (search for `taking a break`) change the plain text into a link to `socialLinks.spotify`. Until then the fallback is plain text.
+3. Add it to `socialLinks` in `app/config.ts` as `spotify`, and in `app/components/on-repeat/OnRepeatCard.tsx` (search for `taking a break`) change the plain text into a link to `socialLinks.spotify`. Until then the fallback is plain text.
 
 ## 2. Placeholders to fill
 

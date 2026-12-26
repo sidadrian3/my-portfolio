@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FastAverageColor } from "fast-average-color";
 
-export async function sampleDominantColor(url: string): Promise<string> {
+async function sampleDominantColor(url: string): Promise<string> {
   const result = await new FastAverageColor().getColorAsync(url, {
     algorithm: "dominant",
     crossOrigin: "anonymous",

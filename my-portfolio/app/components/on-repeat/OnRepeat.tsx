@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FeaturedTrack, FeaturedTrackSkeleton } from "./FeaturedTrack";
 import { CoverShelf, CoverShelfSkeleton } from "./CoverShelf";
-import { SpotifyBreak } from "./CurrentTrack";
+import { SpotifyBreak } from "./OnRepeatCard";
 import { TABS, type TabId } from "./feeds";
 import { useFeaturedTrack } from "./useFeaturedTrack";
 

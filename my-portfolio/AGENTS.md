@@ -49,7 +49,7 @@ Impeccable (`.agents/skills/impeccable`) leads UI design.
 - **Detector:** before review, run `.agents/skills/impeccable/scripts/impeccable detect <changed UI files>`. For pages reachable without logging in, also run it on the `http://localhost:3000` URL: a `.tsx` scan misses contrast and text-size rules. Exit code 2 means findings.
 - **Findings:** fix what the change introduced. Report older findings, don't fix them.
 - **Precedence:** project tokens, components and coding standards win over Impeccable's advice.
-- **Updating:** never run `npx impeccable install` or `update` inside the project; it replaces the `.claude/skills` symlink. Install into an empty folder and copy the skill and agents across.
+- **Updating:** never run `npx impeccable install` or `update` inside the project; it replaces the `.claude/skills` symlink. Instead, in an empty folder run `npx -y impeccable@4.13.21 install -y --providers=claude --scope=project --no-hooks`, replace `.agents/skills/impeccable` with the new `.claude/skills/impeccable`, copy `.claude/agents/impeccable-*.md` into `.claude/agents/`, then delete Chrome's `NativeMessagingHosts/style.impeccable.browser.json`.
 
 ---
 

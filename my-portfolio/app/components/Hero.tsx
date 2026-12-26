@@ -1,15 +1,25 @@
 import Image from "next/image";
+import { resumePath, socialLinks } from "../config";
+import { ASIDE_LINK } from "./Section";
+
+const PILL = "press inline-flex min-h-11 items-center rounded-full px-[18px] text-sm";
+const TEXT_LINK = `inline-flex min-h-11 items-center ${ASIDE_LINK}`;
+
+const PROFILE_LINKS = [
+  { label: "github ↗", href: socialLinks.github },
+  { label: "linkedin ↗", href: socialLinks.linkedin },
+];
 
 export function Hero() {
   return (
     <header className="pt-8 pb-1 sm:pb-2 sm:pt-12">
       <Image
-        src="/myprofile.jpg"
+        src="/portrait.jpg"
         alt="Sid Adrian Digamon"
-        width={56}
-        height={56}
+        width={112}
+        height={112}
         priority
-        className="mb-6 size-14 rounded-full object-cover"
+        className="mb-6 size-28 rounded-full object-cover"
       />
       <h1 className="text-[36px] font-[650] leading-[1.1] tracking-[-0.035em] text-ink sm:text-[46px]">
         <span className="type-once">
@@ -17,10 +27,35 @@ export function Hero() {
         </span>
       </h1>
       <p className="mt-4 max-w-[540px] text-base text-mute">
-        CS graduate from Ateneo de Davao. I build apps (with my best friend
-        Claude), lift, and run. May opportunities find me, or I&apos;ll find
-        them myself.
+        i&apos;m a full-stack developer and CS grad from davao. i build web apps
+        from the database to the screen, with an AI-assisted workflow: my best
+        friend claude helps me move faster, and i make the calls and check the
+        work. off the clock, i lift and run. looking for a full-time developer
+        role.
       </p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href={`mailto:${socialLinks.email}`} className={`${PILL} bg-ink font-semibold text-bg`}>
+          email me
+        </a>
+        {resumePath && (
+          <a href={resumePath} className={`${PILL} border border-line text-ink hover:bg-hi`}>
+            résumé
+          </a>
+        )}
+        <div className="flex gap-4">
+          {PROFILE_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={TEXT_LINK}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </header>
   );
 }

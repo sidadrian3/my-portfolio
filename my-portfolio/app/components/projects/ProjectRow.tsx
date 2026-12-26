@@ -2,11 +2,11 @@
 
 import type { Ref } from "react";
 import type { Project } from "app/lib/content/projects";
+import { ProjectMeta } from "./ProjectMeta";
 import { useScramble } from "./useScramble";
 
 type ProjectRowProps = {
   project: Project;
-  index: number;
   isOpen: boolean;
   buttonId: string;
   drawerId: string;
@@ -17,7 +17,6 @@ type ProjectRowProps = {
 
 export function ProjectRow({
   project,
-  index,
   isOpen,
   buttonId,
   drawerId,
@@ -42,9 +41,6 @@ export function ProjectRow({
         if (event.pointerType === "mouse") scramble();
       }}
     >
-      <span className="pr-idx text-[13px] tabular-nums">
-        {String(index + 1).padStart(2, "0")}
-      </span>
       <span className="pr-body min-w-0 flex-1">
         <span className="pr-mask block">
           <span className="pr-title block text-[15px] font-medium text-ink">
@@ -61,17 +57,7 @@ export function ProjectRow({
       <span className="tile-arrow text-faint" aria-hidden="true">
         {isOpen ? "↑" : "↓"}
       </span>
-      <span className="pr-meta flex items-baseline gap-3 text-[13px] tabular-nums text-faint">
-        {project.status === "live" ? (
-          <span className="flex items-center gap-1.5">
-            <span className="pr-live" aria-hidden="true" />
-            live
-          </span>
-        ) : (
-          <span>in progress</span>
-        )}
-        <span>{project.year}</span>
-      </span>
+      <ProjectMeta project={project} className="pr-meta" />
     </button>
   );
 }

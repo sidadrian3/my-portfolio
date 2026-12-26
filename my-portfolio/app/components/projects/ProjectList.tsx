@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { Project } from "app/lib/content/projects";
 import { useRevealOnce } from "../useRevealOnce";
+import { accentVars } from "./accentVars";
+import { ProjectLinks } from "./ProjectLinks";
 import { ProjectPeek } from "./ProjectPeek";
 import { ProjectPoster } from "./ProjectPoster";
 import { ProjectRow } from "./ProjectRow";
@@ -68,14 +70,12 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               style={
                 {
                   "--i": index,
-                  "--accent-dark": project.accent.dark,
-                  "--accent-light": project.accent.light,
+                  ...accentVars(project),
                 } as React.CSSProperties
               }
             >
               <ProjectRow
                 project={project}
-                index={index}
                 isOpen={isOpen}
                 buttonId={buttonId}
                 drawerId={drawerId}
@@ -109,21 +109,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                         {project.description}
                       </p>
                       <TechPills stack={project.stack} />
-                      {project.links && (
-                        <p className="flex flex-wrap gap-x-4 text-[15px]">
-                          {project.links.map((link) => (
-                            <a
-                              key={link.url}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                            >
-                              {link.label} ↗
-                            </a>
-                          ))}
-                        </p>
-                      )}
+                      {project.links && <ProjectLinks links={project.links} />}
                     </div>
                   </div>
                 </div>

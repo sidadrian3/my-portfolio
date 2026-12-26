@@ -1,3 +1,5 @@
+export const ASIDE_LINK = "text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
+
 function slugify(text: string) {
   return text
     .toLowerCase()

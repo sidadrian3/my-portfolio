@@ -14,7 +14,9 @@ export type Project = {
   description: string;
   stack: Tech[];
   links?: ProjectLink[];
+  featured?: boolean;
   image?: string;
+  imageAlt?: string;
   tint: string;
   accent: { dark: string; light: string };
 };
@@ -26,13 +28,13 @@ export const projects: Project[] = [
     year: 2026,
     kind: "web",
     status: "live",
-    summary:
-      "a household budget that shows what's safe to spend after every bill and goal.",
+    featured: true,
+    summary: "know what's safe to spend, after every bill and goal.",
     description:
       "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA. Next up is an assistant for questions about your spending: Claude decides what to look up, and the database does the adding.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
-      { label: "Live", url: "https://finance-app-wluh-eight.vercel.app" },
+      { label: "open app", url: "https://finance-app-wluh-eight.vercel.app" },
     ],
     tint: "#2b4f6e",
     accent: { dark: "#8fae86", light: "#123351" },

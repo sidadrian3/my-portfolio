@@ -7,6 +7,7 @@ import { hobbies } from "app/lib/content/hobbies";
 import { photos } from "app/lib/content/photos";
 import { PageHeader } from "app/components/PageHeader";
 import { RevealOnce } from "app/components/RevealOnce";
+import { OnRepeat } from "app/components/on-repeat/OnRepeat";
 
 export const metadata: Metadata = {
   title: "About",
@@ -75,7 +76,7 @@ export default function About() {
           <PhotoFan photos={photos} />
         </div>
       </Section>
-      <Section label="Experience" className="[animation:none]">
+      <Section label="Experience" id="experience" className="[animation:none]">
         <TimelineRail entries={experience} />
       </Section>
       <Section label="Education" className="[animation:none]">
@@ -90,6 +91,10 @@ export default function About() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section label="On repeat" id="on-repeat">
+        <OnRepeat />
       </Section>
     </div>
   );

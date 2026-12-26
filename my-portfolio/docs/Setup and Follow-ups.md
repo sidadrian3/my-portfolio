@@ -66,8 +66,7 @@ All live content is in `app/lib/content/` and `app/config.ts`.
 
 | Where | What to replace |
 |---|---|
-| `app/lib/content/experience.ts` | BANSAG `role: "[role]"` (your role there) |
-| `app/lib/content/experience.ts` | `end: "[end]"` on Ateneo de Davao University and Brokenshire College of Toril (graduation years, or `"now"`) |
+| `app/lib/content/experience.ts` | Optional: add `end: "<year>"` to Ateneo de Davao University and Brokenshire College of Toril. Until then only the start years show. |
 | `app/lib/content/photos.ts` | One shared `caption` constant (`"[event] · [place] · [date]"`) is used by all four photos. Give each photo its own caption string. The About stack's flip side and the Photos page both read it. |
 | `app/config.ts` → `resumePath` | Your résumé. Put the PDF in `public/` (for example `public/resume.pdf`) and set `resumePath` to `"/resume.pdf"`. Until then the intro has no résumé button. |
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { primeFlipSound } from "app/lib/flipSound";
 import { playCue, primeAudio } from "app/lib/sound";
 
 const controlFrom = (target: EventTarget | null) =>
@@ -24,6 +25,7 @@ export function PressSounds() {
     };
 
     const onClick = (event: MouseEvent) => {
+      primeFlipSound();
       const control = controlFrom(event.target);
       if (!control) return;
       if (playsOwnSound(control)) return primeAudio();
@@ -44,6 +46,7 @@ export function PressSounds() {
     const options = { capture: true, signal: listeners.signal };
     document.addEventListener("pointerdown", onPointerDown, options);
     document.addEventListener("click", onClick, options);
+    document.addEventListener("keydown", primeFlipSound, options);
     document.addEventListener("change", onChange, options);
     return () => listeners.abort();
   }, []);

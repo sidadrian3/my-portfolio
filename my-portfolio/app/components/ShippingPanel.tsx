@@ -9,17 +9,20 @@ import {
   yearFace,
   type BoardLayout,
   type BoardView,
+  turningColumns,
   type Cell,
   type Face,
   type StatKey,
 } from "app/lib/flipBoard";
+import { playFlipSound } from "app/lib/flipSound";
 import { formatNumber } from "app/lib/format";
 import type { ContributionCalendar } from "app/lib/github";
 import { clamp } from "app/lib/math";
 import { boardWords, dayNote, statsOf, viewNote } from "app/lib/shippingText";
+import { playCue } from "app/lib/sound";
 import { FlipBoard } from "./FlipBoard";
 import { ShippingStats } from "./ShippingStats";
-import { useBoardFlip } from "./useBoardFlip";
+import { useBoardFlip, type FlipCause } from "./useBoardFlip";
 import { useRevealOnce } from "./useRevealOnce";
 
 type ShippingPanelProps = { calendar: ContributionCalendar; summary: ContributionSummary };
@@ -63,8 +66,6 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
   const phase = useRevealOnce(board);
   const [active, setActive] = useState<Cell | null>(null);
-  const { flip, show } = useBoardFlip({ phase, onFlip: () => {} });
-
   const [wide, compact] = useMemo(
     () =>
       [wideLayout(calendar.weeks.length), compactLayout(calendar.weeks.length)].map((layout) => ({
@@ -73,6 +74,18 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
       })),
     [calendar, summary],
   );
+
+  const sound = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
+    // With reduced motion there is no flip to follow, so a press just taps.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (cause === "press") playCue("tap");
+      return;
+    }
+    const { layout, faces } = window.matchMedia("(min-width: 640px)").matches ? wide : compact;
+    const columns = turningColumns(faces[from], faces[to], layout);
+    playFlipSound({ columns, cols: layout.cols, ms, cause });
+  };
+  const { flip, show } = useBoardFlip({ phase, onFlip: sound });
 
   // Until something flips, the words around the board already describe the total it opens on.
   const view = flip.id === 0 ? "total" : flip.to;
@@ -149,6 +162,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         </p>
         <button
           type="button"
+          data-own-sound
           className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
           onClick={() => flipTo(view === "year" ? "total" : "year")}
         >

@@ -19,6 +19,7 @@ export function ShippingStats({ stats, phase, active, onPress }: ShippingStatsPr
         <button
           key={key}
           type="button"
+          data-own-sound
           aria-pressed={active === key}
           aria-label={`${label}, ${formatNumber(value)}, show on the board`}
           style={{ "--i": index } as React.CSSProperties}

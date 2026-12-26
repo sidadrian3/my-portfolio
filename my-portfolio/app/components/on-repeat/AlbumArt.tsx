@@ -11,7 +11,7 @@ export function AlbumArt({
   className?: string;
 }) {
   return (
-    <span className={`relative block aspect-square overflow-hidden bg-line after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-ink/10 after:content-[''] ${className}`}>
+    <span className={`relative block aspect-square overflow-hidden bg-line ${className}`}>
       {track.albumImageUrl && (
         // Unoptimised so the canvas colour sampling reads the original CORS-enabled Spotify image
         <Image
@@ -20,7 +20,7 @@ export function AlbumArt({
           fill
           sizes={sizes}
           crossOrigin="anonymous"
-          className="object-cover"
+          className="object-contain"
           unoptimized
         />
       )}

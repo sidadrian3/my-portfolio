@@ -23,11 +23,25 @@ export function FeaturedProject({ project }: { project: Project }) {
             <ProjectMeta project={project} />
           </div>
           <p className="text-pretty text-[15px] text-ink">{project.summary}</p>
-          <p className="text-[15px] leading-relaxed text-mute">{project.description}</p>
           <TechPills stack={project.stack} />
-          {project.links && (
-            <ProjectLinks links={project.links} linkClassName="inline-flex min-h-11 items-center" />
-          )}
+          <div className="relative">
+            {project.links && (
+              <div className="absolute left-0 top-0">
+                <ProjectLinks links={project.links} linkClassName="inline-flex min-h-11 items-center" />
+              </div>
+            )}
+            <details className="group">
+              <summary className="ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[14px] text-mute hover:text-ink [&::-webkit-details-marker]:hidden">
+                how it works
+                <span aria-hidden className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none">
+                  ↓
+                </span>
+              </summary>
+              <p className="text-pretty pb-2 pt-1 text-[15px] leading-relaxed text-mute">
+                {project.description}
+              </p>
+            </details>
+          </div>
         </div>
       </article>
     </RevealOnce>

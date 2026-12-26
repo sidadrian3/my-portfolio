@@ -36,9 +36,9 @@ export const projects: Project[] = [
     links: [
       { label: "open app", url: "https://finance-app-wluh-eight.vercel.app" },
     ],
-    image: "/projects/finance-app.png",
+    image: "/projects/finance-app-screens.png",
     imageAlt:
-      "Finance App home screen with demo data: total balance, what is safe to spend this month, quick log buttons and accounts.",
+      "Finance App on a computer and a phone, with demo data: total balance, what is safe to spend this month, accounts and upcoming bills.",
     tint: "#2b4f6e",
     accent: { dark: "#8fae86", light: "#123351" },
   },

@@ -15,7 +15,8 @@ export function PressSounds() {
     // A mouse sounds as the button goes down. Touch waits for the click, so scrolling stays silent.
     const onPointerDown = (event: PointerEvent) => {
       pressed = null;
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      // Ctrl+press opens a menu on macOS; where it opens a tab instead, the click still sounds.
+      if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
       const control = controlFrom(event.target);
       if (!control || playsOwnSound(control)) return;
       pressed = control;

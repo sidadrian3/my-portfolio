@@ -6,6 +6,7 @@ import { useRevealOnce } from "../useRevealOnce";
 import { ProjectPeek } from "./ProjectPeek";
 import { ProjectPoster } from "./ProjectPoster";
 import { ProjectRow } from "./ProjectRow";
+import { TechPills } from "./TechPills";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
@@ -103,13 +104,11 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                     <div className="w-full shrink-0 sm:w-[150px]">
                       <ProjectPoster project={project} framed />
                     </div>
-                    <div className="min-w-0 space-y-2">
+                    <div className="min-w-0 space-y-3">
                       <p className="text-[15px] leading-relaxed text-mute">
                         {project.description}
                       </p>
-                      <p className="text-[13px] text-faint">
-                        {project.stack.join(" · ")}
-                      </p>
+                      <TechPills stack={project.stack} />
                       {project.links && (
                         <p className="flex flex-wrap gap-x-4 text-[15px]">
                           {project.links.map((link) => (

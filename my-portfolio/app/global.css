@@ -755,6 +755,28 @@ body::after {
   }
 }
 
+/* Tech pills: brand colour mixed toward ink until the text keeps 4.5:1 on its own tint */
+.tech-pill {
+  --tech-mix: 65%;
+  color: color-mix(in srgb, var(--tech) var(--tech-mix), rgb(var(--ink)));
+  background: color-mix(in srgb, var(--tech) 14%, var(--tech-base, transparent));
+  border-color: color-mix(in srgb, var(--tech) 35%, transparent);
+}
+
+.light .tech-pill {
+  --tech-mix: 45%;
+}
+
+/* Posters stay dark in both themes */
+.poster {
+  --ink: 242 242 242;
+  --tech-base: #0d0d0d;
+}
+
+.light .poster .tech-pill {
+  --tech-mix: 65%;
+}
+
 /* Projects: per-row accent, wash, nudge, live dot and entrance */
 .pr-row {
   --accent: var(--accent-dark);

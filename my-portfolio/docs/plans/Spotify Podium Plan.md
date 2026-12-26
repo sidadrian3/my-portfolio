@@ -253,3 +253,28 @@ gone:         no "Recently played" anywhere on the page
 - [ ] **Step 4: Run `code-review`** from the commit before Task 1, against the spec. Fix what it confirms.
 - [ ] **Step 5: Add `## Outcome`** to this plan and commit `docs: spotify podium outcome`.
 - [ ] **Step 6: Sid checks** the strip while a song is really playing. Nothing was playing during design, so that state has only been seen with stand-in data.
+
+## Outcome
+
+**Pipeline outcome:** agentic, built in one session on `feat/spotify-podium`
+**Lane:** full
+**What was built:** "On repeat" is now a now playing strip above a podium: the top 3 of the last 4 weeks on home, and the top 10 with three time ranges on About. The cover shelf, tabs and Recently played list are gone, and the Spotify logo is on the card.
+
+**Decisions made:**
+- Below 390px the logo takes its own line at the top right: the longest label, "last played 59 minutes ago", does not fit beside it.
+- Unpressed buttons use the page background in the light theme, and the thin lines use ink at 10%, to match the mockups.
+- The line under the home podium on phones is kept from the mockups, though the spec's table does not list it.
+- One failed now playing check keeps the live song; two in a row end it.
+- A ranking that failed is fetched again when pressed again. A ranking that loaded is still fetched once.
+- With no song to show but Spotify reachable, the card shows the logo alone and keeps the rankings. "spotify's taking a break." is only for when Spotify cannot be reached.
+- A failure message holds the podium's height.
+
+**Verification:** UI verified: home and About × 360, 390, 1440px × dark and light · Throwaway scripts: colours and time 89, home 56, About 68, against the dev server and a production build in a copy. Real data: all blocks at least 4.98:1, no console errors, no sideways scroll. Animations reviewed against `review-animations`: no changes. Escalations: none
+
+**Review:** Two reviewers (standards, spec). No standards violations or security findings. Fixed: the card disappearing after a quiet month, collapsing on a failed ranking, showing an old error while the next ranking loaded, ending the live song on one failed check, and never retrying a failed ranking.
+
+**Left as they are:**
+- The three link components repeat their new-tab attributes and "title by artist" string.
+- `feeds.ts` repeats its fetch and error handling three times.
+
+**Still to do:** Check the strip while a song is really playing. That state has only been seen with stand-in data.

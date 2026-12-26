@@ -69,7 +69,7 @@ All live content is in `app/lib/content/` and `app/config.ts`.
 | `app/lib/content/experience.ts` | BANSAG `role: "[role]"` (your role there) |
 | `app/lib/content/experience.ts` | `end: "[end]"` on Ateneo de Davao University and Brokenshire College of Toril (graduation years, or `"now"`) |
 | `app/lib/content/photos.ts` | One shared `caption` constant (`"[event] · [place] · [date]"`) is used by all four photos. Give each photo its own caption string. The About stack's flip side and the Photos page both read it. |
-| `app/config.ts` → `metaData.now` | The line next to "Now" on the home page (currently "starting BANSAG with my friends from school") |
+| `app/config.ts` → `resumePath` | Your résumé. Put the PDF in `public/` (for example `public/resume.pdf`) and set `resumePath` to `"/resume.pdf"`. Until then the intro has no résumé button. |
 
 Copy drafted for you and worth a read-through, since it's in your voice: the bio in `app/components/Hero.tsx`, the four entries in `app/lib/content/hobbies.ts` (including "rank: don't ask."), project summaries in `app/lib/content/projects.ts`, and `metaData.description` in `app/config.ts`.
 

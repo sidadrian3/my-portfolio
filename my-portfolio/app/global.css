@@ -74,6 +74,14 @@ body {
   min-height: 100vh;
 }
 
+/* The page transition server-renders main at opacity 0; nothing lifts that without JavaScript */
+@media (scripting: none) {
+  main {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 body::before,
 body::after {
   content: "";

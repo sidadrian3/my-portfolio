@@ -21,6 +21,7 @@ import { clamp } from "app/lib/math";
 import { boardWords, dayNote, statsOf, viewNote } from "app/lib/shippingText";
 import { playCue } from "app/lib/sound";
 import { FlipBoard } from "./FlipBoard";
+import { useShippingHint } from "./ShippingHint";
 import { ShippingStats } from "./ShippingStats";
 import { useBoardFlip, type FlipCause } from "./useBoardFlip";
 import { useRevealOnce } from "./useRevealOnce";
@@ -66,6 +67,10 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
   const phase = useRevealOnce(board);
   const [active, setActive] = useState<Cell | null>(null);
+  const { arm, markHeard, setPress } = useShippingHint();
+  const armTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(armTimer.current), []);
   const [wide, compact] = useMemo(
     () =>
       [wideLayout(calendar.weeks.length), compactLayout(calendar.weeks.length)].map((layout) => ({
@@ -76,6 +81,8 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   );
 
   const sound = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
+    // The hint may appear once the first flip has finished, unless that flip was heard.
+    armTimer.current ??= setTimeout(arm, ms);
     // With reduced motion there is no flip to follow, so a press just taps.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (cause === "press") playCue("tap");
@@ -83,7 +90,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     }
     const { layout, faces } = window.matchMedia("(min-width: 640px)").matches ? wide : compact;
     const columns = turningColumns(faces[from], faces[to], layout);
-    playFlipSound({ columns, cols: layout.cols, ms, cause });
+    if (playFlipSound({ columns, cols: layout.cols, ms, cause })) markHeard();
   };
   const { flip, show } = useBoardFlip({ phase, onFlip: sound });
 
@@ -104,6 +111,15 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     setActive(null);
     show(next);
   };
+
+  useEffect(() => {
+    setPress((fromKeyboard) => {
+      // The hint hides once heard, so keyboard focus moves to the board it flipped.
+      if (fromKeyboard) board.current?.focus({ preventScroll: true });
+      flipTo(view === "year" ? "total" : "year");
+    });
+    return () => setPress(null);
+  });
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "Escape") return setActive(null);

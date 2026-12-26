@@ -67,7 +67,7 @@ export function IconToggle(props: IconToggleProps): JSX.Element; // sets data-ow
 export function IconTogglePlaceholder(): JSX.Element;            // the 40×40 aria-hidden span
 ```
 
-- [ ] **Step 1: Add the dependency to both lockfiles**
+- [x] **Step 1: Add the dependency to both lockfiles**
 
 ```bash
 npm install --save-exact cuelume@0.2.10
@@ -77,7 +77,7 @@ git diff --stat package.json package-lock.json pnpm-lock.yaml
 
 Expected: `pnpm-lock.yaml` gains only `cuelume` entries and one deprecation note.
 
-- [ ] **Step 2: Write `app/lib/sound.ts`**
+- [x] **Step 2: Write `app/lib/sound.ts`**
 
   - Storage key `sound`, value `"on"`; turning off removes the key. Every storage call is wrapped, so a blocked store falls back to the in-memory choice.
   - Keep one cached load promise so repeat calls share it. Clear it when the import fails, so the next toggle retries. A failure is swallowed: `setSound` never rejects.
@@ -85,18 +85,18 @@ Expected: `pnpm-lock.yaml` gains only `cuelume` entries and one deprecation note
   - After the load resolves, check that sound is still on before enabling or playing (Review Focus 1).
   - Off calls `setEnabled(false)`, which also cuts a sound that is still ringing.
 
-- [ ] **Step 3: Extract `IconToggle` and move `ThemeToggle` onto it**
+- [x] **Step 3: Extract `IconToggle` and move `ThemeToggle` onto it**
 
   Same classes as today's button, except the hover colour becomes `[@media(hover:hover)_and_(pointer:fine)]:hover:text-ink`, the form `OnRepeat.tsx` already uses. `ThemeToggle` keeps its labels and icons: sun while dark, moon while light.
 
-- [ ] **Step 4: Write `SoundToggle` and place it in the nav**
+- [x] **Step 4: Write `SoundToggle` and place it in the nav**
 
   - State is `boolean | null`. `null` renders the placeholder; an effect sets it from `restoreSound()`.
   - Labels: "Turn sounds on" when off, "Turn sounds off" when on. Icons: `FiVolume2` on, `FiVolumeX` off.
   - In `nav.tsx`, render it directly before `<ThemeToggle />`.
   - Phones only: link padding `px-1.5 sm:px-2.5`, link row `gap-0 sm:gap-2`, and `max-sm:-mr-2.5` on the wrapper that holds the links and both buttons.
 
-- [ ] **Step 5: Check**
+- [x] **Step 5: Check**
 
   Run typecheck and the browser script at the same time. The script asserts:
 
@@ -108,7 +108,7 @@ Expected: `pnpm-lock.yaml` gains only `cuelume` entries and one deprecation note
   - Library request aborted: no page error; with the request allowed again, turning off and on plays a tap (Review Focus 4).
   - At 360, 390 and 1440px, dark and light: no sideways scroll and no console errors. At 360px the gap after "sid." is about 18px.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add app/lib/sound.ts app/components/IconToggle.tsx app/components/SoundToggle.tsx app/components/ThemeToggle.tsx app/components/nav.tsx package.json package-lock.json pnpm-lock.yaml
@@ -125,7 +125,7 @@ git commit -m "feat(sound): add a speaker button that remembers the choice"
 
 **Interfaces produced:** `export function PressSounds(): null`, rendered once in `ClientLayout`.
 
-- [ ] **Step 1: Write `PressSounds`**
+- [x] **Step 1: Write `PressSounds`**
 
   An effect adds three capture listeners to `document` and removes them on cleanup. A control is `event.target.closest("a[href], button")`.
 
@@ -137,12 +137,12 @@ git commit -m "feat(sound): add a speaker button that remembers the choice"
 
   Remembering the control, instead of reading `pointerType` on `click`, covers Review Focus 2. The `detail` check covers Review Focus 5, because keyboard clicks report `0`.
 
-- [ ] **Step 2: Give the theme toggle and copy button their own sounds**
+- [x] **Step 2: Give the theme toggle and copy button their own sounds**
 
   - `ThemeToggle`: `playCue("toggle", isDark ? "forward" : "back")` in its click handler.
   - `CopyEmailButton`: add `data-own-sound` to the button, and call `playCue("success")` right after the clipboard write succeeds. The `mailto:` fallback stays silent.
 
-- [ ] **Step 3: Check**
+- [x] **Step 3: Check**
 
   Run typecheck, the browser script and the worktree build at the same time. The script turns sound on, then asserts:
 
@@ -158,7 +158,7 @@ git commit -m "feat(sound): add a speaker button that remembers the choice"
   - With sound off, none of these play.
   - `/`, `/about`, `/photos` and `/contact` at 360 and 1440px, dark and light: no console errors.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add app/components/PressSounds.tsx app/components/ClientLayout.tsx app/components/ThemeToggle.tsx app/components/CopyEmailButton.tsx
@@ -168,3 +168,19 @@ git commit -m "feat(sound): play sounds on presses, theme switch and email copie
 ---
 
 After both tasks: two-axis code review against the spec, then add the `## Outcome` section. Sid then listens on a computer and a real iPhone, because the script can only confirm that sounds start.
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** full
+**What was built:** A speaker button beside the theme toggle turns on click sounds (Cuelume 0.2.10, `bubble`, volume 0.8), off by default and remembered. Links, buttons and Contact chips tap; the theme switch and "email copied" have their own sounds.
+**Decisions made:**
+- One page-wide listener (`PressSounds`) instead of Cuelume's `bind()`, so new controls get the tap without any markup. A control that plays its own sound carries `data-own-sound` and must call `playCue` itself.
+- A mouse Ctrl+press is silent, because on macOS it only opens a menu. Where it opens a tab instead, the click still sounds. Added after review.
+- Middle-click stays silent: press sounds are for the main button only.
+- Review notes not acted on: `IconToggle`'s `on` prop reads oddly for the theme, and `data-own-sound` is an implicit contract. Both have two users.
+**Verification:** `npm run typecheck` and `npm run build` pass (build run in a temporary copy). UI verified in headless Chromium against the dev server: `/`, `/about`, `/photos`, `/contact` × 360 and 1440px × dark and light, plus the nav at 390px, with no sideways scroll or console errors. Mouse, touch, keyboard, swipe, hover, blocked storage and a failed download were checked. On the production build, Cuelume is not downloaded while sound is off. Escalations: none.
+**Still to do:** Listen on a computer and a real iPhone. The checks only confirm that a sound starts.
+**Notes:**
+- The browser checks tell cues apart by how many sources the `bubble` style starts: tap 2, theme switch 3, copied 1. A style change breaks that.
+- Changing the style or volume is two constants in `app/lib/sound.ts`.

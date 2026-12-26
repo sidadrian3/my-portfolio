@@ -1,5 +1,7 @@
 # Click Sounds Design Spec
 
+> **Changed 2026-12-26:** the speaker is now on by default for every visitor, only "off" is saved, and a hint that the site makes sounds is allowed. See "Speaker on by default" and "The sound hint" in [Shipping Flip Board Design Spec](Shipping%20Flip%20Board%20Design%20Spec.md). Where the two disagree, that spec wins.
+
 Source: GitHub issue #12, section 9. Status: approved 2026-12-26, then refined by a design pass (see the end). The sounds were chosen by ear on 2026-12-26.
 
 ## Intent

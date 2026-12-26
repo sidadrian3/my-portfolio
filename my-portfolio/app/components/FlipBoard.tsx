@@ -97,11 +97,12 @@ export function FlipBoard({ layout, calendar, faces, flip, active, onPick, onPre
         {to.map((level, i) => (level === from[i] ? null : dot(i, from[i], "board-out")))}
         {to.map((level, i) => (level === from[i] ? null : dot(i, level, "board-in")))}
         {flip.to === "year" &&
-          monthLabels(calendar, layout).map(({ name, col, band }) => (
+          monthLabels(calendar, layout).map(({ name, col, band, end }) => (
             <text
-              key={name + band}
-              className="board-month fill-[#a0a0a0] text-[10px]"
-              x={col * PITCH + 1}
+              key={`${band}-${col}`}
+              className={`fill-[#a0a0a0] text-[10px] ${flip.from ? "board-month" : ""}`}
+              x={end ? (col + 1) * PITCH - 1 : col * PITCH + 1}
+              textAnchor={end ? "end" : "start"}
               y={bands === 2 && band === 0 ? LABEL_ROW - 5 : height - 3}
             >
               {name}

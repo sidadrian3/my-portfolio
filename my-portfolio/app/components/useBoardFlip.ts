@@ -6,6 +6,7 @@ import type { RevealPhase } from "./useRevealOnce";
 
 const REVEAL_MS = 1600;
 const PRESS_MS = 900;
+const SETTLE_MS = 50;
 
 // `from` is null while the board is at rest.
 export type Flip = { id: number; from: BoardView | null; to: BoardView; ms: number };
@@ -34,6 +35,16 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
     setFlip(({ id }) => ({ id: id + 1, from: from === to ? null : from, to, ms }));
     if (from !== to) report.current(from, to, ms, cause);
   }, []);
+
+  // Back to rest once a flip ends, or showing a hidden layout (rotating a phone) would replay it.
+  useEffect(() => {
+    if (!flip.from) return;
+    const timer = setTimeout(
+      () => setFlip((now) => (now.id === flip.id ? { ...now, from: null } : now)),
+      flip.ms + SETTLE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [flip]);
 
   useEffect(() => {
     if (started.current) return;

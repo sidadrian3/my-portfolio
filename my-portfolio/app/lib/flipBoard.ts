@@ -119,12 +119,14 @@ const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "
 export function monthLabels(
   { weeks }: ContributionCalendar,
   { cols }: BoardLayout,
-): { name: string; col: number; band: number }[] {
+): { name: string; col: number; band: number; end: boolean }[] {
   return weeks.flatMap(({ days }, w) => {
     const first = days.find(({ date }) => date.endsWith("-01"));
     if (!first) return [];
     const name = monthName.format(new Date(`${first.date}T00:00:00Z`)).toLowerCase();
-    return [{ name, col: w % cols, band: Math.floor(w / cols) }];
+    const col = w % cols;
+    // A label in the last column has to grow leftwards or the board's edge cuts it off.
+    return [{ name, col, band: Math.floor(w / cols), end: col === cols - 1 }];
   });
 }
 

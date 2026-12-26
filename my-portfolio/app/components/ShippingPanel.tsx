@@ -107,6 +107,10 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     return () => document.removeEventListener("pointerdown", clear);
   }, [active]);
 
+  // Keeps the same object while the pointer stays on one day, so nothing redraws.
+  const pick = (cell: Cell | null) =>
+    setActive((now) => (now && cell && now.w === cell.w && now.d === cell.d ? now : cell));
+
   const flipTo = (next: BoardView) => {
     setActive(null);
     show(next);
@@ -135,7 +139,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     flip,
     active,
     onPick: (cell: Cell | null) => {
-      if (view === "year") setActive(cell);
+      if (view === "year") pick(cell);
     },
     onPress: (cell: Cell | null) => {
       if (view === "year") setActive(cell);
@@ -190,7 +194,8 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         stats={statsOf(summary)}
         phase={phase}
         active={view}
-        onPress={(key) => flipTo(view === key ? "year" : key)}
+        // Compared with the board itself, which shows the year before its first flip.
+        onPress={(key) => flipTo(flip.to === key ? "year" : key)}
       />
     </>
   );

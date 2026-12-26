@@ -2,7 +2,7 @@ import type { Tech } from "./tech";
 
 export type ProjectLink = { label: string; url: string };
 
-export type ProjectStatus = "live" | "in progress";
+export type ProjectStatus = "beta" | "in progress";
 
 export type Project = {
   slug: string;
@@ -11,6 +11,7 @@ export type Project = {
   kind: "web" | "mobile";
   status: ProjectStatus;
   summary: string;
+  note?: string;
   description: string;
   stack: Tech[];
   links?: ProjectLink[];
@@ -24,12 +25,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "finance-app",
-    title: "Finance App",
+    title: "BLOOM Finance App",
     year: 2026,
     kind: "web",
-    status: "live",
+    status: "beta",
     featured: true,
     summary: "know what's safe to spend, after every bill and goal.",
+    note: "planned for me, my girlfriend and our family to use, maybe for everyone someday. still in development: this beta works, but expect bugs.",
     description:
       "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA. Its AI advisor answers questions about your spending: Claude decides what to look up, and the database does the adding.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
@@ -38,7 +40,7 @@ export const projects: Project[] = [
     ],
     image: "/projects/finance-app-screens.png",
     imageAlt:
-      "Finance App on a computer and a phone, with demo data: total balance, what is safe to spend this month, accounts and upcoming bills.",
+      "BLOOM Finance App on a computer and a phone, with demo data: total balance, what is safe to spend this month, accounts and upcoming bills.",
     tint: "#2b4f6e",
     accent: { dark: "#8fae86", light: "#123351" },
   },

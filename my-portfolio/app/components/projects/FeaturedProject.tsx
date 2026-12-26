@@ -23,6 +23,7 @@ export function FeaturedProject({ project }: { project: Project }) {
             <ProjectMeta project={project} />
           </div>
           <p className="text-pretty text-[15px] text-ink">{project.summary}</p>
+          {project.note && <p className="text-pretty text-[14px] text-mute">{project.note}</p>}
           <TechPills stack={project.stack} />
           <div className="relative">
             {project.links && (

@@ -45,7 +45,7 @@ UI changes are verified in the browser at `http://localhost:3000` (`npm run dev`
 
 Impeccable (`.agents/skills/impeccable`) leads UI design.
 
-- **First UI task:** if `PRODUCT.md` is missing at the repo root, run `/impeccable init` before designing. This applies to small changes and UI fixes too.
+- **First UI task:** if `PRODUCT.md` is missing beside this file, run `/impeccable init` before designing. This applies to small changes and UI fixes too.
 - **Detector:** before review, run `.agents/skills/impeccable/scripts/impeccable detect <changed UI files>`. For pages reachable without logging in, also run it on the `http://localhost:3000` URL: a `.tsx` scan misses contrast and text-size rules. Exit code 2 means findings.
 - **Findings:** fix what the change introduced. Report older findings, don't fix them.
 - **Precedence:** project tokens, components and coding standards win over Impeccable's advice.

@@ -21,7 +21,7 @@ function yearsLabel({ start, end, current }: TimelineEntry) {
 
 function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
   return (
-    <RevealOnce>
+    <RevealOnce threshold={0}>
       <ol>
         {entries.map((entry, index) => {
           const first = index === 0;
@@ -71,6 +71,18 @@ export default function About() {
   return (
     <div className="flex w-full flex-col">
       <PageHeader title="about">the longer version.</PageHeader>
+      <div className="max-w-[540px] space-y-4 text-base text-mute">
+        <p>
+          i studied computer science at Ateneo de Davao, where i joined SAMAHAN&apos;s student
+          developers and worked on ADTO, a platform for university events. as an intern at Orange
+          &amp; Bronze, i practiced taking code that already exists and giving it a better design.
+        </p>
+        <p>
+          these days i build my own apps: one that tells a household what&apos;s safe to spend and
+          has its own AI advisor, and one that handles rent and water bills for a small rental
+          property.
+        </p>
+      </div>
       <Section label="Snapshots">
         <div className="text-center">
           <PhotoFan photos={photos} />

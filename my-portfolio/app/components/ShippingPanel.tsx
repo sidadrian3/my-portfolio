@@ -1,65 +1,167 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { ContributionCalendar } from "app/lib/github";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContributionSummary } from "app/lib/contributions";
-import { ContributionGrid, type GraphHighlight } from "./ContributionGrid";
-import { ShippingStats, type StatKey } from "./ShippingStats";
+import {
+  compactLayout,
+  wideLayout,
+  wordFace,
+  yearFace,
+  type BoardLayout,
+  type BoardView,
+  type Cell,
+  type Face,
+  type StatKey,
+} from "app/lib/flipBoard";
+import { formatNumber } from "app/lib/format";
+import type { ContributionCalendar } from "app/lib/github";
+import { clamp } from "app/lib/math";
+import { boardWords, dayNote, statsOf, viewNote } from "app/lib/shippingText";
+import { FlipBoard } from "./FlipBoard";
+import { ShippingStats } from "./ShippingStats";
+import { useBoardFlip } from "./useBoardFlip";
 import { useRevealOnce } from "./useRevealOnce";
 
 type ShippingPanelProps = { calendar: ContributionCalendar; summary: ContributionSummary };
 
-function highlightFor(key: StatKey | null, summary: ContributionSummary): GraphHighlight | null {
-  switch (key) {
-    case "total":
-      return { kind: key };
-    case "current":
-    case "longest": {
-      const { from, to } = summary[key];
-      return from && to ? { kind: key, from, to } : null;
-    }
-    case "best":
-      return summary.best ? { kind: key, date: summary.best.date } : null;
-    default:
-      return null;
-  }
+const ARROWS: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+function facesOf(
+  calendar: ContributionCalendar,
+  summary: ContributionSummary,
+  layout: BoardLayout,
+): Record<BoardView, Face> {
+  const spell = (key: StatKey) => wordFace(boardWords(key, summary, layout), layout);
+  return {
+    year: yearFace(calendar, layout),
+    total: spell("total"),
+    current: spell("current"),
+    longest: spell("longest"),
+    best: spell("best"),
+  };
+}
+
+function cellForKey(key: string, active: Cell | null, { weeks }: ContributionCalendar): Cell | null {
+  const lastWeek = weeks.length - 1;
+  const last = { w: lastWeek, d: weeks[lastWeek].days.length - 1 };
+  if (key === "Home") return { w: 0, d: 0 };
+  if (key === "End") return last;
+
+  const step = ARROWS[key];
+  if (!step) return null;
+  const from = active ?? last;
+  const w = clamp(from.w + step[0], 0, lastWeek);
+  return { w, d: clamp(from.d + step[1], 0, weeks[w].days.length - 1) };
 }
 
 export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
-  const wrapper = useRef<HTMLDivElement>(null);
-  const phase = useRevealOnce(wrapper);
-  const [preview, setPreview] = useState<StatKey | null>(null);
-  const [pinned, setPinned] = useState<StatKey | null>(null);
+  const board = useRef<HTMLDivElement>(null);
+  const phase = useRevealOnce(board);
+  const [active, setActive] = useState<Cell | null>(null);
+  const { flip, show } = useBoardFlip({ phase, onFlip: () => {} });
 
-  const shown = pinned ?? preview;
-  const highlight = highlightFor(shown, summary);
+  const [wide, compact] = useMemo(
+    () =>
+      [wideLayout(calendar.weeks.length), compactLayout(calendar.weeks.length)].map((layout) => ({
+        layout,
+        faces: facesOf(calendar, summary, layout),
+      })),
+    [calendar, summary],
+  );
 
-  const clearHighlight = () => {
-    setPreview(null);
-    setPinned(null);
+  // Until something flips, the words around the board already describe the total it opens on.
+  const view = flip.id === 0 ? "total" : flip.to;
+
+  // Touch has no hover, so a tap elsewhere is what clears the picked day.
+  useEffect(() => {
+    if (!active) return;
+    const clear = (event: PointerEvent) => {
+      if (!board.current?.contains(event.target as Node)) setActive(null);
+    };
+    document.addEventListener("pointerdown", clear);
+    return () => document.removeEventListener("pointerdown", clear);
+  }, [active]);
+
+  const flipTo = (next: BoardView) => {
+    setActive(null);
+    show(next);
   };
 
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape") return setActive(null);
+    const next = cellForKey(event.key, active, calendar);
+    if (!next) return;
+    event.preventDefault();
+    if (view !== "year") show("year");
+    setActive(next);
+  };
+
+  const boardProps = {
+    calendar,
+    flip,
+    active,
+    onPick: (cell: Cell | null) => {
+      if (view === "year") setActive(cell);
+    },
+    onPress: (cell: Cell | null) => {
+      if (view === "year") setActive(cell);
+      else flipTo("year");
+    },
+  };
+
+  const activeDay = active && calendar.weeks[active.w].days[active.d];
+
   return (
-    <div
-      ref={wrapper}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") clearHighlight();
-      }}
-    >
+    <>
+      <div
+        ref={board}
+        role="group"
+        tabIndex={0}
+        aria-label={`Contribution board, ${formatNumber(summary.total)} contributions in the last year. Use the arrow keys to explore days.`}
+        data-view={flip.to}
+        className="-mx-1.5 -mt-1.5 cursor-pointer rounded-[10px] bg-board-panel px-3 py-2 sm:-mx-2 sm:-mt-2 sm:px-3.5 sm:pb-2.5 sm:pt-[18px]"
+        onKeyDown={onKeyDown}
+        onBlur={() => setActive(null)}
+      >
+        <div className="hidden sm:block">
+          <FlipBoard {...wide} {...boardProps} />
+        </div>
+        <div className="mx-auto max-w-[420px] sm:hidden">
+          <FlipBoard {...compact} {...boardProps} />
+        </div>
+      </div>
+
+      <div className="mb-3.5 mt-3 flex min-h-11 items-center justify-between gap-3">
+        <p aria-live="polite" className="text-[14px] leading-snug text-mute">
+          {view !== "year" && viewNote(view, summary)}
+          {view === "year" && activeDay && dayNote(activeDay.count, activeDay.date)}
+          {view === "year" && !activeDay && (
+            <>
+              every dot is a day. <span className="[@media(hover:none)]:hidden">point at one</span>
+              <span className="hidden [@media(hover:none)]:inline">tap one</span>
+            </>
+          )}
+        </p>
+        <button
+          type="button"
+          className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+          onClick={() => flipTo(view === "year" ? "total" : "year")}
+        >
+          {view === "year" ? "show the total" : "show the year"}
+        </button>
+      </div>
+
       <ShippingStats
-        summary={summary}
+        stats={statsOf(summary)}
         phase={phase}
-        active={pinned ?? preview}
-        pinned={pinned}
-        onPreview={setPreview}
-        onToggle={(key) => setPinned((current) => (current === key ? null : key))}
+        active={view}
+        onPress={(key) => flipTo(view === key ? "year" : key)}
       />
-      <ContributionGrid
-        calendar={calendar}
-        wave={phase}
-        highlight={highlight}
-        onPointerEnterGraph={clearHighlight}
-      />
-    </div>
+    </>
   );
 }

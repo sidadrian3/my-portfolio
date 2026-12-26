@@ -16,12 +16,13 @@ module.exports = {
         hi: token("hi"),
         surface: token("surface"),
         "accent-now": token("accent-now"),
-        contrib: {
-          0: token("contrib-0"),
-          1: token("contrib-1"),
-          2: token("contrib-2"),
-          3: token("contrib-3"),
-          4: token("contrib-4"),
+        board: {
+          panel: token("board-panel"),
+          off: token("board-off"),
+          1: token("board-1"),
+          2: token("board-2"),
+          3: token("board-3"),
+          4: token("board-4"),
         },
       },
       fontFamily: {

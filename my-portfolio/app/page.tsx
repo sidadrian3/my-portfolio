@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { socialLinks } from "./config";
 import { experience } from "./lib/content/experience";
@@ -9,10 +8,7 @@ import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
 import { FeaturedProject } from "./components/projects/FeaturedProject";
 import { ProjectList } from "./components/projects/ProjectList";
-import {
-  ContributionGraph,
-  ContributionGraphSkeleton,
-} from "./components/ContributionGraph";
+import { ContributionGraph } from "./components/ContributionGraph";
 import { CurrentTrack } from "./components/on-repeat/CurrentTrack";
 
 const featuredProjects = projects.filter((project) => project.featured);
@@ -58,9 +54,8 @@ export default function Page() {
           </a>
         }
       >
-        <Suspense fallback={<ContributionGraphSkeleton />}>
-          <ContributionGraph login="sidadrian3" />
-        </Suspense>
+        {/* No Suspense: the page is prebuilt, and a boundary would hide the board without JavaScript */}
+        <ContributionGraph login="sidadrian3" />
       </Section>
 
       <Section

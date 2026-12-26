@@ -50,9 +50,9 @@ export const projects: Project[] = [
     year: 2026,
     kind: "web",
     status: "in progress",
-    summary: "rent and metered water billing for a small rental property.",
+    summary: "rent and metered water billing, built for one client's rental property.",
     description:
-      "A management system for a small rental property. Rent is billed on each tenant's own rent day; water is billed for every unit at once, from sub-meter readings and the water district's bill. Tenants pay in cash or by transfer and report it, staff confirm it, and reminders go out by email and in the app. The owner, staff and tenants each get their own portal. Still in progress, so the code stays private.",
+      "A management system I custom-built for a client who owns a small rental property. It's for that property only, not open to the public. Rent is billed on each tenant's own rent day; water is billed for every unit at once, from sub-meter readings and the water district's bill. Tenants pay in cash or by transfer and report it, staff confirm it, and reminders go out by email and in the app. The owner, staff and tenants each get their own portal. Still in progress, and the code stays private.",
     stack: [
       "Next.js",
       "NestJS",

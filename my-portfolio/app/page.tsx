@@ -4,6 +4,7 @@ import { metaData, socialLinks } from "./config";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
 import { Section } from "./components/Section";
+import { FeaturedProject } from "./components/projects/FeaturedProject";
 import { ProjectList } from "./components/projects/ProjectList";
 import {
   ContributionGraph,
@@ -14,6 +15,8 @@ import { NowLine } from "./components/NowLine";
 import { RevealOnce } from "./components/RevealOnce";
 
 const ASIDE_LINK = "text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
+const featuredProjects = projects.filter((project) => project.featured);
+const otherProjects = projects.filter((project) => !project.featured);
 
 export default function Page() {
   return (
@@ -27,7 +30,12 @@ export default function Page() {
       </Section>
 
       <Section label="Projects" id="projects" className="[animation:none]">
-        <ProjectList projects={projects} />
+        <div className="space-y-3">
+          {featuredProjects.map((project) => (
+            <FeaturedProject key={project.slug} project={project} />
+          ))}
+          <ProjectList projects={otherProjects} />
+        </div>
       </Section>
 
       <Section

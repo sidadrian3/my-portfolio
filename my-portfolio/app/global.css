@@ -442,17 +442,17 @@ body::after {
   }
 
   @media (scripting: enabled) {
-    [data-reveal="idle"] .ship-stat {
+    [data-reveal="idle"] .reveal-rise {
       opacity: 0;
     }
 
-    [data-reveal="play"] .ship-stat {
-      animation: ship-rise 560ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-      animation-delay: calc(var(--i) * 70ms);
+    [data-reveal="play"] .reveal-rise {
+      animation: reveal-rise 560ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
     }
   }
 
-  @keyframes ship-rise {
+  @keyframes reveal-rise {
     from {
       opacity: 0;
       transform: translateY(12px);
@@ -808,10 +808,6 @@ body::after {
   transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.pr-idx {
-  color: var(--accent);
-}
-
 .pr-mask {
   overflow: hidden;
 }
@@ -884,7 +880,7 @@ body::after {
       transform: translateY(105%);
     }
 
-    [data-reveal="idle"] :is(.pr-idx, .pr-meta) {
+    [data-reveal="idle"] .pr-meta {
       opacity: 0;
     }
 
@@ -898,7 +894,7 @@ body::after {
       animation-delay: calc(var(--i) * 110ms + 170ms);
     }
 
-    [data-reveal="play"] :is(.pr-idx, .pr-meta) {
+    [data-reveal="play"] .pr-meta {
       animation: now-fade 500ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
       animation-delay: calc(var(--i) * 110ms + 350ms);
     }

@@ -75,7 +75,8 @@ Copy drafted for you and worth a read-through, since it's in your voice: the bio
 
 ## 3. Optional
 
-- **Project screenshots.** Put images in `public/projects/` (for example `adto.png`) and add `image: "/projects/adto.png"` to that project in `app/lib/content/projects.ts`. The peek and the drawer show it instead of the generated poster. Use roughly a 1.6:1 landscape crop (the peek is 220×136), at least 440 px wide for sharp screens. Leave the NDA project without one.
+- **Finance App screenshot.** Save it as `public/projects/finance-app.png`, 1600×1000 (16:10), showing **sample data only**, never your real household figures. Then add `image: "/projects/finance-app.png"` and an `imageAlt` that describes what the screen shows to the Finance App entry in `app/lib/content/projects.ts`. Until then the featured card shows the generated poster.
+- **Other project screenshots.** Same folder, with `image` and `imageAlt` on the project. The peek and the drawer show it instead of the generated poster. Use roughly a 1.6:1 landscape crop (the peek is 220×136), at least 440 px wide for sharp screens. Leave the NDA project without one.
 - **Custom domain.** When you have one, change `metaData.baseUrl` in `app/config.ts` (used for link previews, the sitemap and the share image) and add the domain in Vercel.
 - **README.** It still describes the old site (Next.js 13, pnpm, a contact form, React Type Animation). Worth a rewrite when you have a moment.
 - **Unused packages.** `react-type-animation`, `next-mdx-remote`, `katex`, `react-tweet`, `feed`, `react-youtube`, `react-wrap-balancer`, `sugar-high`, `rehype-katex`, `remark-math` and `@tailwindcss/typography` are no longer used. Removing them means updating both `package-lock.json` and `pnpm-lock.yaml`, so it is a separate small task.

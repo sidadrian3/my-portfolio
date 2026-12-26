@@ -75,7 +75,6 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             >
               <ProjectRow
                 project={project}
-                index={index}
                 isOpen={isOpen}
                 buttonId={buttonId}
                 drawerId={drawerId}

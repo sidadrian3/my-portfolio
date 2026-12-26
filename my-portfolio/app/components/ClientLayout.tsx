@@ -1,6 +1,7 @@
 "use client";
 
 import { Navbar } from "../components/nav";
+import { PressSounds } from "./PressSounds";
 import { MotionConfig, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -18,6 +19,7 @@ export default function ClientLayout({
       <div className="relative isolate flex min-h-screen w-full min-w-0 flex-col">
         <div data-lamp aria-hidden className="lamp" />
         <Navbar />
+        <PressSounds />
         <div className="mx-auto flex w-full max-w-[720px] flex-grow flex-col px-4 sm:px-7">
           <motion.main
             key={pathname}

@@ -9,10 +9,10 @@ export function ProjectMeta({
 }) {
   return (
     <span className={`flex items-baseline gap-3 text-[13px] tabular-nums text-faint ${className}`}>
-      {project.status === "live" ? (
+      {project.status === "beta" ? (
         <span className="flex items-center gap-1.5">
           <span className="pr-live" aria-hidden="true" />
-          live
+          beta
         </span>
       ) : (
         <span>in progress</span>

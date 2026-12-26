@@ -23,6 +23,7 @@ function PosterBody({
           alt={project.imageAlt ?? ""}
           fill
           sizes={large ? "(min-width: 720px) 664px, 100vw" : "220px"}
+          priority={large}
           className="object-cover"
         />
       ) : (
@@ -65,7 +66,7 @@ export function ProjectPoster({
   framed?: boolean;
   large?: boolean;
 }) {
-  const largeShape = project.image ? "aspect-[16/10]" : "aspect-[5/2]";
+  const largeShape = project.image ? "aspect-[2/1]" : "aspect-[5/2]";
   // The large poster is clipped by its card, so it takes no corners of its own
   const shape = large ? largeShape : "aspect-[220/136] rounded-[4px]";
 

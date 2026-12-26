@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { playCue, primeAudio } from "app/lib/sound";
 
 const controlFrom = (target: EventTarget | null) =>
-  target instanceof Element ? target.closest("a[href], button") : null;
+  target instanceof Element ? target.closest("a[href], button, summary") : null;
 
 const playsOwnSound = (control: Element) => control.hasAttribute("data-own-sound");
 

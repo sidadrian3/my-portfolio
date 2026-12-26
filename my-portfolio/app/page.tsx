@@ -5,6 +5,7 @@ import { experience } from "./lib/content/experience";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
 import { Section } from "./components/Section";
+import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
 import { FeaturedProject } from "./components/projects/FeaturedProject";
 import { ProjectList } from "./components/projects/ProjectList";
@@ -72,6 +73,17 @@ export default function Page() {
         }
       >
         <CurrentTrack />
+      </Section>
+
+      <Section
+        label="Say hi"
+        aside={
+          <Link href="/contact" className={ASIDE_LINK}>
+            write me a note →
+          </Link>
+        }
+      >
+        <SayHi email={socialLinks.email} />
       </Section>
     </div>
   );

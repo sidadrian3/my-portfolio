@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { defaultTopic, type NoteTopic } from "app/lib/content/contacts";
-import { CopyEmailButton } from "./CopyEmailButton";
+import { CopyEmailButton } from "app/components/CopyEmailButton";
 
 const MESSAGE_LIMIT = 1000;
 const COUNTER_FROM = 900;

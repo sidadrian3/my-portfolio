@@ -16,7 +16,7 @@ export type Featured = { label: string; track: SpotifyTrack; live: boolean };
 export type OnRepeatStatus = "loading" | "ready" | "failed";
 
 type Seen = { track: SpotifyTrack; at: number };
-type Check = { playing: SpotifyTrack | null; seen: Seen | null; at: number };
+type Check = { playing: SpotifyTrack | null; seen: Seen | null; at: number; reached: boolean };
 
 function playingTrack(data: NowPlayingData | null): SpotifyTrack | null {
   return data?.isPlaying && data.title && data.songUrl ? (data as SpotifyTrack) : null;
@@ -28,17 +28,27 @@ function useListening() {
 
   useEffect(() => {
     let cancelled = false;
+    let misses = 0;
 
     const checkNow = async () => {
       if (document.hidden) return;
-      const playing = playingTrack(await fetchNowPlaying());
+      const data = await fetchNowPlaying();
       if (cancelled) return;
       const at = Date.now();
-      setCheck((prev) => ({
-        playing,
-        seen: playing ? { track: playing, at } : (prev?.seen ?? null),
-        at,
-      }));
+      const playing = playingTrack(data);
+      misses = data ? 0 : misses + 1;
+      // One failed check is not the end of a song
+      const keepPrevious = misses === 1;
+      setCheck((prev) =>
+        prev && keepPrevious
+          ? prev
+          : {
+              playing,
+              seen: playing ? { track: playing, at } : (prev?.seen ?? null),
+              at,
+              reached: data !== null,
+            }
+      );
     };
 
     const checkLastPlayed = async () => {
@@ -95,9 +105,12 @@ export function useOnRepeat(limit: number): {
     (id: RankingId) => {
       if (requested.current.has(id)) return;
       requested.current.add(id);
-      void fetchRanking(id, limit).then((tracks) =>
-        setRankings((prev) => ({ ...prev, [id]: tracks }))
-      );
+      // A retry goes back to loading instead of showing the old failure
+      setRankings((prev) => (prev[id] === null ? { ...prev, [id]: undefined } : prev));
+      void fetchRanking(id, limit).then((tracks) => {
+        if (!tracks) requested.current.delete(id);
+        setRankings((prev) => ({ ...prev, [id]: tracks }));
+      });
     },
     [limit]
   );
@@ -111,7 +124,8 @@ export function useOnRepeat(limit: number): {
     check &&
     (check.playing ||
       (lastPlayed !== undefined && (featured || rankings.short_term !== undefined)));
-  const status = !certain ? "loading" : featured ? "ready" : "failed";
+  const unreachable = check && !featured && !check.reached && rankings.short_term === null;
+  const status = !certain ? "loading" : unreachable ? "failed" : "ready";
 
   return { status, featured: status === "ready" ? featured : null, rankings, load };
 }

@@ -103,3 +103,15 @@ export function PodiumSkeleton({ full = false }: { full?: boolean }) {
     </div>
   );
 }
+
+// Holds the podium's height, so a failure does not move the page
+export function PodiumMessage({ full = false, children }: { full?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      <div className="invisible">
+        <PodiumSkeleton full={full} />
+      </div>
+      <p className="absolute inset-0 text-[15px] text-mute">{children}</p>
+    </div>
+  );
+}

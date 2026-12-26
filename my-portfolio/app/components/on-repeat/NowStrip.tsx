@@ -7,6 +7,24 @@ const ROW = "flex gap-3 max-[389px]:min-h-[90px] max-[389px]:items-center sm:gap
 const COVER = "w-[72px] shrink-0 rounded-lg";
 const LOGO = { width: 77, height: 21 };
 
+function SpotifyLogo() {
+  return (
+    <>
+      <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end [.light_&]:hidden" />
+      <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end [.light_&]:block" />
+    </>
+  );
+}
+
+// With no song to show, Spotify still has to be credited for the rankings
+export function LogoRow() {
+  return (
+    <div className="flex flex-col items-end">
+      <SpotifyLogo />
+    </div>
+  );
+}
+
 export function NowStrip({ label, track, live }: Featured) {
   return (
     <a
@@ -24,8 +42,7 @@ export function NowStrip({ label, track, live }: Featured) {
             {live && <span className="h-[7px] w-[7px] rounded-full bg-accent-now" aria-hidden="true" />}
             {label}
           </span>
-          <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end [.light_&]:hidden" />
-          <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end [.light_&]:block" />
+          <SpotifyLogo />
         </span>
         <span className="mt-0.5 block truncate text-[18px] font-[650] leading-[27px] tracking-[-0.02em] text-ink decoration-1 underline-offset-4 group-hover:underline sm:text-[22px]">
           {track.title}

@@ -1,4 +1,4 @@
-import { NowStrip, NowStripSkeleton } from "./NowStrip";
+import { LogoRow, NowStrip, NowStripSkeleton } from "./NowStrip";
 import type { Featured, OnRepeatStatus } from "./useOnRepeat";
 
 export function SpotifyBreak() {
@@ -18,7 +18,8 @@ export function OnRepeatCard({
 
   return (
     <div className="rounded-2xl bg-surface p-4 sm:p-6">
-      {featured ? <NowStrip {...featured} /> : <NowStripSkeleton />}
+      {status === "loading" && <NowStripSkeleton />}
+      {status === "ready" && (featured ? <NowStrip {...featured} /> : <LogoRow />)}
       <div className="my-4 h-px bg-ink/10 sm:my-5" />
       {children}
     </div>

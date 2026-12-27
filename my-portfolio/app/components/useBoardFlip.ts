@@ -30,7 +30,9 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
   const [settled, setSettled] = useState(false);
   const current = useRef<BoardView>("total");
   const started = useRef(false);
-  const pendingReturn = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // When the current flip lands, set only while a return is still pending
+  const returnFrom = useRef<number | null>(null);
   const report = useRef(onFlip);
 
   useEffect(() => {
@@ -59,18 +61,18 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
   useEffect(() => {
     if (!flip.cause) return;
     const returns = flip.cause === "reveal" && flip.to === "total";
-    const timer = setTimeout(
+    returnFrom.current = returns ? Date.now() + flip.ms : null;
+    timer.current = setTimeout(
       () => {
-        pendingReturn.current = null;
+        returnFrom.current = null;
         if (returns) start("year", PRESS_MS, "reveal");
         else setSettled(true);
       },
       returns ? flip.ms + HOLD_MS : flip.ms,
     );
-    if (returns) pendingReturn.current = timer;
     return () => {
-      clearTimeout(timer);
-      pendingReturn.current = null;
+      clearTimeout(timer.current);
+      returnFrom.current = null;
     };
   }, [flip.id, flip.cause, flip.to, flip.ms, start]);
 
@@ -86,12 +88,13 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
 
   const show = useCallback((view: BoardView) => start(view, PRESS_MS, "press"), [start]);
 
-  // Stops the automatic return and leaves the flip on screen running.
+  // Stops the automatic return; the board counts as settled once the flip on screen lands.
   const hold = useCallback(() => {
-    if (pendingReturn.current === null) return;
-    clearTimeout(pendingReturn.current);
-    pendingReturn.current = null;
-    setSettled(true);
+    if (returnFrom.current === null) return;
+    const left = Math.max(0, returnFrom.current - Date.now());
+    returnFrom.current = null;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setSettled(true), left);
   }, []);
 
   return { flip, show, hold, settled };

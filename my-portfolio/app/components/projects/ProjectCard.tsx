@@ -1,6 +1,7 @@
 import type { Project } from "app/lib/content/projects";
 import { RevealOnce } from "../RevealOnce";
 import { accentVars } from "./accentVars";
+import { BillingDiagram } from "./BillingDiagram";
 import { ProjectLinks } from "./ProjectLinks";
 import { ProjectMeta } from "./ProjectMeta";
 import { ProjectPoster } from "./ProjectPoster";
@@ -16,9 +17,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         className="pr-card reveal-rise overflow-hidden rounded-2xl bg-surface"
         style={accentVars(project) as React.CSSProperties}
       >
-        {project.image && (
-          <ProjectPoster src={project.image} alt={project.imageAlt ?? ""} priority={priority} />
-        )}
+        {project.image && <ProjectPoster image={project.image} priority={priority} />}
+        {project.diagram === "billing" && <BillingDiagram />}
         <div className="space-y-3 px-4 pb-3 pt-4 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-[18px] font-[650] leading-tight tracking-[-0.01em] text-ink">
@@ -27,6 +27,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             <ProjectMeta project={project} />
           </div>
           <p className="text-pretty text-[15px] text-ink">{project.summary}</p>
+          <p className="text-pretty text-[14px] text-mute">{project.detail}</p>
           {project.note && <p className="text-pretty text-[14px] text-mute">{project.note}</p>}
           <TechPills stack={project.stack} />
           <div className="relative">

@@ -1,18 +1,19 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
+import type { ProjectImage } from "app/lib/content/projects";
 
-type ProjectPosterProps = { src: string; alt: string; priority: boolean };
+type ProjectPosterProps = { image: ProjectImage; priority: boolean };
 
-export function ProjectPoster({ src, alt, priority }: ProjectPosterProps) {
+export function ProjectPoster({ image, priority }: ProjectPosterProps) {
+  const shared = { alt: image.alt, fill: true, priority, className: "object-cover" };
+  const { props: wide } = getImageProps({ ...shared, src: image.src, sizes: "664px" });
+  const { props: phone } = getImageProps({ ...shared, src: image.phoneSrc, sizes: "100vw" });
+
   return (
-    <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#0d0d0d]">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(min-width: 720px) 664px, 100vw"
-        priority={priority}
-        className="object-cover"
-      />
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0d0d0d] sm:aspect-[2/1]">
+      <picture>
+        <source media="(min-width: 640px)" srcSet={wide.srcSet} sizes={wide.sizes} />
+        <img {...phone} alt={image.alt} />
+      </picture>
     </div>
   );
 }

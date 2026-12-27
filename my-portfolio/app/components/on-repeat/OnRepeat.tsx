@@ -8,7 +8,7 @@ import { RetryMessage } from "./RetryMessage";
 import { useOnRepeat } from "./useOnRepeat";
 
 export function OnRepeat() {
-  const { status, featured, rankings, load, retry, retryState } = useOnRepeat(10);
+  const { status, featured, rankings, load, retry, retryState, retryAt } = useOnRepeat(10);
   const [selected, setSelected] = useState<RankingId>("short_term");
   const [shown, setShown] = useState<RankingId>("short_term");
 
@@ -23,7 +23,7 @@ export function OnRepeat() {
   };
 
   return (
-    <OnRepeatCard status={status} featured={featured} onRetry={retry} retryState={retryState}>
+    <OnRepeatCard status={status} featured={featured} onRetry={retry} retryState={retryState} retryAt={retryAt}>
       <div role="group" aria-label="Which ranking" className="grid grid-cols-3 gap-2 max-[343px]:grid-cols-[auto_auto_auto]">
         {RANKINGS.map(({ id, label }) => (
           <button
@@ -43,7 +43,7 @@ export function OnRepeat() {
         {tracks === undefined && <PodiumSkeleton full />}
         {tracks === null && (
           <PodiumMessage>
-            <RetryMessage onRetry={retry} retryState={retryState}>
+            <RetryMessage onRetry={retry} retryState={retryState} retryAt={retryAt}>
               couldn&apos;t load these.
             </RetryMessage>
           </PodiumMessage>

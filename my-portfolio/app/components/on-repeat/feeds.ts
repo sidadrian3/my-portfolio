@@ -22,17 +22,6 @@ function fetchWithTimeout(url: string) {
   return fetch(url, { signal: controller.signal });
 }
 
-async function fetchTracks(url: string): Promise<SpotifyTrack[] | null> {
-  try {
-    const res = await fetchWithTimeout(url);
-    if (!res.ok) return null;
-    const json: { items?: SpotifyTrack[] } = await res.json();
-    return json.items ?? null;
-  } catch {
-    return null;
-  }
-}
-
 export async function fetchNowPlaying(): Promise<NowPlayingData | null> {
   try {
     const res = await fetchWithTimeout("/api/spotify/now-playing");
@@ -43,9 +32,22 @@ export async function fetchNowPlaying(): Promise<NowPlayingData | null> {
   }
 }
 
-export async function fetchRanking(id: RankingId, limit: number): Promise<SpotifyTrack[] | null> {
-  const tracks = await fetchTracks(`/api/spotify/top-tracks?time_range=${id}&limit=${limit}`);
-  return tracks?.length ? tracks : null;
+export type RankingAnswer = { tracks: SpotifyTrack[] | null; retryAt: number | null };
+
+export async function fetchRanking(id: RankingId, limit: number): Promise<RankingAnswer> {
+  const failed: RankingAnswer = { tracks: null, retryAt: null };
+  try {
+    const res = await fetchWithTimeout(`/api/spotify/top-tracks?time_range=${id}&limit=${limit}`);
+    if (res.status === 429) {
+      const seconds = Number(res.headers.get("retry-after"));
+      return { ...failed, retryAt: seconds ? Date.now() + seconds * 1000 : null };
+    }
+    if (!res.ok) return failed;
+    const json: { items?: SpotifyTrack[] } = await res.json();
+    return { tracks: json.items?.length ? json.items : null, retryAt: null };
+  } catch {
+    return failed;
+  }
 }
 
 export async function fetchLastPlayed(): Promise<RecentTrack | null> {

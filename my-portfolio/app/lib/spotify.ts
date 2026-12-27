@@ -96,6 +96,11 @@ const DEFAULT_RETRY_AFTER_S = 30;
 
 // Spotify asks for silence until Retry-After passes, and limits endpoints separately
 const blockedUntil = new Map<string, number>();
+const TOP_TRACKS_PATH = "/me/top/tracks";
+
+export function topTracksWaitSeconds(): number {
+  return Math.max(0, Math.ceil(((blockedUntil.get(TOP_TRACKS_PATH) ?? 0) - Date.now()) / 1000));
+}
 
 async function spotifyGet(path: string): Promise<Response> {
   const [endpoint] = path.split("?");
@@ -119,7 +124,7 @@ async function spotifyGet(path: string): Promise<Response> {
 const cachedTopTracks = unstable_cache(
   async (timeRange: string): Promise<SpotifyTrack[]> => {
     const response = await spotifyGet(
-      `/me/top/tracks?time_range=${timeRange}&limit=${TRACK_LIMIT}`
+      `${TOP_TRACKS_PATH}?time_range=${timeRange}&limit=${TRACK_LIMIT}`
     );
 
     if (!response.ok) {

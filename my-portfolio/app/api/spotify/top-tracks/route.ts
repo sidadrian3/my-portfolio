@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getTopTracks } from "../../../lib/spotify";
+import { getTopTracks, topTracksWaitSeconds } from "../../../lib/spotify";
 
 const TIME_RANGES = ["short_term", "medium_term", "long_term"];
 
@@ -15,6 +15,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ items: tracks });
   } catch (error) {
     console.error("Spotify top tracks error:", error);
+    const wait = topTracksWaitSeconds();
+    if (wait) {
+      return NextResponse.json(
+        { error: "Rate limited" },
+        { status: 429, headers: { "Retry-After": String(wait) } }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to fetch top tracks" },
       { status: 500 }

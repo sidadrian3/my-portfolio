@@ -30,6 +30,7 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
   const [settled, setSettled] = useState(false);
   const current = useRef<BoardView>("total");
   const started = useRef(false);
+  const pendingReturn = useRef<ReturnType<typeof setTimeout> | null>(null);
   const report = useRef(onFlip);
 
   useEffect(() => {
@@ -59,10 +60,18 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
     if (!flip.cause) return;
     const returns = flip.cause === "reveal" && flip.to === "total";
     const timer = setTimeout(
-      () => (returns ? start("year", PRESS_MS, "reveal") : setSettled(true)),
+      () => {
+        pendingReturn.current = null;
+        if (returns) start("year", PRESS_MS, "reveal");
+        else setSettled(true);
+      },
       returns ? flip.ms + HOLD_MS : flip.ms,
     );
-    return () => clearTimeout(timer);
+    if (returns) pendingReturn.current = timer;
+    return () => {
+      clearTimeout(timer);
+      pendingReturn.current = null;
+    };
   }, [flip.id, flip.cause, flip.to, flip.ms, start]);
 
   useEffect(() => {
@@ -77,5 +86,13 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
 
   const show = useCallback((view: BoardView) => start(view, PRESS_MS, "press"), [start]);
 
-  return { flip, show, settled };
+  // Stops the automatic return and leaves the flip on screen running.
+  const hold = useCallback(() => {
+    if (pendingReturn.current === null) return;
+    clearTimeout(pendingReturn.current);
+    pendingReturn.current = null;
+    setSettled(true);
+  }, []);
+
+  return { flip, show, hold, settled };
 }

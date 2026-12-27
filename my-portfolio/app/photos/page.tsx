@@ -5,13 +5,13 @@ import { PageHeader } from "app/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Photos",
-  description: "bits of the last few years.",
+  description: "Bits of the last few years.",
 };
 
 export default function Photos() {
   return (
     <div className="flex w-full flex-col">
-      <PageHeader title="photos">bits of the last few years.</PageHeader>
+      <PageHeader title="Photos">Bits of the last few years.</PageHeader>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         {photos.map((photo, index) => (
           <figure key={photo.src}>

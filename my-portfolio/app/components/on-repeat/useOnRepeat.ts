@@ -91,12 +91,12 @@ function pickFeatured(
   lastPlayed: RecentTrack | null | undefined,
   topTrack: SpotifyTrack | undefined
 ): Featured | null {
-  if (playing) return { label: "now playing", track: playing, live: true };
+  if (playing) return { label: "Now playing", track: playing, live: true };
 
   const played = lastPlayed ? { track: lastPlayed, at: Date.parse(lastPlayed.playedAt) } : null;
   const latest = seen && (!played || seen.at > played.at) ? seen : played;
   if (latest) {
-    return { label: `last played ${timeAgo(latest.at, at)}`, track: latest.track, live: false };
+    return { label: `Last played ${timeAgo(latest.at, at)}`, track: latest.track, live: false };
   }
   return topTrack ? { label: "#1, last 4 weeks", track: topTrack, live: false } : null;
 }

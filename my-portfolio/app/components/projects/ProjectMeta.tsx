@@ -6,10 +6,10 @@ export function ProjectMeta({ project }: { project: Project }) {
       {project.status === "beta" ? (
         <span className="flex items-baseline gap-1.5">
           <span className="pr-live self-center" aria-hidden="true" />
-          beta
+          Beta
         </span>
       ) : (
-        <span>in progress</span>
+        <span>In progress</span>
       )}
       <span>{project.year}</span>
     </span>

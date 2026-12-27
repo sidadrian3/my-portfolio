@@ -18,14 +18,14 @@ export function RetryMessage({
   if (wait > 0) {
     return (
       <p className="text-[15px] text-mute">
-        {children} check back in {formatWait(wait)}.
+        {children} Check back in {formatWait(wait)}.
       </p>
     );
   }
   return (
     <p className="text-[15px] text-mute">
       {children}{" "}
-      {retryState === "failed" && "still no luck. "}
+      {retryState === "failed" && "Still no luck. "}
       {/* aria-disabled, because a disabled button loses focus */}
       <button
         type="button"
@@ -33,7 +33,7 @@ export function RetryMessage({
         aria-disabled={trying}
         className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
       >
-        {trying ? "trying…" : "try again"}
+        {trying ? "Trying…" : "Try again"}
       </button>
     </p>
   );

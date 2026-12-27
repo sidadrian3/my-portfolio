@@ -16,7 +16,7 @@ import { OnRepeat } from "app/components/on-repeat/OnRepeat";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Experience, education and what i do off the clock.",
+  description: "Experience, education and what I do off the clock.",
 };
 
 function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
@@ -74,33 +74,33 @@ function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
 export default function About() {
   return (
     <div className="flex w-full flex-col">
-      <PageHeader title="about">the longer version.</PageHeader>
+      <PageHeader title="About">The longer version.</PageHeader>
       <div className="max-w-[540px] space-y-4 text-base text-mute">
         <p>
-          i studied computer science at Ateneo de Davao, where i joined SAMAHAN&apos;s student
-          developers and worked on ADTO, a platform for university events. as an intern at Orange
-          &amp; Bronze, i practiced taking code that already exists and giving it a better design.
+          I studied computer science at Ateneo de Davao, where I joined SAMAHAN&apos;s student
+          developers and worked on ADTO, a platform for university events. As an intern at Orange
+          &amp; Bronze, I practiced taking code that already exists and giving it a better design.
         </p>
         <p>
-          these days i build my own apps: one that tells a household what&apos;s safe to spend and
+          These days I build my own apps: one that tells a household what&apos;s safe to spend and
           has its own AI advisor, and one that handles rent and water bills for a small rental
           property.
         </p>
       </div>
-      <Section label="snapshots">
+      <Section label="Snapshots">
         <RevealOnce threshold={0}>
           <div className="reveal-rise text-center">
             <PhotoFan photos={photos} />
           </div>
         </RevealOnce>
       </Section>
-      <Section label="experience" id="experience">
+      <Section label="Experience" id="experience">
         <TimelineRail entries={experience} />
       </Section>
-      <Section label="education">
+      <Section label="Education">
         <TimelineRail entries={education} />
       </Section>
-      <Section label="off the clock">
+      <Section label="Off the clock">
         <RevealOnce threshold={0}>
           <div className="reveal-rise grid grid-cols-2 gap-6 sm:grid-cols-4">
             {hobbies.map((hobby) => (
@@ -113,7 +113,7 @@ export default function About() {
         </RevealOnce>
       </Section>
 
-      <Section label="on repeat" id="on-repeat">
+      <Section label="On repeat" id="on-repeat">
         <RevealOnce threshold={0}>
           <div className="reveal-rise">
             <OnRepeat />

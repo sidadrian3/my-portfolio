@@ -39,7 +39,7 @@ export function PhotoFan({ photos }: { photos: Photo[] }) {
         })}
       </ul>
       <Link href="/photos" className="press text-[15px] text-ink">
-        more photos →
+        More photos →
       </Link>
     </div>
   );

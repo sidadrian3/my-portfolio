@@ -7,10 +7,10 @@ import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { href: "/", name: "home" },
-  { href: "/about", name: "about" },
-  { href: "/photos", name: "photos" },
-  { href: "/contact", name: "contact" },
+  { href: "/", name: "Home" },
+  { href: "/about", name: "About" },
+  { href: "/photos", name: "Photos" },
+  { href: "/contact", name: "Contact" },
 ];
 
 type Underline = { x: number; width: number };
@@ -51,7 +51,7 @@ export function Navbar() {
           href="/"
           className="inline-flex min-h-11 items-center font-semibold tracking-[-0.02em] text-ink"
         >
-          sid.
+          Sid.
         </Link>
         <div className="flex items-center max-sm:-mr-2.5">
           <div ref={linksRef} className="relative flex gap-0 text-sm sm:gap-2">

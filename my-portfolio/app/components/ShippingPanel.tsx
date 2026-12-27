@@ -185,11 +185,11 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     ) : activeDay ? (
       dayNote(activeDay.count, activeDay.date)
     ) : byKeyboard ? (
-      "use the arrow keys to explore days"
+      "Use the arrow keys to explore days"
     ) : (
       <>
-        every dot is a day. <span className="[@media(hover:none)]:hidden">point at one</span>
-        <span className="hidden [@media(hover:none)]:inline">tap one</span>
+        Every dot is a day. <span className="[@media(hover:none)]:hidden">Point at one</span>
+        <span className="hidden [@media(hover:none)]:inline">Tap one</span>
       </>
     );
   // The automatic flips stay quiet: only what the visitor did is announced.
@@ -246,7 +246,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
             }}
             onClick={tour === "paused" ? resume : pause}
           >
-            {tour === "paused" ? "resume tour" : "pause tour"}
+            {tour === "paused" ? "Resume tour" : "Pause tour"}
           </button>
         )}
         {view !== "year" && tour === "off" && (settled || flip.cause === "press") && (
@@ -256,7 +256,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
             className={PILL_BUTTON}
             onClick={(event) => flipFromControl("year", event.detail === 0)}
           >
-            show the year
+            Show the year
           </button>
         )}
       </div>

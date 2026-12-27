@@ -7,8 +7,8 @@ import { ASIDE_LINK } from "./Section";
 const TEXT_LINK = `inline-flex min-h-11 items-center ${ASIDE_LINK}`;
 
 const PROFILE_LINKS = [
-  { label: "github ↗", href: socialLinks.github },
-  { label: "linkedin ↗", href: socialLinks.linkedin },
+  { label: "GitHub ↗", href: socialLinks.github },
+  { label: "LinkedIn ↗", href: socialLinks.linkedin },
 ];
 
 export function Hero() {
@@ -24,29 +24,29 @@ export function Hero() {
       />
       <h1 className="text-[36px] font-[650] leading-[1.1] tracking-[-0.035em] text-ink sm:text-[46px]">
         <span className="type-once">
-          <span className="type-once-text">hey, i&apos;m sid.</span>
+          <span className="type-once-text">Hey, I&apos;m Sid.</span>
         </span>
       </h1>
       <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
-        full name&apos;s <span className="text-ink">Sid Adrian Digamon</span>.
-        i&apos;m a full-stack developer and CS grad from davao. i build web apps
-        from the database to the screen, and off the clock i lift and run.
+        Full name&apos;s <span className="text-ink">Sid Adrian Digamon</span>.
+        I&apos;m a full-stack developer and CS grad from Davao. I build web apps
+        from the database to the screen, and off the clock I lift and run.
       </p>
       <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
-        my AI best friend, claude, helps me move faster. i make the calls and check
+        My AI best friend, Claude, helps me move faster. I make the calls and check
         the work.
       </p>
       <p className="mt-4 max-w-[540px] text-base text-ink">
-        looking for a full-time developer role.
+        Looking for a full-time developer role.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <EmailButton email={socialLinks.email} />
         <Link href="/contact" className={TEXT_LINK}>
-          write me a note →
+          Write me a note →
         </Link>
         {resumePath && (
           <a href={resumePath} className={`${PILL} border border-line text-ink hover:bg-hi`}>
-            résumé
+            Résumé
           </a>
         )}
         <div className="flex gap-4">

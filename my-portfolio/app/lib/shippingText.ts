@@ -15,7 +15,7 @@ const compactFormat = new Intl.NumberFormat("en-US", {
 });
 
 export const monthDay = (iso: string) =>
-  dayFormat.format(new Date(`${iso}T00:00:00Z`)).toLowerCase();
+  dayFormat.format(new Date(`${iso}T00:00:00Z`));
 
 function streakRange({ from, to }: Streak, separator: string) {
   if (!from || !to) return "—";
@@ -24,23 +24,23 @@ function streakRange({ from, to }: Streak, separator: string) {
 
 export function statsOf({ total, current, longest, best }: ContributionSummary): Stat[] {
   return [
-    { key: "total", value: total, label: "github contributions", sub: "last 12 months" },
+    { key: "total", value: total, label: "GitHub contributions", sub: "Last 12 months" },
     {
       key: "current",
       value: current.length,
-      label: "day streak",
-      sub: current.from ? `since ${monthDay(current.from)}` : "—",
+      label: "Day streak",
+      sub: current.from ? `Since ${monthDay(current.from)}` : "—",
     },
     {
       key: "longest",
       value: longest.length,
-      label: "longest streak",
+      label: "Longest streak",
       sub: streakRange(longest, " – "),
     },
     {
       key: "best",
       value: best?.count ?? 0,
-      label: "best day",
+      label: "Best day",
       sub: best ? monthDay(best.date) : "—",
     },
   ];
@@ -87,12 +87,12 @@ export function dayNote(count: number, iso: string): string {
 export function viewNote(key: StatKey, { current, longest, best }: ContributionSummary): string {
   switch (key) {
     case "total":
-      return "github contributions in the last 12 months";
+      return "GitHub contributions in the last 12 months";
     case "current":
-      return current.from ? `current streak, since ${monthDay(current.from)}` : "no current streak";
+      return current.from ? `Current streak, since ${monthDay(current.from)}` : "No current streak";
     case "longest":
-      return longest.from ? `longest streak, ${streakRange(longest, " to ")}` : "no streak yet";
+      return longest.from ? `Longest streak, ${streakRange(longest, " to ")}` : "No streak yet";
     case "best":
-      return best ? `best day: ${dayNote(best.count, best.date)}` : "no contributions yet";
+      return best ? `Best day: ${dayNote(best.count, best.date)}` : "No contributions yet";
   }
 }

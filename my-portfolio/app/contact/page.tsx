@@ -7,7 +7,7 @@ import { DavaoStatus } from "./DavaoStatus";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "write me a note. i actually reply.",
+  description: "Write me a note. I actually reply.",
 };
 
 const socials = contacts.filter((c) => !c.copy);
@@ -16,14 +16,14 @@ export default function Contact() {
   return (
     <div className="flex w-full flex-col">
       <div className="rise">
-        <PageHeader title="contact">best way to reach me is email. i actually reply.</PageHeader>
+        <PageHeader title="Contact">Best way to reach me is email. I actually reply.</PageHeader>
         <DavaoStatus />
       </div>
       <div className="mt-6">
         <ComposeCard email={socialLinks.email} topics={noteTopics} />
       </div>
       <div className="rise mt-7 [animation-delay:400ms]">
-        <h2 className="mb-2.5 text-sm font-semibold text-ink">or find me on</h2>
+        <h2 className="mb-2.5 text-sm font-semibold text-ink">Or find me on</h2>
         <ul className="flex flex-wrap gap-1.5">
           {socials.map(({ label, handle, href }) => (
             <li key={label}>

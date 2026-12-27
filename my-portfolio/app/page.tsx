@@ -18,8 +18,8 @@ export default function Page() {
 
       <Section label="Projects" id="projects" className="[animation:none]">
         <div className="space-y-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} priority={index === 0} />
           ))}
         </div>
       </Section>

@@ -1,6 +1,8 @@
 import Image from "next/image";
 
-export function ProjectPoster({ src, alt }: { src: string; alt: string }) {
+type ProjectPosterProps = { src: string; alt: string; priority: boolean };
+
+export function ProjectPoster({ src, alt, priority }: ProjectPosterProps) {
   return (
     <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#0d0d0d]">
       <Image
@@ -8,7 +10,7 @@ export function ProjectPoster({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         fill
         sizes="(min-width: 720px) 664px, 100vw"
-        priority
+        priority={priority}
         className="object-cover"
       />
     </div>

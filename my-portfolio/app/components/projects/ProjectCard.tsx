@@ -6,7 +6,9 @@ import { ProjectMeta } from "./ProjectMeta";
 import { ProjectPoster } from "./ProjectPoster";
 import { TechPills } from "./TechPills";
 
-export function ProjectCard({ project }: { project: Project }) {
+type ProjectCardProps = { project: Project; priority?: boolean };
+
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
     // Taller than a phone screen's remainder, so the default 30% would leave a visible blank
     <RevealOnce threshold={0}>
@@ -14,7 +16,9 @@ export function ProjectCard({ project }: { project: Project }) {
         className="pr-card reveal-rise overflow-hidden rounded-2xl bg-surface"
         style={accentVars(project) as React.CSSProperties}
       >
-        {project.image && <ProjectPoster src={project.image} alt={project.imageAlt ?? ""} />}
+        {project.image && (
+          <ProjectPoster src={project.image} alt={project.imageAlt ?? ""} priority={priority} />
+        )}
         <div className="space-y-3 px-4 pb-3 pt-4 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-[18px] font-[650] leading-tight tracking-[-0.01em] text-ink">

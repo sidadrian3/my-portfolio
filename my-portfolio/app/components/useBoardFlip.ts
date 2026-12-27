@@ -24,8 +24,7 @@ type BoardFlipOptions = {
   onFlip: (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => void;
 };
 
-// The server renders the total. In the browser the year waits off screen, flips to the total once,
-// holds it, then returns to the year unless the visitor takes over.
+// The server renders the total; the browser flips year to total once, then back unless interrupted.
 export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
   const [flip, setFlip] = useState<Flip>({ id: 0, from: null, to: "total", ms: 0, cause: null });
   const [settled, setSettled] = useState(false);
@@ -73,7 +72,7 @@ export function useBoardFlip({ phase, onFlip }: BoardFlipOptions) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     current.current = calm || phase === "idle" ? "year" : "total";
     setFlip({ id: 0, from: null, to: current.current, ms: 0, cause: null });
-    if (calm) setSettled(true);
+    if (calm || phase === "done") setSettled(true);
   }, [phase, start]);
 
   const show = useCallback((view: BoardView) => start(view, PRESS_MS, "press"), [start]);

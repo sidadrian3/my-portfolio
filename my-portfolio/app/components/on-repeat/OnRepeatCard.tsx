@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import { LogoRow, NowStrip, NowStripSkeleton } from "./NowStrip";
 import { RetryMessage } from "./RetryMessage";

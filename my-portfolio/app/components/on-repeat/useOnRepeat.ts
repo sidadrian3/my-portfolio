@@ -114,6 +114,7 @@ export function useOnRepeat(limit: number): {
   const requested = useRef(new Set<RankingId>());
   const [retryState, setRetryState] = useState<RetryState>("idle");
   const retrying = useRef(false);
+  const [holdBreak, setHoldBreak] = useState(false);
 
   const request = useCallback(
     (id: RankingId) => {
@@ -141,13 +142,16 @@ export function useOnRepeat(limit: number): {
     if (retrying.current) return;
     retrying.current = true;
     setRetryState("trying");
+    setHoldBreak(status === "failed");
     const failed = RANKINGS.filter(({ id }) => rankings[id] === null);
     const [reached, ...answers] = await Promise.all([
       recheck.current(),
       ...failed.map(({ id }) => request(id)),
     ]);
     retrying.current = false;
-    setRetryState(reached && answers.every(Boolean) ? "done" : "failed");
+    // A missed now playing check must not report a ranking that did load as a failure
+    const loaded = failed.length ? answers.every(Boolean) : reached;
+    setRetryState(loaded ? "done" : "failed");
   };
 
   useEffect(() => load("short_term"), [load]);
@@ -160,7 +164,9 @@ export function useOnRepeat(limit: number): {
     (check.playing ||
       (lastPlayed !== undefined && (featured || rankings.short_term !== undefined)));
   const unreachable = check && !featured && !check.reached && rankings.short_term === null;
-  const status = !certain ? "loading" : unreachable ? "failed" : "ready";
+  // The whole-card failure stays until its retry settles, so its button keeps focus
+  const held = holdBreak && retryState === "trying";
+  const status = held || unreachable ? "failed" : certain ? "ready" : "loading";
 
   return {
     status,

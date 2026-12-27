@@ -23,9 +23,10 @@ export function ShippingStats({ stats, phase, active, onPress }: ShippingStatsPr
           aria-pressed={active === key}
           aria-label={`${label}, ${formatNumber(value)}, show on the board`}
           style={{ "--i": index } as React.CSSProperties}
-          className={`reveal-rise min-h-11 border-t-2 pt-3 text-left transition-colors duration-200 no-js:pointer-events-none ${
+          className={`reveal-rise min-h-11 border-t-2 pt-3 text-left transition-colors duration-200 no-js:border-line ${
             active === key ? "border-ink" : "border-faint"
           }`}
+          disabled={phase === "waiting"}
           onClick={() => onPress(key)}
         >
           <span className="flex items-center gap-1.5">

@@ -14,7 +14,7 @@ Set each one in **both** places, then restart `npm run dev` locally and **redepl
 | `SPOTIFY_CLIENT_ID` | `app/lib/spotify.ts` | Spotify API login | On repeat shows "spotify's taking a break." |
 | `SPOTIFY_CLIENT_SECRET` | `app/lib/spotify.ts` | Spotify API login | same |
 | `SPOTIFY_REFRESH_TOKEN` | `app/lib/spotify.ts` | Spotify access for your account | same |
-| `GITHUB_TOKEN` | `app/lib/github.ts` | Shipping graph | Shipping shows only "my contributions live on github ↗" |
+| `GITHUB_TOKEN` | `app/lib/github.ts` | Shipping graph | Shipping shows "couldn't load the graph right now. it's all on github ↗" |
 
 Never paste these values into a chat, an issue or a commit.
 

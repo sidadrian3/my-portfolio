@@ -1,3 +1,4 @@
+import { socialLinks } from "app/config";
 import { getContributionCalendar } from "app/lib/github";
 import { summarizeCalendar } from "app/lib/contributions";
 import { ShippingPanel } from "./ShippingPanel";
@@ -6,7 +7,19 @@ export async function ContributionGraph({ login }: { login: string }) {
   const calendar = await getContributionCalendar(login);
 
   if (!calendar) {
-    return <p className="text-[15px] text-mute">couldn&apos;t load the graph right now.</p>;
+    return (
+      <p className="text-[15px] text-mute">
+        couldn&apos;t load the graph right now.{" "}
+        <a
+          href={socialLinks.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
+        >
+          it&apos;s all on github ↗
+        </a>
+      </p>
+    );
   }
 
   return (

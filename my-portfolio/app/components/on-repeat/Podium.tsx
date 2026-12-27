@@ -81,7 +81,7 @@ export function Podium({
 
 export function PodiumSkeleton({ full = false }: { full?: boolean }) {
   const size = full ? "full" : "home";
-  const block = "bg-line motion-safe:animate-pulse";
+  const block = "bg-ink/[0.16] motion-safe:animate-pulse";
   return (
     <div aria-hidden="true" className={LIST[size]}>
       {RANKS.map((rank) => (
@@ -111,7 +111,7 @@ export function PodiumMessage({ full = false, children }: { full?: boolean; chil
       <div className="invisible">
         <PodiumSkeleton full={full} />
       </div>
-      <p className="absolute inset-0 text-[15px] text-mute">{children}</p>
+      <div className="absolute inset-0">{children}</div>
     </div>
   );
 }

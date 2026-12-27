@@ -54,10 +54,10 @@ export function NowStrip({ label, track, live }: Featured) {
 }
 
 export function NowStripSkeleton() {
-  const bar = "rounded-[4px] bg-line motion-safe:animate-pulse";
+  const bar = "rounded-[4px] bg-ink/[0.16] motion-safe:animate-pulse";
   return (
     <div aria-hidden="true" className={ROW}>
-      <div className={`aspect-square bg-line motion-safe:animate-pulse ${COVER}`} />
+      <div className={`aspect-square bg-ink/[0.16] motion-safe:animate-pulse ${COVER}`} />
       <div className="flex-1 space-y-2.5 pt-1">
         <div className={`h-3 w-20 ${bar}`} />
         <div className={`h-5 w-3/5 ${bar}`} />

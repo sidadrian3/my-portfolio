@@ -15,3 +15,5 @@ Spec: `docs/specs/Board Tour Design Spec.md`
 **Verification:** `npm run typecheck` passes. In Chromium: the tour order and timing, pause and resume by mouse and keyboard, hover stop, off-screen hold, reduced motion, 360px and 390px with no sideways scroll, dark and light, no console errors. The detector reports only an older finding on the "skip to content" link.
 
 **Notes:** loudness was checked by its gain value, not by ear. Not tried on a real iPhone.
+
+**Review:** the two-axis review found no hard standards violations. Fixed after reproducing each: keyboard focus before the tour started did not stop it, a removed tour button dropped keyboard focus, a mouse user's focus jumped to the board, and a tap beside the dots left the tour running. Also shared the pill button classes and put the countdown behind the reduced-motion query. Left as is: a paused tour survives hover, resume flips at once even with the board mostly off screen and is not announced, and `useOnScreen` stays separate from `useRevealOnce`.

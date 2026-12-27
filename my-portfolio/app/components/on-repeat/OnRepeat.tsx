@@ -23,14 +23,14 @@ export function OnRepeat() {
 
   return (
     <OnRepeatCard status={status} featured={featured}>
-      <div role="group" aria-label="Which ranking" className="grid grid-cols-3 gap-2">
+      <div role="group" aria-label="Which ranking" className="grid grid-cols-3 gap-2 max-[343px]:grid-cols-[auto_auto_auto]">
         {RANKINGS.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             aria-pressed={selected === id}
             onClick={() => select(id)}
-            className={`press h-11 whitespace-nowrap rounded-[10px] text-[14px] ${
+            className={`press h-11 whitespace-nowrap rounded-[10px] text-[14px] max-[343px]:text-[13px] ${
               selected === id ? "bg-ink text-surface" : "bg-line text-ink [.light_&]:bg-bg"
             }`}
           >

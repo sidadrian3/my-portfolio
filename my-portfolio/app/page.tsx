@@ -6,14 +6,10 @@ import { Hero } from "./components/Hero";
 import { ASIDE_LINK, Section } from "./components/Section";
 import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
-import { FeaturedProject } from "./components/projects/FeaturedProject";
-import { ProjectList } from "./components/projects/ProjectList";
+import { ProjectCard } from "./components/projects/ProjectCard";
 import { ContributionGraph } from "./components/ContributionGraph";
 import { ShippingHint, ShippingHintProvider } from "./components/ShippingHint";
 import { CurrentTrack } from "./components/on-repeat/CurrentTrack";
-
-const featuredProjects = projects.filter((project) => project.featured);
-const otherProjects = projects.filter((project) => !project.featured);
 
 export default function Page() {
   return (
@@ -22,10 +18,9 @@ export default function Page() {
 
       <Section label="Projects" id="projects" className="[animation:none]">
         <div className="space-y-3">
-          {featuredProjects.map((project) => (
-            <FeaturedProject key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} priority={index === 0} />
           ))}
-          <ProjectList projects={otherProjects} />
         </div>
       </Section>
 

@@ -62,7 +62,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-1.5 py-2 transition-colors sm:px-2.5 ${
+                  className={`px-1.5 py-2 transition-colors sm:px-2.5 max-[343px]:px-1 max-[343px]:text-[13px] ${
                     isActive ? "text-ink" : "text-mute hover:text-ink"
                   }`}
                 >

@@ -8,17 +8,14 @@ export type Project = {
   slug: string;
   title: string;
   year: number;
-  kind: "web" | "mobile";
   status: ProjectStatus;
   summary: string;
   note?: string;
   description: string;
   stack: Tech[];
   links?: ProjectLink[];
-  featured?: boolean;
   image?: string;
   imageAlt?: string;
-  tint: string;
   accent: { dark: string; light: string };
 };
 
@@ -27,9 +24,7 @@ export const projects: Project[] = [
     slug: "finance-app",
     title: "BLOOM Finance App",
     year: 2026,
-    kind: "web",
     status: "beta",
-    featured: true,
     summary: "know what's safe to spend, after every bill and goal.",
     note: "planned for me, my girlfriend and our family to use, maybe for everyone someday. still in development: this beta works, but expect bugs.",
     description:
@@ -41,14 +36,12 @@ export const projects: Project[] = [
     image: "/projects/finance-app-screens.png",
     imageAlt:
       "BLOOM Finance App on a computer and a phone, with demo data: total balance, what is safe to spend this month, accounts and upcoming bills.",
-    tint: "#2b4f6e",
     accent: { dark: "#8fae86", light: "#123351" },
   },
   {
     slug: "apartment-system",
     title: "Apartment System",
     year: 2026,
-    kind: "web",
     status: "in progress",
     summary: "rent and metered water billing, built for one client's rental property.",
     description:
@@ -61,7 +54,6 @@ export const projects: Project[] = [
       "TanStack Query",
       "Resend",
     ],
-    tint: "#1e3a8a",
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },
   },
 ];

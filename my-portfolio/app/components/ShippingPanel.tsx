@@ -25,6 +25,7 @@ import { FlipBoard } from "./FlipBoard";
 import { useShippingHint } from "./ShippingHint";
 import { ShippingStats } from "./ShippingStats";
 import { useBoardFlip, type FlipCause } from "./useBoardFlip";
+import { useOnScreen } from "./useOnScreen";
 import { useRevealOnce } from "./useRevealOnce";
 
 type ShippingPanelProps = { calendar: ContributionCalendar; summary: ContributionSummary };
@@ -64,11 +65,16 @@ function cellForKey(key: string, active: Cell | null, { weeks }: ContributionCal
   return { w, d: clamp(from.d + step[1], 0, weeks[w].days.length - 1) };
 }
 
+const PILL_BUTTON =
+  "press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink";
+
 const isSameCell = (a: Cell | null, b: Cell | null) => a?.w === b?.w && a?.d === b?.d;
 
 export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
   const phase = useRevealOnce(board);
+  const onScreen = useOnScreen(board);
+  const tourButtonHasKeyboard = useRef(false);
   const [active, setActive] = useState<Cell | null>(null);
   const [byKeyboard, setByKeyboard] = useState(false);
   const { arm, markHeard, setPress } = useShippingHint();
@@ -81,7 +87,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     [calendar, summary],
   );
 
-  const sound = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
+  const onFlip = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
     // With reduced motion there is no flip to follow, so a press just taps.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (cause === "press") playCue("tap");
@@ -91,7 +97,11 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     const columns = turningColumns(faces[from], faces[to], layout);
     if (playFlipSound({ columns, cols: layout.cols, ms, cause })) markHeard();
   };
-  const { flip, show, hold, settled } = useBoardFlip({ phase, onFlip: sound });
+  const { flip, tour, countdown, settled, show, stop, pause, resume } = useBoardFlip({
+    phase,
+    onScreen,
+    onFlip,
+  });
 
   // Until something flips, the words around the board already describe the total it opens on.
   const view = flip.id === 0 && !settled ? "total" : flip.to;
@@ -100,6 +110,18 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   useEffect(() => {
     if (settled) arm();
   }, [settled, arm]);
+
+  // An effect, because the board can take keyboard focus before the tour has started.
+  useEffect(() => {
+    if (byKeyboard && tour === "running") stop();
+  }, [byKeyboard, tour, stop]);
+
+  // The tour button leaves when the tour ends, so its keyboard focus moves to the board.
+  useEffect(() => {
+    if (tour !== "off" || !tourButtonHasKeyboard.current) return;
+    tourButtonHasKeyboard.current = false;
+    board.current?.focus({ preventScroll: true });
+  }, [tour]);
 
   // Touch has no hover, so a tap elsewhere is what clears the picked day.
   useEffect(() => {
@@ -183,13 +205,15 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         data-view={flip.to}
         className="-mx-1.5 -mt-1.5 cursor-pointer rounded-[10px] bg-board-panel px-3 py-2 sm:-mx-2 sm:-mt-2 sm:px-3.5 sm:pb-2.5 sm:pt-[18px]"
         onKeyDown={onKeyDown}
+        // A tap beside the dots counts as a press on the board too.
+        onClick={stop}
         onFocus={(event) => setByKeyboard(event.target.matches(":focus-visible"))}
         onBlur={() => {
           setActive(null);
           setByKeyboard(false);
         }}
         onPointerMove={(event) => {
-          if (event.pointerType !== "touch") hold();
+          if (event.pointerType !== "touch") stop();
         }}
       >
         <div className="hidden sm:block">
@@ -206,11 +230,30 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
           {announced && note}
         </p>
         {view === "year" && <BoardLegend />}
-        {view !== "year" && (settled || flip.cause === "press") && (
+        {tour !== "off" && (
+          <button
+            type="button"
+            // Resuming flips the board, which has a sound of its own.
+            data-own-sound={tour === "paused" || undefined}
+            className={PILL_BUTTON}
+            onFocus={(event) => {
+              if (!event.target.matches(":focus-visible")) return;
+              tourButtonHasKeyboard.current = true;
+              pause();
+            }}
+            onBlur={() => {
+              tourButtonHasKeyboard.current = false;
+            }}
+            onClick={tour === "paused" ? resume : pause}
+          >
+            {tour === "paused" ? "resume tour" : "pause tour"}
+          </button>
+        )}
+        {view !== "year" && tour === "off" && (settled || flip.cause === "press") && (
           <button
             type="button"
             data-own-sound
-            className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+            className={PILL_BUTTON}
             onClick={(event) => flipFromControl("year", event.detail === 0)}
           >
             show the year
@@ -222,6 +265,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         stats={statsOf(summary)}
         phase={phase}
         active={view}
+        countdown={countdown}
         // Compared with the board itself, which shows the year before its first flip.
         onPress={(key) => flipTo(flip.to === key ? "year" : key)}
       />

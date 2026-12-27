@@ -2,8 +2,8 @@ import type { FlipCause } from "app/components/useBoardFlip";
 import { BOARD_ROWS, SWEEP_SHARE, TURN_SHARE, type TurningColumn } from "./flipBoard";
 import { isSoundOn, subscribeSound } from "./sound";
 
-// The board's loudness, set to sit level with the click sounds.
-const VOLUME = 2;
+// A press sits level with the click sounds; the tour repeats by itself, so it stays well under.
+const VOLUME: Record<FlipCause, number> = { press: 2, tour: 0.8 };
 const COLUMNS_PER_POP = 3;
 const FADE_CONSTANT_S = 0.02;
 const ATTACK_S = 0.002;
@@ -105,7 +105,7 @@ export function playFlipSound({ columns, cols, ms, cause }: FlipSoundOptions): b
   else if (ctx.state !== "running") return false;
 
   output = ctx.createGain();
-  output.gain.value = VOLUME;
+  output.gain.value = VOLUME[cause];
   output.connect(ctx.destination);
   scheduleFlip(ctx, output, columns, cols, ms, ctx.currentTime + 0.02);
   return true;

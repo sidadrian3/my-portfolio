@@ -238,6 +238,18 @@ body::after {
     animation: fade-in 300ms ease var(--sweep) backwards;
   }
 
+  /* Board tour: the active stat's top edge fills until the board moves on */
+  .tour-count {
+    transform-origin: left;
+    animation: tour-count var(--count) linear both;
+  }
+
+  @keyframes tour-count {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
   @keyframes board-close {
     to {
       transform: scaleY(0);

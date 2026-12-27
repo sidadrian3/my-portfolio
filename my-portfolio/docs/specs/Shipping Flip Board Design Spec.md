@@ -2,6 +2,8 @@
 
 **Changed on 2026-12-27:** after its first flip the board returns to the year, and the hint text is new. See `Home Contact and Polish Design Spec.md`.
 
+**Changed on 2026-12-27:** the board now tours every stat once before resting on the year. See `Board Tour Design Spec.md`.
+
 Status: approved by Sid 2026-12-26. Design chosen from ten mockups.
 
 Mockups: [Shipping graph directions](https://claude.ai/artifact/G9Qf9KmQyF8NkkCNwJFkRa), frames "10 · Flip board", "10 · Phone" and "10 · Sound test" (private to Sid). Where a mockup and this spec disagree, this spec wins.

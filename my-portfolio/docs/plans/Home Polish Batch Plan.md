@@ -96,7 +96,7 @@
 - Nav links get `scroll-margin-top: -5rem`: with scroll padding alone, tabbing into the sticky nav scrolled the page up (not in the plan).
 - Contact's address row uses a 4px gap on phones, or the longer "copy email" label wraps the address at 320px (from review).
 - On phones, screen readers now hear a role's years before its organisation.
-**Verification:** UI verified: `/`, `/about`, `/photos`, `/contact` × 320, 390, 1440px × dark and light, no sideways scroll or console errors. Board timing, keyboard focus under the nav, JavaScript off and reduced motion checked in Chromium. Typecheck passes; build passes in a temporary copy, before the two review fixes. Two-axis review ran and its two real findings are fixed. Impeccable detector: no new findings. Escalations: none
+**Verification:** UI verified: `/`, `/about`, `/photos`, `/contact` × 320, 390, 1440px × dark and light, no sideways scroll or console errors. Board timing, keyboard focus under the nav, JavaScript off and reduced motion checked in Chromium. Typecheck passes; build passes in a temporary copy. Two-axis review ran and its two real findings are fixed. Impeccable detector: no new findings. Escalations: none
 **Notes:**
 - Not checked: Safari, a real phone, a screen reader, and how the sound is heard. The Impeccable critique was not re-run.
 - Older, left as they are: at 320px a long "best day" note wraps to three lines and grows the row under the board; the URL scan flags the skip link changing size on focus.

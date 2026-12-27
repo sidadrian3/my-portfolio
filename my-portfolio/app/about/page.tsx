@@ -29,6 +29,7 @@ function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
           return (
             <li
               key={entry.org}
+              data-hover-sound
               style={{ "--i": index } as CSSProperties}
               className="group grid grid-cols-[24px_minmax(0,1fr)] gap-x-4 sm:grid-cols-[96px_24px_minmax(0,1fr)]"
             >

@@ -48,6 +48,13 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
   const mailHref =
     `mailto:${email}?subject=${encodeURIComponent(topic.subject)}` +
     (body ? `&body=${encodeURIComponent(body)}` : "");
+  const gmailHref = `https://mail.google.com/mail/?${new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: email,
+    su: topic.subject,
+    ...(body && { body }),
+  })}`;
 
   const pickTopic = (next: NoteTopic) => {
     setTopicId(next.id);
@@ -91,7 +98,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
         </span>
         <div role="radiogroup" aria-labelledby="note-about" className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
-            <label key={t.id} className="cursor-pointer">
+            <label key={t.id} data-hover-sound className="cursor-pointer">
               <input
                 type="radio"
                 name="topic"
@@ -144,9 +151,17 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
       </div>
 
       <div className="rise flex flex-wrap items-center justify-between gap-3 px-[18px] py-3 [animation-delay:320ms]">
-        <span className="text-xs text-faint">
-          {body ? "your message goes in the body." : "opens your mail app with this filled in."}
-        </span>
+        <div className="text-xs text-faint">
+          <p>{body ? "your message goes in the body." : "opens your mail app with this filled in."}</p>
+          <a
+            href={gmailHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-mute underline decoration-faint underline-offset-4 hover:text-ink hover:decoration-ink"
+          >
+            no mail app? use gmail ↗
+          </a>
+        </div>
         <a
           href={mailHref}
           onClick={markSending}

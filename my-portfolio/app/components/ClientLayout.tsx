@@ -1,6 +1,7 @@
 "use client";
 
 import { Navbar } from "../components/nav";
+import { HoverSounds } from "./HoverSounds";
 import { PressSounds } from "./PressSounds";
 import { usePathname } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default function ClientLayout({
       <div data-lamp aria-hidden className="lamp" />
       <Navbar />
       <PressSounds />
+      <HoverSounds />
       <div className="mx-auto flex w-full max-w-[720px] flex-grow flex-col px-4 sm:px-7">
         <main
           key={pathname}

@@ -4,12 +4,16 @@ type Cuelume = typeof import("cuelume");
 
 const STORAGE_KEY = "sound";
 const VOLUME = 0.8;
+// Next to a press. Hovers come in bursts, so they stay quieter and keep a gap.
+const HOVER_VOLUME = 0.35;
+const HOVER_GAP_MS = 60;
 const EMPHASIS = { tap: "subtle", toggle: "normal", success: "subtle" } as const;
 
 let enabled: boolean | null = null;
 let library: Cuelume | null = null;
 let loading: Promise<Cuelume | null> | null = null;
 let latestRequest = 0;
+let lastHoverAt = -HOVER_GAP_MS;
 const listeners: (() => void)[] = [];
 
 function readChoice(): boolean {
@@ -88,6 +92,14 @@ export async function setSound(on: boolean) {
 export function playCue(cue: Cue, direction?: "forward" | "back") {
   if (!enabled) return;
   library?.play(cue, { emphasis: EMPHASIS[cue], direction });
+}
+
+export function playHover() {
+  if (!enabled) return;
+  const now = performance.now();
+  if (now - lastHoverAt < HOVER_GAP_MS) return;
+  lastHoverAt = now;
+  library?.play("tap", { emphasis: EMPHASIS.tap, volume: HOVER_VOLUME });
 }
 
 // iOS only starts audio inside a press, so call this before any awaited work.

@@ -27,7 +27,7 @@ type FlipBoardProps = {
   faces: Record<BoardView, Face>;
   flip: Flip;
   active: Cell | null;
-  onPick: (cell: Cell | null) => void;
+  onPick: (cell: Cell | null, held?: boolean) => void;
   onPress: (cell: Cell | null) => void;
 };
 
@@ -77,7 +77,7 @@ export function FlipBoard({ layout, calendar, faces, flip, active, onPick, onPre
         } as React.CSSProperties
       }
       onPointerMove={(event) => {
-        if (event.pointerType !== "touch") onPick(cellUnder(event));
+        if (event.pointerType !== "touch") onPick(cellUnder(event), event.buttons !== 0);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType !== "touch") onPick(null);

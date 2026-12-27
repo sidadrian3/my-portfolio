@@ -19,7 +19,7 @@ import { formatNumber } from "app/lib/format";
 import type { ContributionCalendar } from "app/lib/github";
 import { clamp } from "app/lib/math";
 import { boardWords, dayNote, statsOf, viewNote } from "app/lib/shippingText";
-import { playCue } from "app/lib/sound";
+import { playCue, playHover } from "app/lib/sound";
 import { BoardLegend } from "./BoardLegend";
 import { FlipBoard } from "./FlipBoard";
 import { useShippingHint } from "./ShippingHint";
@@ -63,6 +63,8 @@ function cellForKey(key: string, active: Cell | null, { weeks }: ContributionCal
   const w = clamp(from.w + step[0], 0, lastWeek);
   return { w, d: clamp(from.d + step[1], 0, weeks[w].days.length - 1) };
 }
+
+const isSameCell = (a: Cell | null, b: Cell | null) => a?.w === b?.w && a?.d === b?.d;
 
 export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
@@ -108,9 +110,12 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     return () => document.removeEventListener("pointerdown", clear);
   }, [active]);
 
-  // Keeps the same object while the pointer stays on one day, so nothing redraws.
-  const pick = (cell: Cell | null) =>
-    setActive((now) => (now && cell && now.w === cell.w && now.d === cell.d ? now : cell));
+  const pick = (cell: Cell | null, held = false) => {
+    if (isSameCell(active, cell)) return;
+    setActive(cell);
+    // A flip already has a sound of its own
+    if (cell && !held && !flip.from) playHover();
+  };
 
   const flipTo = (next: BoardView) => {
     setActive(null);
@@ -141,8 +146,8 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     calendar,
     flip,
     active,
-    onPick: (cell: Cell | null) => {
-      if (view === "year") pick(cell);
+    onPick: (cell: Cell | null, held?: boolean) => {
+      if (view === "year") pick(cell, held);
     },
     onPress: (cell: Cell | null) => {
       if (view === "year") setActive(cell);

@@ -16,8 +16,24 @@ Server routes keep their current behaviour: the browser's limit covers what a vi
 
 ## Tasks
 
-- [ ] `app/components/on-repeat/feeds.ts`: one helper that fetches with `AbortSignal.timeout(10_000)`, used by all three fetch functions.
-- [ ] `app/components/on-repeat/RetryMessage.tsx`, `useOnRepeat.ts`: the visible "still no luck.".
-- [ ] `app/global.css`, `app/components/on-repeat/NowStrip.tsx`: the print rules.
-- [ ] Re-run the repro, `npm run typecheck`, `npm run build` in a temporary copy, and the Impeccable detector.
-- [ ] Commit: `fix(home): time out spotify, show a failed retry and print every section`.
+- [x] `app/components/on-repeat/feeds.ts`: one helper that fetches with `AbortSignal.timeout(10_000)`, used by all three fetch functions.
+- [x] `app/components/on-repeat/RetryMessage.tsx`, `useOnRepeat.ts`: the visible "still no luck.".
+- [x] `app/global.css`, `app/components/on-repeat/NowStrip.tsx`: the print rules.
+- [x] Re-run the repro, `npm run typecheck`, `npm run build` in a temporary copy, and the Impeccable detector.
+- [x] Commit: `fix(home): time out spotify, show a failed retry and print every section`.
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**What was fixed:** A hung Spotify request now ends in "try again" after 10 seconds, a failed retry adds "still no luck.", and printing or saving as PDF shows every section in light colours.
+**Root cause:** The browser's Spotify fetches had no time limit; the retry message drew the same text before and after; and print inherited the scroll and fade-in states, plus dark-theme text without its background.
+**Decisions made:**
+- `AbortController` with a timer, not `AbortSignal.timeout`: Next 15.5 supports Safari 12, where the latter is missing and every request would fail.
+- `color-scheme: light !important` in print: the theme library sets the dark scheme inline, which printed black page margins.
+- The server's calls to Spotify keep no time limit of their own: the browser's limit covers what a visitor sees.
+**Verification:** UI verified: `/`, `/about` printed in dark and light; retry and hung requests on both; `/photos` and `/contact` printed with all images loaded. Typecheck and build pass. Impeccable detector clean on the changed components. Two-axis review ran and its real findings are fixed. Escalations: none
+**Notes:**
+- A printout does not include closed "how it works" details.
+- Known edge: pick an unloaded ranking while a retry is running, and if both fail, the new one says "still no luck." on its first try.
+- The print block repeats the light theme's colour values, so change both together.
+- Not checked: printing from Safari or Firefox, or a real older iPhone.

@@ -17,7 +17,7 @@ export default function Page() {
     <div className="flex w-full flex-col">
       <Hero />
 
-      <Section label="projects" id="projects" className="[animation:none]">
+      <Section label="projects" id="projects">
         <div className="space-y-3">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} priority={index === 0} />
@@ -27,7 +27,6 @@ export default function Page() {
 
       <Section
         label="experience"
-        className="[animation:none]"
         aside={
           <Link href="/about#experience" className={SECTION_LINK}>
             full history →
@@ -40,7 +39,6 @@ export default function Page() {
       <ShippingHintProvider>
         <Section
           label="shipping"
-          className="[animation:none]"
           note={<ShippingHint />}
           aside={
             <a
@@ -60,7 +58,6 @@ export default function Page() {
 
       <Section
         label="on repeat"
-        className="[animation:none]"
         aside={
           <Link href="/about#on-repeat" className={SECTION_LINK}>
             more music →
@@ -77,7 +74,6 @@ export default function Page() {
 
       <Section
         label="say hi"
-        className="[animation:none]"
         aside={
           <Link href="/contact" className={SECTION_LINK}>
             write me a note →

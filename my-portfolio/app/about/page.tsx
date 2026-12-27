@@ -87,29 +87,37 @@ export default function About() {
         </p>
       </div>
       <Section label="snapshots">
-        <div className="text-center">
-          <PhotoFan photos={photos} />
-        </div>
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise text-center">
+            <PhotoFan photos={photos} />
+          </div>
+        </RevealOnce>
       </Section>
-      <Section label="experience" id="experience" className="[animation:none]">
+      <Section label="experience" id="experience">
         <TimelineRail entries={experience} />
       </Section>
-      <Section label="education" className="[animation:none]">
+      <Section label="education">
         <TimelineRail entries={education} />
       </Section>
       <Section label="off the clock">
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {hobbies.map((hobby) => (
-            <div key={hobby.title}>
-              <h3 className="text-[15px] font-medium text-ink">{hobby.title}</h3>
-              <p className="mt-1 text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
-            </div>
-          ))}
-        </div>
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {hobbies.map((hobby) => (
+              <div key={hobby.title}>
+                <h3 className="text-[15px] font-medium text-ink">{hobby.title}</h3>
+                <p className="mt-1 text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
+              </div>
+            ))}
+          </div>
+        </RevealOnce>
       </Section>
 
       <Section label="on repeat" id="on-repeat">
-        <OnRepeat />
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise">
+            <OnRepeat />
+          </div>
+        </RevealOnce>
       </Section>
     </div>
   );

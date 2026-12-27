@@ -13,25 +13,19 @@ export function Section({
   label,
   id,
   children,
-  className = "",
   aside,
   note,
 }: {
   label: string;
   id?: string;
   children: React.ReactNode;
-  className?: string;
   aside?: React.ReactNode;
   note?: React.ReactNode;
 }) {
   const headingId = `${slugify(label)}-heading`;
 
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className={`mt-9 sm:mt-10 ${className}`}
-    >
+    <section id={id} aria-labelledby={headingId} className="mt-9 sm:mt-10">
       <div className="mb-4 flex items-baseline justify-between gap-4 max-[343px]:gap-2">
         <div className="flex items-baseline gap-3 max-[343px]:gap-2">
           <h2

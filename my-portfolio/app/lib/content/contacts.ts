@@ -13,9 +13,9 @@ export const contacts: ContactRow[] = [
 export type NoteTopic = { id: "work" | "project" | "hi"; label: string; subject: string };
 
 export const noteTopics: NoteTopic[] = [
-  { id: "work", label: "a job or internship", subject: "work opportunity" },
-  { id: "project", label: "a project", subject: "project idea, want to build something?" },
-  { id: "hi", label: "just saying hi", subject: "hi sid, found your site" },
+  { id: "work", label: "A job or internship", subject: "Work opportunity" },
+  { id: "project", label: "A project", subject: "Project idea, want to build something?" },
+  { id: "hi", label: "Just saying hi", subject: "Hi Sid, found your site" },
 ];
 
-export const defaultSubject = "hello from your site";
+export const defaultSubject = "Hello from your site";

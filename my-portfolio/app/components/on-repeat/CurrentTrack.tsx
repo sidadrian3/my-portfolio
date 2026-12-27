@@ -15,12 +15,12 @@ export function CurrentTrack() {
 
   return (
     <OnRepeatCard status={status} featured={featured} onRetry={retry} retryState={retryState} retryAt={retryAt}>
-      <p className="text-[14px] leading-5 text-mute">most played, last 4 weeks</p>
+      <p className="text-[14px] leading-5 text-mute">Most played, last 4 weeks</p>
       <div className="mt-5">
         {tracks === undefined && <PodiumSkeleton />}
         {tracks === null && (
           <RetryMessage onRetry={retry} retryState={retryState} retryAt={retryAt}>
-            couldn&apos;t load these.
+            Couldn&apos;t load these.
           </RetryMessage>
         )}
         {tracks && <Podium tracks={tracks} />}

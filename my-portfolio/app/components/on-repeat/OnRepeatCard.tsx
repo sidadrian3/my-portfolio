@@ -5,9 +5,9 @@ import type { Featured, OnRepeatStatus, RetryState } from "./useOnRepeat";
 
 const ANNOUNCEMENT: Record<RetryState, string> = {
   idle: "",
-  trying: "trying again…",
-  done: "music loaded.",
-  failed: "still couldn't load.",
+  trying: "Trying again…",
+  done: "Music loaded.",
+  failed: "Still couldn't load.",
 };
 
 export function OnRepeatCard({
@@ -46,11 +46,11 @@ export function OnRepeatCard({
       </p>
       {status === "failed" ? (
         <RetryMessage onRetry={onRetry} retryState={retryState} retryAt={retryAt}>
-          spotify&apos;s taking a break.
+          Spotify&apos;s taking a break.
         </RetryMessage>
       ) : (
         <>
-          <p className="hidden text-[15px] text-mute no-js:block">my music needs javascript to load.</p>
+          <p className="hidden text-[15px] text-mute no-js:block">My music needs JavaScript to load.</p>
           <div className="no-js:hidden">
             {status === "loading" && <NowStripSkeleton />}
             {status === "ready" && (featured ? <NowStrip {...featured} /> : <LogoRow />)}

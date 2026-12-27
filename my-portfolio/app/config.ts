@@ -5,9 +5,9 @@ export const metaData = {
   baseUrl: productionHost ? `https://${productionHost}` : "http://localhost:3000",
   title: "Sid Adrian Digamon",
   name: "Sid",
-  role: "full-stack developer from davao",
+  role: "Full-stack developer from Davao",
   description:
-    "full-stack developer and cs grad from davao. projects, experience, and what i'm listening to.",
+    "Full-stack developer and CS grad from Davao. Projects, experience, and what I'm listening to.",
   ogImage: "/og",
 };
 

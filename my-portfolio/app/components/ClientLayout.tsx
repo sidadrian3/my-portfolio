@@ -30,7 +30,7 @@ export default function ClientLayout({
         onClick={skipToContent}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-ink focus:px-[18px] focus:text-sm focus:font-semibold focus:text-bg"
       >
-        skip to content
+        Skip to content
       </a>
       <div data-lamp aria-hidden className="lamp" />
       <Navbar />

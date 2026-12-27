@@ -5,7 +5,7 @@ export function SayHi({ email }: { email: string }) {
   return (
     <div className="rounded-2xl bg-surface px-4 pb-2 pt-4 sm:px-5 sm:pb-4">
       <p className="text-pretty text-xl text-ink">
-        got a role, a project, or a good steak place? say hi.
+        Got a role, a project, or a good steak place? Say hi.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
         <EmailButton email={email} />

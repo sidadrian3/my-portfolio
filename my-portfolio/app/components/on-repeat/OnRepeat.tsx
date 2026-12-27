@@ -44,7 +44,7 @@ export function OnRepeat() {
         {tracks === null && (
           <PodiumMessage>
             <RetryMessage onRetry={retry} retryState={retryState} retryAt={retryAt}>
-              couldn&apos;t load these.
+              Couldn&apos;t load these.
             </RetryMessage>
           </PodiumMessage>
         )}

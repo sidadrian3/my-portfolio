@@ -85,7 +85,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="row-focus rise grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 border-b border-line px-[18px] py-1.5 [animation-delay:80ms] sm:grid-cols-[72px_minmax(0,1fr)_auto] sm:gap-x-3">
-        <span className={`${rowLabel} max-sm:col-span-full max-sm:pt-2`}>to</span>
+        <span className={`${rowLabel} max-sm:col-span-full max-sm:pt-2`}>To</span>
         <a href={`mailto:${email}`} className="flex min-h-11 min-w-0 items-center break-all text-base font-[550] tracking-[-0.01em] text-ink">
           {email}
         </a>
@@ -94,7 +94,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
 
       <div className={`${row} items-center [animation-delay:140ms]`}>
         <span id="note-about" className={rowLabel}>
-          about
+          About
         </span>
         <div role="radiogroup" aria-labelledby="note-about" className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
@@ -116,7 +116,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
       </div>
 
       <div className={`${row} items-center [animation-delay:200ms]`}>
-        <span className={rowLabel}>subject</span>
+        <span className={rowLabel}>Subject</span>
         <div>
           <p aria-hidden="true" className="min-h-[22px] text-base text-ink">
             {typed === null ? subject : subject.slice(0, typed)}
@@ -130,7 +130,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
 
       <div className={`${row} items-start [animation-delay:260ms]`}>
         <label htmlFor="note-message" className={`${rowLabel} sm:pt-0.5`}>
-          message
+          Message
         </label>
         <div className="flex flex-col gap-1">
           <textarea
@@ -139,7 +139,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
             maxLength={MESSAGE_LIMIT}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="optional, anything you want me to know up front"
+            placeholder="Optional, anything you want me to know up front"
             className="w-full resize-none rounded bg-transparent text-[15px] leading-normal text-ink placeholder:text-faint"
           />
           {message.length > COUNTER_FROM && (
@@ -152,14 +152,14 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
 
       <div className="rise flex flex-wrap items-center justify-between gap-3 px-[18px] py-3 [animation-delay:320ms]">
         <div className="text-xs text-faint">
-          <p>{body ? "your message goes in the body." : "opens your mail app with this filled in."}</p>
+          <p>{body ? "Your message goes in the body." : "Opens your mail app with this filled in."}</p>
           <a
             href={gmailHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center text-mute underline decoration-faint underline-offset-4 hover:text-ink hover:decoration-ink"
           >
-            no mail app? use gmail ↗
+            No mail app? Use Gmail ↗
           </a>
         </div>
         <a
@@ -167,7 +167,7 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
           onClick={markSending}
           className="send press inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-[18px] text-sm font-semibold text-bg"
         >
-          {sending ? "opening your mail app…" : "write the email"}
+          {sending ? "Opening your mail app…" : "Write the email"}
           <span aria-hidden="true" className="fly">
             <svg {...arrowProps} className="fly-out">
               <path d="M7 17L17 7M8 7h9v9" />

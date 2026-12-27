@@ -36,7 +36,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             )}
             <details className="group">
               <summary className="ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[14px] text-mute hover:text-ink [&::-webkit-details-marker]:hidden">
-                how it works
+                How it works
                 <span className="sr-only"> for {project.title}</span>
                 <span aria-hidden className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none">
                   ↓

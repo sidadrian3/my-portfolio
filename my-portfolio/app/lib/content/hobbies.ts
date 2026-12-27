@@ -2,19 +2,19 @@ export type Hobby = { title: string; line: string };
 
 export const hobbies: Hobby[] = [
   {
-    title: "gym & running",
-    line: "the only reason i can justify the chicken and steak.",
+    title: "Gym & running",
+    line: "The only reason I can justify the chicken and steak.",
   },
   {
-    title: "games",
-    line: "AAA story games solo. valorant when the squad's online. rank: don't ask.",
+    title: "Games",
+    line: "AAA story games solo. Valorant when the squad's online. Rank: don't ask.",
   },
   {
-    title: "music",
-    line: "random, depends on the mood. always settles on daniel caesar.",
+    title: "Music",
+    line: "Random, depends on the mood. Always settles on Daniel Caesar.",
   },
   {
-    title: "food",
-    line: "chicken or steak. that's the whole menu.",
+    title: "Food",
+    line: "Chicken or steak. That's the whole menu.",
   },
 ];

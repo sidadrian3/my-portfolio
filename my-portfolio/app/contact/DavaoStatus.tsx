@@ -27,7 +27,7 @@ export function DavaoStatus() {
   }, []);
 
   const awake = now !== null && Number(hour24.format(now)) >= WAKE_HOUR;
-  const time = now ? clock.format(now).toLowerCase() : "";
+  const time = now ? clock.format(now) : "";
 
   // Rendered after mount: a server-rendered time would be frozen by caching
   return (
@@ -39,7 +39,7 @@ export function DavaoStatus() {
             className={`dot-pulse size-[7px] rounded-full ${awake ? "bg-accent-now" : "bg-faint"}`}
           />
           <span>
-            it&apos;s {time} in davao, {awake ? "i'm probably around." : "i'm asleep, i'll see it in the morning."}
+            It&apos;s {time} in Davao, {awake ? "I'm probably around." : "I'm asleep, I'll see it in the morning."}
           </span>
         </span>
       )}

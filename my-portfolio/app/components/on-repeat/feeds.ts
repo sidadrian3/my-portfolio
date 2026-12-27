@@ -6,9 +6,9 @@ const TIMEOUT_MS = 10_000;
 export type RankingId = "short_term" | "medium_term" | "long_term";
 
 export const RANKINGS: { id: RankingId; label: string }[] = [
-  { id: "short_term", label: "last 4 weeks" },
-  { id: "medium_term", label: "last 6 months" },
-  { id: "long_term", label: "all time" },
+  { id: "short_term", label: "Last 4 weeks" },
+  { id: "medium_term", label: "Last 6 months" },
+  { id: "long_term", label: "All time" },
 ];
 
 // missing = not loaded, null = failed

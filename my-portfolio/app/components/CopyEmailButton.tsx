@@ -38,17 +38,17 @@ export function CopyEmailButton({ email }: { email: string }) {
           aria-hidden={copied}
           className={`${layer} ${copied ? "opacity-0 blur-[2px]" : "opacity-100 blur-0"}`}
         >
-          copy email
+          Copy email
         </span>
         <span
           aria-hidden={!copied}
           className={`${layer} ${copied ? "opacity-100 blur-0" : "opacity-0 blur-[2px]"}`}
         >
-          copied
+          Copied
         </span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? "email copied" : ""}
+        {copied ? "Email copied" : ""}
       </span>
     </>
   );

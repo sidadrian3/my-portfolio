@@ -33,7 +33,7 @@ Make the project work easier to see and trust, fix the remaining P2 findings tha
 
 ### Projects
 
-- **BLOOM, below 640px:** a 4:3 image of the phone screen only, cut from the current screenshot at its real size. From 640px up, nothing changes.
+- **BLOOM, below 640px:** a 4:3 image of the phone screen only, cut from the current screenshot and shown at about its real size. It has no extra detail for sharp phone screens, so a fresh phone capture would look better. From 640px up, nothing changes.
 - **Apartment System:** a diagram on a dark navy panel in both themes, in real text so it stays readable on phones.
   - Four example units by thirty days, in dots like the flip board. Rent lands on a different day for each unit; water lands on one day for all of them.
   - Under it: the owner enters the readings and the district's bill, the tenant pays and reports it, staff check and confirm it. Source: Apartment System's README.
@@ -60,7 +60,7 @@ When now playing answers but there is no song to show and no ranking has loaded,
 | Sound | the existing `tap`, subtle, at 35% of a press |
 | Plays on | links, buttons, "how it works", Contact topics, the photo fan, About's timeline rows, and each day on the board |
 | Smallest gap between two | 60ms |
-| Stays silent | speaker off, touch, a held mouse button, disabled buttons, scrolling under a still pointer, and while the board is flipping |
+| Stays silent | speaker off, touch, a held mouse button, disabled buttons, scrolling under a still pointer, and the board's days while it is flipping |
 
 - Browsers block sound until the first click, tap or key press on the page. Hovers before that are silent and are never saved up.
 - One page-wide listener covers links and buttons, so new ones work without markup. Anything else that reacts to a hover carries `data-hover-sound`.

@@ -110,11 +110,11 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     return () => document.removeEventListener("pointerdown", clear);
   }, [active]);
 
-  const pick = (cell: Cell | null) => {
+  const pick = (cell: Cell | null, held = false) => {
     if (isSameCell(active, cell)) return;
     setActive(cell);
     // A flip already has a sound of its own
-    if (cell && !flip.from) playHover();
+    if (cell && !held && !flip.from) playHover();
   };
 
   const flipTo = (next: BoardView) => {
@@ -146,8 +146,8 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     calendar,
     flip,
     active,
-    onPick: (cell: Cell | null) => {
-      if (view === "year") pick(cell);
+    onPick: (cell: Cell | null, held?: boolean) => {
+      if (view === "year") pick(cell, held);
     },
     onPress: (cell: Cell | null) => {
       if (view === "year") setActive(cell);

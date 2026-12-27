@@ -4,7 +4,13 @@ import type { ProjectImage } from "app/lib/content/projects";
 type ProjectPosterProps = { image: ProjectImage; priority: boolean };
 
 export function ProjectPoster({ image, priority }: ProjectPosterProps) {
-  const shared = { alt: image.alt, fill: true, priority, className: "object-cover" };
+  const shared = {
+    alt: image.alt,
+    fill: true,
+    priority,
+    fetchPriority: priority ? ("high" as const) : undefined,
+    className: "object-cover",
+  };
   const { props: wide } = getImageProps({ ...shared, src: image.src, sizes: "664px" });
   const { props: phone } = getImageProps({ ...shared, src: image.phoneSrc, sizes: "100vw" });
 

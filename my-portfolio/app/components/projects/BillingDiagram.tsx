@@ -17,11 +17,11 @@ const STEPS = [
   { who: "staff", does: "check it and confirm" },
 ];
 
-const ARROW = "size-4 flex-none text-[#8fa4ec]";
+const ARROW = "size-4 flex-none text-[var(--accent-dark)]";
 
 function dayFill(day: number, rentDay: number) {
-  if (day === rentDay) return "fill-[#8fa4ec]";
-  if (day === WATER_DAY) return "fill-[#6fd3c7]";
+  if (day === rentDay) return "fill-[var(--accent-dark)]";
+  if (day === WATER_DAY) return "fill-diagram-water";
   return "fill-white/10";
 }
 
@@ -41,17 +41,17 @@ function UnitMonth({ rentDay }: { rentDay: number }) {
   );
 }
 
-// Navy in both themes, like the screenshot above it
+// Navy in both themes, like BLOOM's screenshot. Rent uses the project card's accent.
 export function BillingDiagram() {
   return (
-    <figure className="bg-[#111c3a] px-4 py-5 text-[13px] leading-snug text-[#b9c5ee] sm:px-6 sm:py-6">
+    <figure className="bg-diagram-panel px-4 py-5 text-[13px] leading-snug text-diagram-text sm:px-6 sm:py-6">
       <figcaption className="flex flex-wrap gap-x-5 gap-y-1">
         <span className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 flex-none rounded-full bg-[#8fa4ec]" />
+          <span aria-hidden className="size-2.5 flex-none rounded-full bg-[var(--accent-dark)]" />
           rent, on each tenant&apos;s own day
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 flex-none rounded-full bg-[#6fd3c7]" />
+          <span aria-hidden className="size-2.5 flex-none rounded-full bg-diagram-water" />
           water, for every unit at once
         </span>
       </figcaption>

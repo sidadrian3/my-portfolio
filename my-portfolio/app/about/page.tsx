@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { PhotoFan } from "app/components/PhotoFan";
 import { Section } from "app/components/Section";
-import { education, experience, type TimelineEntry } from "app/lib/content/experience";
+import {
+  education,
+  experience,
+  yearsLabel,
+  type TimelineEntry,
+} from "app/lib/content/experience";
 import { hobbies } from "app/lib/content/hobbies";
 import { photos } from "app/lib/content/photos";
 import { PageHeader } from "app/components/PageHeader";
@@ -13,11 +18,6 @@ export const metadata: Metadata = {
   title: "About",
   description: "Experience, education and what i do off the clock.",
 };
-
-function yearsLabel({ start, end, current }: TimelineEntry) {
-  if (end) return `${start}–${end}`;
-  return current ? `${start}–now` : start;
-}
 
 function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
   return (
@@ -48,7 +48,10 @@ function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
                 />
               </span>
               <div className="tl-text pb-7 group-last:pb-0 transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-                <p className="text-[15px] font-medium text-ink">{entry.org}</p>
+                <p className="text-[15px] font-medium text-ink">
+                  {entry.org}
+                  {entry.status && <span className="font-normal text-faint"> · {entry.status}</span>}
+                </p>
                 <p className="text-[15px] text-mute transition-colors duration-200 group-hover:text-ink/85">
                   {entry.role}
                   <span className="text-faint sm:hidden"> · {yearsLabel(entry)}</span>

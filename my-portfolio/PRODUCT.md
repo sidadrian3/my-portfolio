@@ -55,7 +55,7 @@ Undecided or missing:
 ## Evidence on Hand
 
 - **Projects:** `app/lib/content/projects.ts`, with a BLOOM screenshot using demo data at `public/projects/finance-app-screens.png`.
-- **Experience:** BANSAG (shelved), SAMAHAN Systems and Development, and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
+- **Experience:** BANSAG (on hold), SAMAHAN Systems and Development, and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
 - **Activity:** live GitHub contribution counts.
 - **Photos:** a portrait at `public/portrait.jpg` and 13 photos in `public/photos/`.
 

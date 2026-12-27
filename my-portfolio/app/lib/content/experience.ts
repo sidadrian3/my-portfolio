@@ -53,7 +53,8 @@ export const education: TimelineEntry[] = [
     org: "Ateneo de Davao University",
     role: "BS Computer Science",
     start: "2022",
-    line: "",
+    end: "2026",
+    line: "Graduated Magna Cum Laude.",
   },
   {
     org: "Brokenshire College of Toril",

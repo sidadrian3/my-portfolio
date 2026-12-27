@@ -42,7 +42,7 @@ Undecided or missing:
 
 - The public site address. The one in `app/config.ts` is dead.
 - The résumé PDF. Its button stays hidden until the file exists.
-- Graduation years. Only start years show.
+- Brokenshire's end year. Only its start year shows.
 - Photo captions. All 13 are placeholders.
 - Whether the SAMAHAN team agrees to having its pull requests linked.
 

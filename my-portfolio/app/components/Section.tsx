@@ -30,7 +30,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`mt-9 scroll-mt-20 sm:mt-10 ${className}`}
+      className={`mt-9 sm:mt-10 ${className}`}
     >
       <div className="mb-4 flex items-baseline justify-between gap-4 max-[343px]:gap-2">
         <div className="flex items-baseline gap-3 max-[343px]:gap-2">

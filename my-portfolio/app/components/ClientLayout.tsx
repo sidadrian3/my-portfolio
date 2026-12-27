@@ -39,7 +39,7 @@ export default function ClientLayout({
           key={pathname}
           id="content"
           tabIndex={-1}
-          className="page-in mt-6 mb-6 flex flex-grow scroll-mt-20 flex-col gap-16 focus-visible:outline-none"
+          className="page-in mt-6 mb-6 flex flex-grow flex-col gap-16 focus-visible:outline-none"
         >
           {children}
         </main>

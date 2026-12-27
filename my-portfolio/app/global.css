@@ -57,6 +57,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps anchors and keyboard focus clear of the sticky nav */
+  scroll-padding-top: 5rem;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -64,6 +66,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* The sticky nav sits inside that padding, so focusing it would otherwise scroll the page up */
+nav[aria-label="Primary"] :is(a, button) {
+  scroll-margin-top: -5rem;
 }
 
 body {
@@ -203,7 +210,7 @@ body::after {
   }
 }
 
-/* Scroll-driven section reveal; keeps Home a pure server component */
+/* Scroll-driven section reveal, for sections that do not opt out */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     section {

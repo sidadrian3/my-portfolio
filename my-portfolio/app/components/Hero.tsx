@@ -29,6 +29,7 @@ export function Hero() {
         </span>
       </h1>
       <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
+        full name&apos;s <span className="text-ink">Sid Adrian Digamon</span>.
         i&apos;m a full-stack developer and CS grad from davao. i build web apps
         from the database to the screen, and off the clock i lift and run.
       </p>

@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 const client_id = process.env.SPOTIFY_CLIENT_ID!;
 const client_secret = process.env.SPOTIFY_CLIENT_SECRET!;
 const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN!;
@@ -86,54 +88,86 @@ function toTrack(t: SpotifyApiTrack): SpotifyTrack {
   };
 }
 
+// Always fetched whole and trimmed, so every page shares one cached copy
+const TRACK_LIMIT = 10;
 const TOP_TRACKS_REVALIDATE_S = 3600;
-const RECENTLY_PLAYED_REVALIDATE_S = 60;
+const RECENTLY_PLAYED_REVALIDATE_S = 300;
+const DEFAULT_RETRY_AFTER_S = 30;
 
-// Without `revalidate` the response is not cached (used for the live now-playing call).
-async function spotifyGet(path: string, revalidate?: number): Promise<Response> {
+// Spotify asks for silence until Retry-After passes, and limits endpoints separately
+const blockedUntil = new Map<string, number>();
+
+async function spotifyGet(path: string): Promise<Response> {
+  const [endpoint] = path.split("?");
+  if (Date.now() < (blockedUntil.get(endpoint) ?? 0)) {
+    return new Response(null, { status: 429 });
+  }
+
   const accessToken = await getAccessToken();
-  return fetch(`${SPOTIFY_API_BASE}${path}`, {
+  const response = await fetch(`${SPOTIFY_API_BASE}${path}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
-    ...(revalidate === undefined ? {} : { next: { revalidate } }),
   });
+
+  if (response.status === 429) {
+    const seconds = Number(response.headers.get("retry-after")) || DEFAULT_RETRY_AFTER_S;
+    blockedUntil.set(endpoint, Date.now() + seconds * 1000);
+  }
+  return response;
 }
+
+// Not Next's fetch cache: its key includes the access token, which keeps changing
+const cachedTopTracks = unstable_cache(
+  async (timeRange: string): Promise<SpotifyTrack[]> => {
+    const response = await spotifyGet(
+      `/me/top/tracks?time_range=${timeRange}&limit=${TRACK_LIMIT}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`Spotify API error: ${response.status}`);
+    }
+
+    const data: { items: SpotifyApiTrack[] } = await response.json();
+    return data.items.map(toTrack);
+  },
+  ["spotify-top-tracks"],
+  { revalidate: TOP_TRACKS_REVALIDATE_S }
+);
+
+const cachedRecentlyPlayed = unstable_cache(
+  async (): Promise<RecentTrack[]> => {
+    const response = await spotifyGet(
+      `/me/player/recently-played?limit=${TRACK_LIMIT}`
+    );
+
+    if (response.status === 401 || response.status === 403) {
+      throw new SpotifyScopeError(`Spotify API error: ${response.status}`);
+    }
+    if (!response.ok) {
+      throw new Error(`Spotify API error: ${response.status}`);
+    }
+
+    const data: { items: { track: SpotifyApiTrack; played_at: string }[] } =
+      await response.json();
+    return data.items.map((item) => ({
+      ...toTrack(item.track),
+      playedAt: item.played_at,
+    }));
+  },
+  ["spotify-recently-played"],
+  { revalidate: RECENTLY_PLAYED_REVALIDATE_S }
+);
 
 export async function getTopTracks(
   timeRange: string = "short_term",
-  limit: number = 10
+  limit: number = TRACK_LIMIT
 ): Promise<SpotifyTrack[]> {
-  const response = await spotifyGet(
-    `/me/top/tracks?time_range=${timeRange}&limit=${limit}`,
-    TOP_TRACKS_REVALIDATE_S
-  );
-
-  if (!response.ok) {
-    throw new Error(`Spotify API error: ${response.status}`);
-  }
-
-  const data: { items: SpotifyApiTrack[] } = await response.json();
-  return data.items.map(toTrack);
+  const tracks = await cachedTopTracks(timeRange);
+  return tracks.slice(0, limit);
 }
 
 export async function getRecentlyPlayed(limit: number): Promise<RecentTrack[]> {
-  const response = await spotifyGet(
-    `/me/player/recently-played?limit=${limit}`,
-    RECENTLY_PLAYED_REVALIDATE_S
-  );
-
-  if (response.status === 401 || response.status === 403) {
-    throw new SpotifyScopeError(`Spotify API error: ${response.status}`);
-  }
-  if (!response.ok) {
-    throw new Error(`Spotify API error: ${response.status}`);
-  }
-
-  const data: { items: { track: SpotifyApiTrack; played_at: string }[] } =
-    await response.json();
-  return data.items.map((item) => ({
-    ...toTrack(item.track),
-    playedAt: item.played_at,
-  }));
+  const tracks = await cachedRecentlyPlayed();
+  return tracks.slice(0, limit);
 }
 
 export async function getNowPlaying(): Promise<NowPlayingData> {

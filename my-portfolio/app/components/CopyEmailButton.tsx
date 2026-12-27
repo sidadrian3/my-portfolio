@@ -7,13 +7,7 @@ const RESET_MS = 1500;
 const layer =
   "col-start-1 row-start-1 transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none";
 
-export function CopyEmailButton({
-  email,
-  className = "-mr-2 justify-items-end whitespace-nowrap px-2 text-[14px]",
-}: {
-  email: string;
-  className?: string;
-}) {
+export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -38,7 +32,7 @@ export function CopyEmailButton({
         type="button"
         data-own-sound
         onClick={copy}
-        className={`press inline-grid min-h-11 min-w-10 items-center text-mute hover:text-ink no-js:hidden ${className}`}
+        className="press -mr-2 inline-grid min-h-11 min-w-10 items-center justify-items-end whitespace-nowrap px-2 text-[14px] text-mute hover:text-ink no-js:hidden"
       >
         <span
           aria-hidden={copied}

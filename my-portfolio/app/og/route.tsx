@@ -23,13 +23,16 @@ async function loadBoldFont(text: string): Promise<ArrayBuffer | null> {
 // Social card: fixed brand colours, since theme tokens don't exist outside the page.
 export async function GET(request: Request) {
   const title = (new URL(request.url).searchParams.get("title") || metaData.title).slice(0, MAX_TITLE_LENGTH);
-  const bold = await loadBoldFont(`sid.${title}`);
+  const bold = await loadBoldFont(`sid.${title}${metaData.role}`);
 
   return new ImageResponse(
     (
       <div tw="flex flex-col justify-between w-full h-full bg-black p-20 text-[#F2F2F2]">
         <div tw="flex text-5xl font-bold">sid.</div>
-        <div tw="flex text-8xl font-bold">{title}</div>
+        <div tw="flex flex-col">
+          <div tw="flex text-8xl font-bold">{title}</div>
+          <div tw="flex mt-6 text-4xl font-bold text-[#A0A0A0]">{metaData.role}</div>
+        </div>
       </div>
     ),
     {

@@ -15,12 +15,14 @@ export function OnRepeatCard({
   featured,
   onRetry,
   retryState,
+  retryAt,
   children,
 }: {
   status: OnRepeatStatus;
   featured: Featured | null;
   onRetry: () => void;
   retryState: RetryState;
+  retryAt: number | null;
   children: React.ReactNode;
 }) {
   const card = useRef<HTMLDivElement>(null);
@@ -43,7 +45,7 @@ export function OnRepeatCard({
         {ANNOUNCEMENT[retryState]}
       </p>
       {status === "failed" ? (
-        <RetryMessage onRetry={onRetry} retryState={retryState}>
+        <RetryMessage onRetry={onRetry} retryState={retryState} retryAt={retryAt}>
           spotify&apos;s taking a break.
         </RetryMessage>
       ) : (

@@ -24,7 +24,7 @@ function streakRange({ from, to }: Streak, separator: string) {
 
 export function statsOf({ total, current, longest, best }: ContributionSummary): Stat[] {
   return [
-    { key: "total", value: total, label: "contributions", sub: "last 12 months" },
+    { key: "total", value: total, label: "github contributions", sub: "last 12 months" },
     {
       key: "current",
       value: current.length,
@@ -87,7 +87,7 @@ export function dayNote(count: number, iso: string): string {
 export function viewNote(key: StatKey, { current, longest, best }: ContributionSummary): string {
   switch (key) {
     case "total":
-      return "contributions in the last 12 months";
+      return "github contributions in the last 12 months";
     case "current":
       return current.from ? `current streak, since ${monthDay(current.from)}` : "no current streak";
     case "longest":

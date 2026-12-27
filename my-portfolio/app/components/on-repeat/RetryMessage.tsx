@@ -1,15 +1,27 @@
+import { formatWait } from "app/lib/format";
 import type { RetryState } from "./useOnRepeat";
 
 export function RetryMessage({
   children,
   onRetry,
   retryState,
+  retryAt,
 }: {
   children: React.ReactNode;
   onRetry: () => void;
   retryState: RetryState;
+  retryAt: number | null;
 }) {
   const trying = retryState === "trying";
+  // The now playing checks re-render this, so the button comes back once the wait is over
+  const wait = retryAt ? retryAt - Date.now() : 0;
+  if (wait > 0) {
+    return (
+      <p className="text-[15px] text-mute">
+        {children} check back in {formatWait(wait)}.
+      </p>
+    );
+  }
   return (
     <p className="text-[15px] text-mute">
       {children}{" "}

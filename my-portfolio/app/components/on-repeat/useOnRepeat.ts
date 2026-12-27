@@ -108,6 +108,7 @@ export function useOnRepeat(limit: number): {
   load: (id: RankingId) => void;
   retry: () => void;
   retryState: RetryState;
+  retryAt: number | null;
 } {
   const { check, lastPlayed, recheck } = useListening();
   const [rankings, setRankings] = useState<Rankings>({});
@@ -115,12 +116,15 @@ export function useOnRepeat(limit: number): {
   const [retryState, setRetryState] = useState<RetryState>("idle");
   const retrying = useRef(false);
   const [holdBreak, setHoldBreak] = useState(false);
+  const [retryAt, setRetryAt] = useState<number | null>(null);
 
   const request = useCallback(
     (id: RankingId) => {
       requested.current.add(id);
-      return fetchRanking(id, limit).then((tracks) => {
+      return fetchRanking(id, limit).then(({ tracks, retryAt: until }) => {
         if (!tracks) requested.current.delete(id);
+        // Never cleared: the rankings share one limit, and a cached one can still answer during it
+        if (until) setRetryAt(until);
         setRankings((prev) => ({ ...prev, [id]: tracks }));
         return tracks;
       });
@@ -180,5 +184,6 @@ export function useOnRepeat(limit: number): {
     load,
     retry: () => void retry(),
     retryState,
+    retryAt,
   };
 }

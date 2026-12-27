@@ -28,11 +28,13 @@ export function Hero() {
           <span className="type-once-text">hey, i&apos;m sid.</span>
         </span>
       </h1>
-      <p className="mt-4 max-w-[540px] text-base text-mute">
+      <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
         i&apos;m a full-stack developer and CS grad from davao. i build web apps
-        from the database to the screen, with an AI-assisted workflow: my best
-        friend claude helps me move faster, and i make the calls and check the
-        work. off the clock, i lift and run.
+        from the database to the screen, and off the clock i lift and run.
+      </p>
+      <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
+        my best friend claude helps me move faster. i make the calls and check
+        the work.
       </p>
       <p className="mt-4 max-w-[540px] text-base text-ink">
         looking for a full-time developer role.

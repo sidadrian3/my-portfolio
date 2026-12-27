@@ -7,10 +7,10 @@ import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { href: "/", name: "Home" },
-  { href: "/about", name: "About" },
-  { href: "/photos", name: "Photos" },
-  { href: "/contact", name: "Contact" },
+  { href: "/", name: "home" },
+  { href: "/about", name: "about" },
+  { href: "/photos", name: "photos" },
+  { href: "/contact", name: "contact" },
 ];
 
 type Underline = { x: number; width: number };

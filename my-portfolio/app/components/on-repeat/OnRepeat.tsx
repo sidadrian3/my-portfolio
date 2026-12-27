@@ -42,7 +42,7 @@ export function OnRepeat() {
       <div className="mt-5">
         {tracks === undefined && <PodiumSkeleton full />}
         {tracks === null && (
-          <PodiumMessage full>
+          <PodiumMessage>
             <RetryMessage onRetry={retry} retryState={retryState}>
               couldn&apos;t load these.
             </RetryMessage>

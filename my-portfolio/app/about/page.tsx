@@ -86,30 +86,38 @@ export default function About() {
           property.
         </p>
       </div>
-      <Section label="Snapshots">
-        <div className="text-center">
-          <PhotoFan photos={photos} />
-        </div>
+      <Section label="snapshots">
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise text-center">
+            <PhotoFan photos={photos} />
+          </div>
+        </RevealOnce>
       </Section>
-      <Section label="Experience" id="experience" className="[animation:none]">
+      <Section label="experience" id="experience">
         <TimelineRail entries={experience} />
       </Section>
-      <Section label="Education" className="[animation:none]">
+      <Section label="education">
         <TimelineRail entries={education} />
       </Section>
-      <Section label="Off the clock">
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {hobbies.map((hobby) => (
-            <div key={hobby.title}>
-              <h3 className="text-[15px] font-medium text-ink">{hobby.title}</h3>
-              <p className="mt-1 text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
-            </div>
-          ))}
-        </div>
+      <Section label="off the clock">
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {hobbies.map((hobby) => (
+              <div key={hobby.title}>
+                <h3 className="text-[15px] font-medium text-ink">{hobby.title}</h3>
+                <p className="mt-1 text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
+              </div>
+            ))}
+          </div>
+        </RevealOnce>
       </Section>
 
-      <Section label="On repeat" id="on-repeat">
-        <OnRepeat />
+      <Section label="on repeat" id="on-repeat">
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise">
+            <OnRepeat />
+          </div>
+        </RevealOnce>
       </Section>
     </div>
   );

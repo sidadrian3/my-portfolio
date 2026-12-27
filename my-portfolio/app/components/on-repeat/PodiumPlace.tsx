@@ -15,11 +15,15 @@ export const PLACE_COLUMN: Record<PlaceRank, string> = {
 export const COVER_WIDTH = { home: "sm:w-[104px]", full: "sm:w-[124px]" };
 
 export const BLOCK_HEIGHT = {
-  home: { 1: "min-h-[136px] sm:min-h-[132px]", 2: "min-h-[118px]", 3: "min-h-[100px]" },
+  home: {
+    1: "min-h-[164px] sm:min-h-[132px]",
+    2: "min-h-[146px] sm:min-h-[118px]",
+    3: "min-h-[128px] sm:min-h-[100px]",
+  },
   full: {
-    1: "min-h-[152px] sm:min-h-[172px]",
-    2: "min-h-[124px] sm:min-h-[134px]",
-    3: "min-h-[100px]",
+    1: "min-h-[168px] sm:min-h-[172px]",
+    2: "min-h-[148px] sm:min-h-[134px]",
+    3: "min-h-[128px] sm:min-h-[100px]",
   },
 };
 
@@ -63,10 +67,12 @@ export function PodiumPlace({
       >
         <span className={`font-[650] leading-none tracking-[-0.04em] ${NUMBER_SIZE[size][rank]}`}>{rank}</span>
         <span>
-          <span className="line-clamp-2 text-[13px] font-[650] leading-4 decoration-1 underline-offset-2 [overflow-wrap:anywhere] group-hover:underline">
+          <span className="line-clamp-3 text-[13px] font-[650] leading-4 decoration-1 underline-offset-2 [overflow-wrap:anywhere] group-hover:underline sm:line-clamp-2">
             {track.title}
           </span>
-          <span className="block truncate text-[12px] leading-4">{track.artist}</span>
+          <span className="line-clamp-2 text-[12px] leading-4 [overflow-wrap:anywhere] sm:block sm:truncate">
+            {track.artist}
+          </span>
         </span>
       </span>
     </a>

@@ -3,7 +3,7 @@
 import { useLampTint } from "../useLampTint";
 import { useDominantColor } from "./coverColor";
 import { OnRepeatCard } from "./OnRepeatCard";
-import { Podium, PodiumMessage, PodiumSkeleton } from "./Podium";
+import { Podium, PodiumSkeleton } from "./Podium";
 import { RetryMessage } from "./RetryMessage";
 import { useOnRepeat } from "./useOnRepeat";
 
@@ -19,11 +19,9 @@ export function CurrentTrack() {
       <div className="mt-5">
         {tracks === undefined && <PodiumSkeleton />}
         {tracks === null && (
-          <PodiumMessage>
-            <RetryMessage onRetry={retry} retryState={retryState}>
-              couldn&apos;t load these.
-            </RetryMessage>
-          </PodiumMessage>
+          <RetryMessage onRetry={retry} retryState={retryState}>
+            couldn&apos;t load these.
+          </RetryMessage>
         )}
         {tracks && <Podium tracks={tracks} />}
       </div>

@@ -13,6 +13,7 @@ export function RetryMessage({
   return (
     <p className="text-[15px] text-mute">
       {children}{" "}
+      {retryState === "failed" && "still no luck. "}
       {/* aria-disabled, because a disabled button loses focus */}
       <button
         type="button"

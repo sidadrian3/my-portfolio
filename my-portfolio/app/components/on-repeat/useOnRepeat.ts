@@ -131,6 +131,8 @@ export function useOnRepeat(limit: number): {
   const load = useCallback(
     (id: RankingId) => {
       if (requested.current.has(id)) return;
+      // The last retry says nothing about this new request
+      setRetryState((now) => (now === "failed" ? "idle" : now));
       // A retry goes back to loading instead of showing the old failure
       setRankings((prev) => (prev[id] === null ? { ...prev, [id]: undefined } : prev));
       void request(id);

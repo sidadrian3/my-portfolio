@@ -10,8 +10,8 @@ const LOGO = { width: 77, height: 21 };
 function SpotifyLogo() {
   return (
     <>
-      <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end [.light_&]:hidden" />
-      <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end [.light_&]:block" />
+      <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end print:hidden [.light_&]:hidden" />
+      <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end print:block [.light_&]:block" />
     </>
   );
 }

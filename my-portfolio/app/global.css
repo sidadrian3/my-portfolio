@@ -555,3 +555,48 @@ body::after {
   border-radius: 9999px;
   background: var(--accent);
 }
+
+/* Print: show everything at once, in light colours whatever the screen theme */
+@media print {
+  :root,
+  :root.light {
+    color-scheme: light;
+    --bg: 255 255 255;
+    --ink: 17 17 17;
+    --mute: 80 80 80;
+    --faint: 95 95 95;
+    --line: 212 212 212;
+    --hi: 226 226 226;
+    --surface: 255 255 255;
+    --accent-now: 58 110 72;
+  }
+
+  /* Filled buttons, podium blocks and the board keep the backgrounds their text needs */
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] :is(.reveal-rise, .tl-text, .tl-dot, .tl-line) {
+    opacity: 1 !important;
+  }
+
+  .tech-pill {
+    --tech-mix: 40%;
+  }
+
+  body::before,
+  body::after,
+  .lamp,
+  .type-once::after,
+  .board-out {
+    display: none !important;
+  }
+}

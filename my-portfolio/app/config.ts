@@ -1,7 +1,11 @@
+// Vercel sets this to the custom domain, or to the project's own address without one
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metaData = {
-  baseUrl: "https://my-portfolio-sepia-zeta-23.vercel.app",
+  baseUrl: productionHost ? `https://${productionHost}` : "http://localhost:3000",
   title: "Sid Adrian Digamon",
   name: "Sid",
+  role: "full-stack developer from davao",
   description:
     "full-stack developer and cs grad from davao. projects, experience, and what i'm listening to.",
   ogImage: "/og",

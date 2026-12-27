@@ -75,7 +75,7 @@ Copy drafted for you and worth a read-through, since it's in your voice: the bio
 ## 3. Optional
 
 - **Other project screenshots.** Same folder, with `image` (`src`, `phoneSrc`, `alt`) on the project. From 640px up the card shows `src` at 2:1, up to 664px wide, so use at least 1328px for sharp screens. Below that it shows `phoneSrc` at 4:3: use at least 1200px, showing one phone screen. A project without one shows no picture.
-- **Custom domain.** When you have one, change `metaData.baseUrl` in `app/config.ts` (used for link previews, the sitemap and the share image) and add the domain in Vercel.
+- **Custom domain.** When you have one, add it in Vercel. Link previews, the sitemap and the share image pick it up on the next deploy, because `metaData.baseUrl` reads Vercel's `VERCEL_PROJECT_PRODUCTION_URL`.
 - **README.** It still describes the old site (Next.js 13, pnpm, a contact form, React Type Animation). Worth a rewrite when you have a moment.
 - **Unused packages.** `react-type-animation`, `next-mdx-remote`, `katex`, `react-tweet`, `feed`, `react-youtube`, `react-wrap-balancer`, `sugar-high`, `rehype-katex`, `remark-math` and `@tailwindcss/typography` are no longer used. Removing them means updating both `package-lock.json` and `pnpm-lock.yaml`, so it is a separate small task.
 - **"Replay the year" on the GitHub graph.** A play button that redraws the year week by week while the total counts up. Left out on purpose; it needs a client-side timeline and a play/pause for accessibility.

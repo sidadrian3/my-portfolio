@@ -18,11 +18,6 @@ module.exports = {
         hi: token("hi"),
         surface: token("surface"),
         "accent-now": token("accent-now"),
-        diagram: {
-          panel: token("diagram-panel"),
-          text: token("diagram-text"),
-          water: token("diagram-water"),
-        },
         board: {
           panel: token("board-panel"),
           off: token("board-off"),

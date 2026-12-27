@@ -1,5 +1,7 @@
 # Project Evidence and Hover Sounds Design Spec
 
+**Changed 2026-12-27:** the billing diagram was removed after review. The Apartment System card now shows a screenshot of its sign-in page.
+
 **Status:** approved by Sid, 2026-12-27
 
 Background: the fourth Impeccable critique of the home page (2026-12-27, 24/32). F numbers are from its findings table.

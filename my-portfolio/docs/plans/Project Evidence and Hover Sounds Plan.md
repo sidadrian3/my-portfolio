@@ -1,5 +1,7 @@
 # Project Evidence and Hover Sounds Implementation Plan
 
+**Changed 2026-12-27:** the billing diagram was removed after review. The Apartment System card now shows a screenshot of its sign-in page.
+
 **Goal:** Ship the design in `docs/specs/Project Evidence and Hover Sounds Design Spec.md`.
 
 - [x] **Hover sounds.** `playHover` in `lib/sound.ts`, a page-wide `HoverSounds` listener beside `PressSounds`, `data-hover-sound` on topics, photos and timeline rows, and a call from `ShippingPanel` when the pointed-at day changes.

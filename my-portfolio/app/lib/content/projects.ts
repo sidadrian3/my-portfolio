@@ -20,7 +20,6 @@ export type Project = {
   stack: Tech[];
   links?: ProjectLink[];
   image?: ProjectImage;
-  diagram?: "billing";
   accent: { dark: string; light: string };
 };
 
@@ -64,7 +63,11 @@ export const projects: Project[] = [
       "TanStack Query",
       "Resend",
     ],
-    diagram: "billing",
+    image: {
+      src: "/projects/apartment-system-login.png",
+      phoneSrc: "/projects/apartment-system-login-phone.png",
+      alt: "Apartment System sign-in page, with the Anita's Apartment logo above the email and password fields.",
+    },
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },
   },
 ];

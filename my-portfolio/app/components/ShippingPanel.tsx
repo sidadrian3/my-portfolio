@@ -65,13 +65,16 @@ function cellForKey(key: string, active: Cell | null, { weeks }: ContributionCal
   return { w, d: clamp(from.d + step[1], 0, weeks[w].days.length - 1) };
 }
 
+const PILL_BUTTON =
+  "press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink";
+
 const isSameCell = (a: Cell | null, b: Cell | null) => a?.w === b?.w && a?.d === b?.d;
 
 export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
   const phase = useRevealOnce(board);
   const onScreen = useOnScreen(board);
-  const tourButton = useRef<HTMLButtonElement>(null);
+  const tourButtonHasKeyboard = useRef(false);
   const [active, setActive] = useState<Cell | null>(null);
   const [byKeyboard, setByKeyboard] = useState(false);
   const { arm, markHeard, setPress } = useShippingHint();
@@ -85,10 +88,6 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   );
 
   const onFlip = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
-    // The tour button leaves with the last stop, so its keyboard focus moves to the board.
-    if (to === "year" && cause === "tour" && document.activeElement === tourButton.current) {
-      board.current?.focus({ preventScroll: true });
-    }
     // With reduced motion there is no flip to follow, so a press just taps.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (cause === "press") playCue("tap");
@@ -111,6 +110,18 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   useEffect(() => {
     if (settled) arm();
   }, [settled, arm]);
+
+  // An effect, because the board can take keyboard focus before the tour has started.
+  useEffect(() => {
+    if (byKeyboard && tour === "running") stop();
+  }, [byKeyboard, tour, stop]);
+
+  // The tour button leaves when the tour ends, so its keyboard focus moves to the board.
+  useEffect(() => {
+    if (tour !== "off" || !tourButtonHasKeyboard.current) return;
+    tourButtonHasKeyboard.current = false;
+    board.current?.focus({ preventScroll: true });
+  }, [tour]);
 
   // Touch has no hover, so a tap elsewhere is what clears the picked day.
   useEffect(() => {
@@ -194,11 +205,9 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         data-view={flip.to}
         className="-mx-1.5 -mt-1.5 cursor-pointer rounded-[10px] bg-board-panel px-3 py-2 sm:-mx-2 sm:-mt-2 sm:px-3.5 sm:pb-2.5 sm:pt-[18px]"
         onKeyDown={onKeyDown}
-        onFocus={(event) => {
-          const fromKeyboard = event.target.matches(":focus-visible");
-          setByKeyboard(fromKeyboard);
-          if (fromKeyboard) stop();
-        }}
+        // A tap beside the dots counts as a press on the board too.
+        onClick={stop}
+        onFocus={(event) => setByKeyboard(event.target.matches(":focus-visible"))}
         onBlur={() => {
           setActive(null);
           setByKeyboard(false);
@@ -223,13 +232,17 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         {view === "year" && <BoardLegend />}
         {tour !== "off" && (
           <button
-            ref={tourButton}
             type="button"
             // Resuming flips the board, which has a sound of its own.
             data-own-sound={tour === "paused" || undefined}
-            className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+            className={PILL_BUTTON}
             onFocus={(event) => {
-              if (event.target.matches(":focus-visible")) pause();
+              if (!event.target.matches(":focus-visible")) return;
+              tourButtonHasKeyboard.current = true;
+              pause();
+            }}
+            onBlur={() => {
+              tourButtonHasKeyboard.current = false;
             }}
             onClick={tour === "paused" ? resume : pause}
           >
@@ -240,7 +253,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
           <button
             type="button"
             data-own-sound
-            className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+            className={PILL_BUTTON}
             onClick={(event) => flipFromControl("year", event.detail === 0)}
           >
             show the year

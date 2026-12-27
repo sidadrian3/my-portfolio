@@ -56,7 +56,6 @@
 }
 
 html {
-  min-width: 360px;
   scroll-behavior: smooth;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }

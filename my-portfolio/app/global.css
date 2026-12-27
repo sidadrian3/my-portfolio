@@ -70,14 +70,6 @@ body {
   min-height: 100vh;
 }
 
-/* The page transition server-renders main at opacity 0, which would hide the page until hydration */
-@media (scripting: none), (prefers-reduced-motion: reduce) {
-  main {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
 body::before,
 body::after {
   content: "";
@@ -273,6 +265,11 @@ body::after {
   }
 
   @media (scripting: enabled) {
+    /* Safety net: scripts that never take over still leave the content shown */
+    [data-reveal="waiting"] .reveal-rise {
+      animation: reveal-rise 560ms cubic-bezier(0.23, 1, 0.32, 1) 4s backwards;
+    }
+
     [data-reveal="idle"] .reveal-rise {
       opacity: 0;
     }
@@ -292,6 +289,10 @@ body::after {
 
   /* Timelines: rows rise in turn, dots pop, rail lines draw. Backwards fill keeps hover transforms free. */
   @media (scripting: enabled) {
+    [data-reveal="waiting"] :is(.tl-text, .tl-dot, .tl-line) {
+      animation: fade-in 560ms cubic-bezier(0.23, 1, 0.32, 1) 4s backwards;
+    }
+
     [data-reveal="idle"] :is(.tl-text, .tl-dot, .tl-line) {
       opacity: 0;
     }
@@ -405,6 +406,10 @@ body::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .page-in {
+    animation: page-in 300ms ease-out backwards;
+  }
+
   .rise {
     animation: rise 560ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
@@ -490,6 +495,13 @@ body::after {
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
     }
   }
 

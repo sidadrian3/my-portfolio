@@ -3,7 +3,7 @@ import { socialLinks } from "./config";
 import { experience } from "./lib/content/experience";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
-import { ASIDE_LINK, Section } from "./components/Section";
+import { Section, SECTION_LINK } from "./components/Section";
 import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
 import { ProjectCard } from "./components/projects/ProjectCard";
@@ -28,7 +28,7 @@ export default function Page() {
         label="Experience"
         className="[animation:none]"
         aside={
-          <Link href="/about#experience" className={ASIDE_LINK}>
+          <Link href="/about#experience" className={SECTION_LINK}>
             full history →
           </Link>
         }
@@ -46,7 +46,7 @@ export default function Page() {
               href={socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={ASIDE_LINK}
+              className={SECTION_LINK}
             >
               github ↗
             </a>
@@ -60,7 +60,7 @@ export default function Page() {
       <Section
         label="On repeat"
         aside={
-          <Link href="/about#on-repeat" className={ASIDE_LINK}>
+          <Link href="/about#on-repeat" className={SECTION_LINK}>
             more music →
           </Link>
         }
@@ -71,7 +71,7 @@ export default function Page() {
       <Section
         label="Say hi"
         aside={
-          <Link href="/contact" className={ASIDE_LINK}>
+          <Link href="/contact" className={SECTION_LINK}>
             write me a note →
           </Link>
         }

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { resumePath, socialLinks } from "../config";
+import { CopyEmailButton } from "./CopyEmailButton";
+import { EmailButton, PILL } from "./EmailButton";
 import { ASIDE_LINK } from "./Section";
 
-const PILL = "press inline-flex min-h-11 items-center rounded-full px-[18px] text-sm";
 const TEXT_LINK = `inline-flex min-h-11 items-center ${ASIDE_LINK}`;
 
 const PROFILE_LINKS = [
@@ -30,13 +31,18 @@ export function Hero() {
         i&apos;m a full-stack developer and CS grad from davao. i build web apps
         from the database to the screen, with an AI-assisted workflow: my best
         friend claude helps me move faster, and i make the calls and check the
-        work. off the clock, i lift and run. looking for a full-time developer
-        role.
+        work. off the clock, i lift and run.
+      </p>
+      <p className="mt-4 max-w-[540px] text-base text-ink">
+        looking for a full-time developer role.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a href={`mailto:${socialLinks.email}`} className={`${PILL} bg-ink font-semibold text-bg`}>
-          email me
-        </a>
+        <EmailButton email={socialLinks.email} />
+        <CopyEmailButton
+          email={socialLinks.email}
+          label="copy email"
+          className="justify-items-start whitespace-nowrap text-[14px] underline-offset-4 hover:underline"
+        />
         {resumePath && (
           <a href={resumePath} className={`${PILL} border border-line text-ink hover:bg-hi`}>
             résumé

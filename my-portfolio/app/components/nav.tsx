@@ -44,12 +44,12 @@ export function Navbar() {
   return (
     <nav
       aria-label="Primary"
-      className="sticky top-0 z-40 w-full border-b border-line bg-bg/80 backdrop-blur-sm"
+      className="sticky top-0 z-40 w-full border-b border-line bg-bg/90 backdrop-blur-sm"
     >
       <div className="mx-auto flex max-w-[720px] items-center justify-between px-4 sm:px-7">
         <Link
           href="/"
-          className="py-2 font-semibold tracking-[-0.02em] text-ink"
+          className="inline-flex min-h-11 items-center font-semibold tracking-[-0.02em] text-ink"
         >
           sid.
         </Link>
@@ -62,7 +62,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-1.5 py-2 transition-colors sm:px-2.5 max-[343px]:px-1 max-[343px]:text-[13px] ${
+                  className={`inline-flex min-h-11 items-center px-1.5 transition-colors sm:px-2.5 max-[343px]:px-1 max-[343px]:text-[13px] ${
                     isActive ? "text-ink" : "text-mute hover:text-ink"
                   }`}
                 >

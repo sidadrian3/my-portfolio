@@ -16,7 +16,7 @@ import type { Flip } from "./useBoardFlip";
 const PITCH = 10;
 const RADIUS = 4.1;
 const ACTIVE_RADIUS = 5.8;
-const LABEL_ROW = 14;
+const LABEL_ROW = 16;
 const LEVEL_FILL = ["", "fill-board-1", "fill-board-2", "fill-board-3", "fill-board-4"];
 
 const centre = (index: number) => index * PITCH + PITCH / 2;
@@ -39,6 +39,9 @@ export function FlipBoard({ layout, calendar, faces, flip, active, onPick, onPre
   const to = faces[flip.to];
   const from = flip.from ? faces[flip.from] : to;
   const activeSpot = active && spotOf(active, layout);
+  // Sizes are in board units, which shrink with the screen; these keep the month names at 12px or more
+  const monthSize =
+    bands === 2 ? "text-[13.5px] min-[360px]:text-[12px] min-[390px]:text-[10.5px] min-[460px]:text-[9px]" : "text-[12.5px] md:text-[11px]";
 
   const cellUnder = (event: React.MouseEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -100,7 +103,7 @@ export function FlipBoard({ layout, calendar, faces, flip, active, onPick, onPre
           monthLabels(calendar, layout).map(({ name, col, band, end }) => (
             <text
               key={`${band}-${col}`}
-              className={`fill-[#a0a0a0] text-[10px] ${flip.from ? "board-month" : ""}`}
+              className={`fill-[#a0a0a0] ${monthSize} ${flip.from ? "board-month" : ""}`}
               x={end ? (col + 1) * PITCH - 1 : col * PITCH + 1}
               textAnchor={end ? "end" : "start"}
               y={bands === 2 && band === 0 ? LABEL_ROW - 5 : height - 3}

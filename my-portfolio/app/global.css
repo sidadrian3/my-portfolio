@@ -59,6 +59,8 @@ html {
   scroll-behavior: smooth;
   /* Keeps anchors and keyboard focus clear of the sticky nav */
   scroll-padding-top: 5rem;
+  /* Leaves room for the focus ring when tabbing down to something */
+  scroll-padding-bottom: 1rem;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 

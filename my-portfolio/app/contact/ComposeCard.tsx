@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { defaultTopic, type NoteTopic } from "app/lib/content/contacts";
+import { defaultSubject, type NoteTopic } from "app/lib/content/contacts";
 import { CopyEmailButton } from "app/components/CopyEmailButton";
 
 const MESSAGE_LIMIT = 1000;
@@ -26,7 +26,7 @@ const arrowProps = {
 } as const;
 
 export function ComposeCard({ email, topics }: { email: string; topics: NoteTopic[] }) {
-  const [topicId, setTopicId] = useState<NoteTopic["id"]>(defaultTopic);
+  const [topicId, setTopicId] = useState<NoteTopic["id"] | null>(null);
   // null means the subject is fully shown; a number is how many letters of it are typed so far
   const [typed, setTyped] = useState<number | null>(null);
   const [message, setMessage] = useState("");
@@ -43,16 +43,16 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
     [],
   );
 
-  const topic = topics.find((t) => t.id === topicId) ?? topics[0];
+  const subject = topics.find((t) => t.id === topicId)?.subject ?? defaultSubject;
   const body = message.trim();
   const mailHref =
-    `mailto:${email}?subject=${encodeURIComponent(topic.subject)}` +
+    `mailto:${email}?subject=${encodeURIComponent(subject)}` +
     (body ? `&body=${encodeURIComponent(body)}` : "");
   const gmailHref = `https://mail.google.com/mail/?${new URLSearchParams({
     view: "cm",
     fs: "1",
     to: email,
-    su: topic.subject,
+    su: subject,
     ...(body && { body }),
   })}`;
 
@@ -119,11 +119,11 @@ export function ComposeCard({ email, topics }: { email: string; topics: NoteTopi
         <span className={rowLabel}>subject</span>
         <div>
           <p aria-hidden="true" className="min-h-[22px] text-base text-ink">
-            {typed === null ? topic.subject : topic.subject.slice(0, typed)}
+            {typed === null ? subject : subject.slice(0, typed)}
             {typed !== null && <span className="caret" />}
           </p>
           <span aria-live="polite" className="sr-only">
-            {topic.subject}
+            {subject}
           </span>
         </div>
       </div>

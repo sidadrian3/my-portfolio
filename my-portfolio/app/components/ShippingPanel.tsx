@@ -70,6 +70,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const board = useRef<HTMLDivElement>(null);
   const phase = useRevealOnce(board);
   const [active, setActive] = useState<Cell | null>(null);
+  const [byKeyboard, setByKeyboard] = useState(false);
   const { arm, markHeard, setPress } = useShippingHint();
   const [wide, compact] = useMemo(
     () =>
@@ -161,6 +162,8 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
       viewNote(view, summary)
     ) : activeDay ? (
       dayNote(activeDay.count, activeDay.date)
+    ) : byKeyboard ? (
+      "use the arrow keys to explore days"
     ) : (
       <>
         every dot is a day. <span className="[@media(hover:none)]:hidden">point at one</span>
@@ -180,7 +183,11 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         data-view={flip.to}
         className="-mx-1.5 -mt-1.5 cursor-pointer rounded-[10px] bg-board-panel px-3 py-2 sm:-mx-2 sm:-mt-2 sm:px-3.5 sm:pb-2.5 sm:pt-[18px]"
         onKeyDown={onKeyDown}
-        onBlur={() => setActive(null)}
+        onFocus={(event) => setByKeyboard(event.target.matches(":focus-visible"))}
+        onBlur={() => {
+          setActive(null);
+          setByKeyboard(false);
+        }}
         onPointerMove={(event) => {
           if (event.pointerType !== "touch") hold();
         }}

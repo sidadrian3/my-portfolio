@@ -18,4 +18,4 @@ export const noteTopics: NoteTopic[] = [
   { id: "hi", label: "just saying hi", subject: "hi sid, found your site" },
 ];
 
-export const defaultTopic: NoteTopic["id"] = "hi";
+export const defaultSubject = "hello from your site";

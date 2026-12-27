@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { resumePath, socialLinks } from "../config";
-import { CopyEmailButton } from "./CopyEmailButton";
 import { EmailButton, PILL } from "./EmailButton";
 import { ASIDE_LINK } from "./Section";
 
@@ -21,7 +20,7 @@ export function Hero() {
         width={112}
         height={112}
         priority
-        className="mb-6 size-28 rounded-full object-cover"
+        className="mb-6 size-28 rounded-full object-cover ring-1 ring-ink/15"
       />
       <h1 className="text-[36px] font-[650] leading-[1.1] tracking-[-0.035em] text-ink sm:text-[46px]">
         <span className="type-once">
@@ -34,7 +33,7 @@ export function Hero() {
         from the database to the screen, and off the clock i lift and run.
       </p>
       <p className="mt-4 max-w-[540px] text-pretty text-base text-mute">
-        my best friend claude helps me move faster. i make the calls and check
+        my AI best friend, claude, helps me move faster. i make the calls and check
         the work.
       </p>
       <p className="mt-4 max-w-[540px] text-base text-ink">
@@ -45,10 +44,6 @@ export function Hero() {
         <Link href="/contact" className={TEXT_LINK}>
           write me a note →
         </Link>
-        <CopyEmailButton
-          email={socialLinks.email}
-          className="justify-items-start whitespace-nowrap text-[14px] underline-offset-4 hover:underline"
-        />
         {resumePath && (
           <a href={resumePath} className={`${PILL} border border-line text-ink hover:bg-hi`}>
             résumé

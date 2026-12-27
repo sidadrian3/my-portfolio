@@ -54,7 +54,7 @@ export function blockColor(pixels: Uint8ClampedArray): string {
   );
   const vivid = hslToRgb(
     hue,
-    Math.min(0.92, saturation * 1.45 + 0.08),
+    Math.min(0.72, saturation * 1.2 + 0.05),
     Math.min(0.66, Math.max(0.5, light + 0.06))
   );
   return toHex(vivid.map((v) => v * 255));

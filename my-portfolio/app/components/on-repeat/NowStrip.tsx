@@ -44,7 +44,7 @@ export function NowStrip({ label, track, live }: Featured) {
           </span>
           <SpotifyLogo />
         </span>
-        <span className="mt-0.5 block truncate text-[18px] font-[650] leading-[27px] tracking-[-0.02em] text-ink decoration-1 underline-offset-4 group-hover:underline sm:text-[22px]">
+        <span className="mt-0.5 line-clamp-2 text-[18px] [overflow-wrap:anywhere] sm:block sm:truncate font-[650] leading-[27px] tracking-[-0.02em] text-ink decoration-1 underline-offset-4 group-hover:underline sm:text-[22px]">
           {track.title}
         </span>
         <span className="block truncate text-[14px] leading-5 text-mute">{track.artist}</span>

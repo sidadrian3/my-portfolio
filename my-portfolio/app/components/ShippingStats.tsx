@@ -1,5 +1,6 @@
 "use client";
 
+import { FiGrid } from "react-icons/fi";
 import type { BoardView, StatKey } from "app/lib/flipBoard";
 import { formatNumber } from "app/lib/format";
 import type { Stat } from "app/lib/shippingText";
@@ -33,14 +34,13 @@ export function ShippingStats({ stats, phase, active, onPress }: ShippingStatsPr
             <span className="text-[26px] font-[650] leading-tight tracking-[-0.03em] tabular-nums text-ink">
               {formatNumber(value)}
             </span>
-            <span
+            <FiGrid
               aria-hidden="true"
-              className={`text-[15px] text-mute transition-transform duration-150 motion-reduce:transition-none no-js:hidden ${
-                active === key ? "rotate-180" : ""
+              size={14}
+              className={`transition-colors duration-150 motion-reduce:transition-none no-js:hidden ${
+                active === key ? "text-ink" : "text-faint"
               }`}
-            >
-              ↑
-            </span>
+            />
           </span>
           <span className="block text-[13px] text-mute">{label}</span>
           <span className="block text-[13px] text-faint">{sub}</span>

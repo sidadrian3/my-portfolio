@@ -121,9 +121,10 @@ export function useOnRepeat(limit: number): {
   const request = useCallback(
     (id: RankingId) => {
       requested.current.add(id);
-      return fetchRanking(id, limit).then(({ tracks, retryAt }) => {
+      return fetchRanking(id, limit).then(({ tracks, retryAt: until }) => {
         if (!tracks) requested.current.delete(id);
-        setRetryAt(retryAt);
+        // Never cleared: the rankings share one limit, and a cached one can still answer during it
+        if (until) setRetryAt(until);
         setRankings((prev) => ({ ...prev, [id]: tracks }));
         return tracks;
       });

@@ -72,7 +72,7 @@ export function Navbar() {
             })}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute bottom-0 left-0 h-px w-px origin-left bg-ink motion-reduce:transition-none ${
+              className={`pointer-events-none absolute bottom-0.5 left-0 h-px w-px origin-left bg-ink motion-reduce:transition-none ${
                 animate
                   ? "transition-transform duration-[250ms] ease-[cubic-bezier(0.77,0,0.175,1)]"
                   : ""

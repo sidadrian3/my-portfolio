@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: metaData.title,
+    title: `${metaData.title} · ${metaData.role}`,
     card: "summary_large_image",
   },
 };

@@ -560,7 +560,8 @@ body::after {
 @media print {
   :root,
   :root.light {
-    color-scheme: light;
+    /* The theme library sets the dark scheme inline, which would print black margins */
+    color-scheme: light !important;
     --bg: 255 255 255;
     --ink: 17 17 17;
     --mute: 80 80 80;
@@ -590,6 +591,10 @@ body::after {
 
   .tech-pill {
     --tech-mix: 40%;
+  }
+
+  .pr-card {
+    --accent: var(--accent-light);
   }
 
   body::before,

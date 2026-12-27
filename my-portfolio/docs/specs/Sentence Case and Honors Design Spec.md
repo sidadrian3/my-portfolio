@@ -1,6 +1,6 @@
 # Sentence Case and Honors Design Spec
 
-**Status:** awaiting approval
+**Status:** approved
 
 ## Intent
 

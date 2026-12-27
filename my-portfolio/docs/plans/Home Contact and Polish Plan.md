@@ -286,3 +286,20 @@ git commit -m "feat(on-repeat): show artists on the podium"
 - [ ] Impeccable detector on the changed files and the home URL.
 - [ ] `/impeccable critique` on home, compared with 23/32.
 - [ ] Two-axis code review from the base commit, then the `## Outcome` section.
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** full
+**What was built:** Contact from the intro and Say hi, a next step for every failure, pages visible without scripts with a skip link, a board that rests on the year, calmer project cards and artists on the podium.
+**Decisions made:**
+- The skip link moves focus in code: a bare `#content` hash left the wrong page on screen after Back.
+- A retry is judged by the rankings it asked for; a missed now playing check no longer reports failure (differs from Task 3's rule).
+- The whole-card failure stays until its retry settles, so the pressed button keeps focus.
+- Stats are disabled until scripts take over.
+- The return flip keeps running if the board is scrolled away or hovered; the spec cancels it only on press or arrow key.
+**Verification:** UI verified: `/`, `/about`, `/photos`, `/contact` × 320, 390, 1440px × dark and light, no sideways scroll or console errors. Typecheck and build pass (build run in a temporary copy, before the review fixes). Two-axis review ran and its real findings are fixed. Impeccable critique: 23/32 before, 24/32 after. Escalations: none
+**Notes:**
+- Not checked: Safari, a real iPhone, a screen reader, and how the sound is heard.
+- Open from the third critique: BLOOM sign-in, résumé, `baseUrl`, unreadable screenshot, no timeout on Spotify fetches, a failed retry that looks unchanged, blank areas when printing.
+- With a résumé the intro row reads "email me, copy email, résumé".

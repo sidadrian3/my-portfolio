@@ -177,3 +177,18 @@ git commit -m "fix(layout): fit 320px screens without sideways scroll"
 - [ ] View all four pages at 320, 390 and 1440px, dark and light. No console errors.
 - [ ] Run the Impeccable detector on the changed `.tsx` files and on `http://localhost:3000` at 1440x900 and 390x844. The pulsing "beta" dot is a known older finding.
 - [ ] After the code review, run `/impeccable critique` on the home page again and record the score beside 22/32 in the Outcome.
+
+## Outcome
+
+**Pipeline outcome:** agentic
+**Lane:** full
+**What was built:** Apartment System now uses the same card as BLOOM, Experience on home says what each role involved with year ranges and "on hold", and no page scrolls sideways at 320px.
+**Decisions made:**
+- One server-rendered `ProjectCard`: it drops the row's scramble, wash and floating preview, and works without JavaScript.
+- "on hold" instead of "shelved": it reads as paused, not failed or left.
+- Only the first project card preloads its image (from code review).
+- The small-screen classes use `max-[343px]:`, because `max-[344px]:` also matches at 344px.
+**Verification:** UI verified: `/`, `/about`, `/photos`, `/contact` × 320, 390, 1440px × dark and light, no sideways scroll or console errors. Typecheck and build pass (build run in a temporary copy). BLOOM's card was pixel-identical before and after. Impeccable critique: 22/32 before, 23/32 after. Escalations: none
+**Notes:**
+- Left as they are: between 344 and 359px, "last 6 months" on About has 2 to 5px side padding; on phones the SAMAHAN years wrap and leave a "·" at the end of the line above.
+- Open from the second critique: the sign-in wall on BLOOM, no résumé, the quiet contact card, the page staying blank below the nav if scripts fail to load, and the dead `baseUrl`.

@@ -9,7 +9,7 @@ export function SayHi({ email }: { email: string }) {
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
         <EmailButton email={email} />
-        <div className="flex min-w-0 basis-full items-center justify-between gap-x-3 sm:grow sm:basis-0">
+        <div className="flex min-w-0 basis-full items-center justify-between gap-x-2 sm:grow sm:basis-0">
           <a
             href={`mailto:${email}`}
             className="flex min-h-11 items-center break-all text-base font-[550] tracking-[-0.01em] text-ink underline-offset-4 hover:underline"

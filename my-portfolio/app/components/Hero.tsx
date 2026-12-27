@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { resumePath, socialLinks } from "../config";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { EmailButton, PILL } from "./EmailButton";
@@ -38,9 +39,11 @@ export function Hero() {
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <EmailButton email={socialLinks.email} />
+        <Link href="/contact" className={TEXT_LINK}>
+          write me a note →
+        </Link>
         <CopyEmailButton
           email={socialLinks.email}
-          label="copy email"
           className="justify-items-start whitespace-nowrap text-[14px] underline-offset-4 hover:underline"
         />
         {resumePath && (

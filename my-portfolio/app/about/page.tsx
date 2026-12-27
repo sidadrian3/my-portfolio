@@ -86,18 +86,18 @@ export default function About() {
           property.
         </p>
       </div>
-      <Section label="Snapshots">
+      <Section label="snapshots">
         <div className="text-center">
           <PhotoFan photos={photos} />
         </div>
       </Section>
-      <Section label="Experience" id="experience" className="[animation:none]">
+      <Section label="experience" id="experience" className="[animation:none]">
         <TimelineRail entries={experience} />
       </Section>
-      <Section label="Education" className="[animation:none]">
+      <Section label="education" className="[animation:none]">
         <TimelineRail entries={education} />
       </Section>
-      <Section label="Off the clock">
+      <Section label="off the clock">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {hobbies.map((hobby) => (
             <div key={hobby.title}>
@@ -108,7 +108,7 @@ export default function About() {
         </div>
       </Section>
 
-      <Section label="On repeat" id="on-repeat">
+      <Section label="on repeat" id="on-repeat">
         <OnRepeat />
       </Section>
     </div>

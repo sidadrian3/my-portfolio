@@ -1,4 +1,6 @@
 export const ASIDE_LINK = "whitespace-nowrap text-[14px] text-mute underline-offset-4 hover:text-ink hover:underline";
+// Pads the tap area to 44px without moving anything
+export const SECTION_LINK = `${ASIDE_LINK} -my-3 py-3`;
 
 function slugify(text: string) {
   return text

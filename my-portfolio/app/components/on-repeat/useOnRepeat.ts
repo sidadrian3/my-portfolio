@@ -8,12 +8,14 @@ import {
   fetchNowPlaying,
   fetchRanking,
   POLL_MS,
+  RANKINGS,
   type RankingId,
   type Rankings,
 } from "./feeds";
 
 export type Featured = { label: string; track: SpotifyTrack; live: boolean };
 export type OnRepeatStatus = "loading" | "ready" | "failed";
+export type RetryState = "idle" | "trying" | "failed" | "done";
 
 type Seen = { track: SpotifyTrack; at: number };
 type Check = { playing: SpotifyTrack | null; seen: Seen | null; at: number; reached: boolean };
@@ -25,15 +27,17 @@ function playingTrack(data: NowPlayingData | null): SpotifyTrack | null {
 function useListening() {
   const [check, setCheck] = useState<Check | null>(null);
   const [lastPlayed, setLastPlayed] = useState<RecentTrack | null | undefined>(undefined);
+  // Asks both again, and answers whether now playing was reached
+  const recheck = useRef<() => Promise<boolean>>(async () => false);
 
   useEffect(() => {
     let cancelled = false;
     let misses = 0;
 
     const checkNow = async () => {
-      if (document.hidden) return;
+      if (document.hidden) return false;
       const data = await fetchNowPlaying();
-      if (cancelled) return;
+      if (cancelled) return false;
       const at = Date.now();
       const playing = playingTrack(data);
       misses = data ? 0 : misses + 1;
@@ -49,6 +53,7 @@ function useListening() {
               reached: data !== null,
             }
       );
+      return data !== null;
     };
 
     const checkLastPlayed = async () => {
@@ -62,6 +67,11 @@ function useListening() {
       void checkLastPlayed();
     };
 
+    recheck.current = async () => {
+      const [reached] = await Promise.all([checkNow(), checkLastPlayed()]);
+      return reached;
+    };
+
     checkBoth();
     const interval = setInterval(checkNow, POLL_MS);
     document.addEventListener("visibilitychange", checkBoth);
@@ -73,7 +83,7 @@ function useListening() {
     };
   }, []);
 
-  return { check, lastPlayed };
+  return { check, lastPlayed, recheck };
 }
 
 function pickFeatured(
@@ -96,24 +106,55 @@ export function useOnRepeat(limit: number): {
   featured: Featured | null;
   rankings: Rankings;
   load: (id: RankingId) => void;
+  retry: () => void;
+  retryState: RetryState;
 } {
-  const { check, lastPlayed } = useListening();
+  const { check, lastPlayed, recheck } = useListening();
   const [rankings, setRankings] = useState<Rankings>({});
   const requested = useRef(new Set<RankingId>());
+  const [retryState, setRetryState] = useState<RetryState>("idle");
+  const retrying = useRef(false);
+  const [holdBreak, setHoldBreak] = useState(false);
 
-  const load = useCallback(
+  const request = useCallback(
     (id: RankingId) => {
-      if (requested.current.has(id)) return;
       requested.current.add(id);
-      // A retry goes back to loading instead of showing the old failure
-      setRankings((prev) => (prev[id] === null ? { ...prev, [id]: undefined } : prev));
-      void fetchRanking(id, limit).then((tracks) => {
+      return fetchRanking(id, limit).then((tracks) => {
         if (!tracks) requested.current.delete(id);
         setRankings((prev) => ({ ...prev, [id]: tracks }));
+        return tracks;
       });
     },
     [limit]
   );
+
+  const load = useCallback(
+    (id: RankingId) => {
+      if (requested.current.has(id)) return;
+      // The last retry says nothing about this new request
+      setRetryState((now) => (now === "failed" ? "idle" : now));
+      // A retry goes back to loading instead of showing the old failure
+      setRankings((prev) => (prev[id] === null ? { ...prev, [id]: undefined } : prev));
+      void request(id);
+    },
+    [request]
+  );
+
+  const retry = async () => {
+    if (retrying.current) return;
+    retrying.current = true;
+    setRetryState("trying");
+    setHoldBreak(status === "failed");
+    const failed = RANKINGS.filter(({ id }) => rankings[id] === null);
+    const [reached, ...answers] = await Promise.all([
+      recheck.current(),
+      ...failed.map(({ id }) => request(id)),
+    ]);
+    retrying.current = false;
+    // A missed now playing check must not report a ranking that did load as a failure
+    const loaded = failed.length ? answers.every(Boolean) : reached;
+    setRetryState(loaded ? "done" : "failed");
+  };
 
   useEffect(() => load("short_term"), [load]);
 
@@ -125,7 +166,16 @@ export function useOnRepeat(limit: number): {
     (check.playing ||
       (lastPlayed !== undefined && (featured || rankings.short_term !== undefined)));
   const unreachable = check && !featured && !check.reached && rankings.short_term === null;
-  const status = !certain ? "loading" : unreachable ? "failed" : "ready";
+  // The whole-card failure stays until its retry settles, so its button keeps focus
+  const held = holdBreak && retryState === "trying";
+  const status = held || unreachable ? "failed" : certain ? "ready" : "loading";
 
-  return { status, featured: status === "ready" ? featured : null, rankings, load };
+  return {
+    status,
+    featured: status === "ready" ? featured : null,
+    rankings,
+    load,
+    retry: () => void retry(),
+    retryState,
+  };
 }

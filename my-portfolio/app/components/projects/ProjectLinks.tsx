@@ -15,7 +15,7 @@ export function ProjectLinks({
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`text-ink underline decoration-line underline-offset-4 hover:decoration-ink ${linkClassName}`}
+          className={`text-ink underline decoration-faint underline-offset-4 hover:decoration-ink ${linkClassName}`}
         >
           {link.label} ↗
         </a>

@@ -68,9 +68,6 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   const phase = useRevealOnce(board);
   const [active, setActive] = useState<Cell | null>(null);
   const { arm, markHeard, setPress } = useShippingHint();
-  const armTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => () => clearTimeout(armTimer.current), []);
   const [wide, compact] = useMemo(
     () =>
       [wideLayout(calendar.weeks.length), compactLayout(calendar.weeks.length)].map((layout) => ({
@@ -81,8 +78,6 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   );
 
   const sound = (from: BoardView, to: BoardView, ms: number, cause: FlipCause) => {
-    // The hint may appear once the first flip has finished, unless that flip was heard.
-    armTimer.current ??= setTimeout(arm, ms);
     // With reduced motion there is no flip to follow, so a press just taps.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (cause === "press") playCue("tap");
@@ -92,10 +87,15 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     const columns = turningColumns(faces[from], faces[to], layout);
     if (playFlipSound({ columns, cols: layout.cols, ms, cause })) markHeard();
   };
-  const { flip, show } = useBoardFlip({ phase, onFlip: sound });
+  const { flip, show, settled } = useBoardFlip({ phase, onFlip: sound });
 
   // Until something flips, the words around the board already describe the total it opens on.
-  const view = flip.id === 0 ? "total" : flip.to;
+  const view = flip.id === 0 && !settled ? "total" : flip.to;
+
+  // The hint waits until the board is at rest, and stays away if a flip was heard.
+  useEffect(() => {
+    if (settled) arm();
+  }, [settled, arm]);
 
   // Touch has no hover, so a tap elsewhere is what clears the picked day.
   useEffect(() => {
@@ -148,6 +148,19 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
   };
 
   const activeDay = active && calendar.weeks[active.w].days[active.d];
+  const note =
+    view !== "year" ? (
+      viewNote(view, summary)
+    ) : activeDay ? (
+      dayNote(activeDay.count, activeDay.date)
+    ) : (
+      <>
+        every dot is a day. <span className="[@media(hover:none)]:hidden">point at one</span>
+        <span className="hidden [@media(hover:none)]:inline">tap one</span>
+      </>
+    );
+  // The automatic flips stay quiet: only what the visitor did is announced.
+  const announced = (view === "year" && activeDay) || flip.cause === "press";
 
   return (
     <>
@@ -170,20 +183,14 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
       </div>
 
       <div className="mb-3.5 mt-3 flex min-h-11 items-center justify-between gap-3">
-        <p aria-live="polite" className="text-[14px] leading-snug text-mute">
-          {view !== "year" && viewNote(view, summary)}
-          {view === "year" && activeDay && dayNote(activeDay.count, activeDay.date)}
-          {view === "year" && !activeDay && (
-            <>
-              every dot is a day. <span className="[@media(hover:none)]:hidden">point at one</span>
-              <span className="hidden [@media(hover:none)]:inline">tap one</span>
-            </>
-          )}
+        <p className="text-[14px] leading-snug text-mute">{note}</p>
+        <p aria-live="polite" className="sr-only">
+          {announced && note}
         </p>
         <button
           type="button"
           data-own-sound
-          className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+          className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink no-js:hidden"
           onClick={() => flipTo(view === "year" ? "total" : "year")}
         >
           {view === "year" ? "show the total" : "show the year"}

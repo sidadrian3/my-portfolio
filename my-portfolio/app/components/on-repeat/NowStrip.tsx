@@ -10,8 +10,8 @@ const LOGO = { width: 77, height: 21 };
 function SpotifyLogo() {
   return (
     <>
-      <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end [.light_&]:hidden" />
-      <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end [.light_&]:block" />
+      <Image src="/spotify/logo-white.svg" alt="Spotify" {...LOGO} className="shrink-0 max-[389px]:self-end print:hidden [.light_&]:hidden" />
+      <Image src="/spotify/logo-black.svg" alt="Spotify" {...LOGO} className="hidden shrink-0 max-[389px]:self-end print:block [.light_&]:block" />
     </>
   );
 }
@@ -54,10 +54,10 @@ export function NowStrip({ label, track, live }: Featured) {
 }
 
 export function NowStripSkeleton() {
-  const bar = "rounded-[4px] bg-line motion-safe:animate-pulse";
+  const bar = "rounded-[4px] bg-ink/[0.16] motion-safe:animate-pulse";
   return (
     <div aria-hidden="true" className={ROW}>
-      <div className={`aspect-square bg-line motion-safe:animate-pulse ${COVER}`} />
+      <div className={`aspect-square bg-ink/[0.16] motion-safe:animate-pulse ${COVER}`} />
       <div className="flex-1 space-y-2.5 pt-1">
         <div className={`h-3 w-20 ${bar}`} />
         <div className={`h-5 w-3/5 ${bar}`} />

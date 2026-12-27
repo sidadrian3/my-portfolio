@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-export type RevealPhase = "idle" | "play" | "done";
+export type RevealPhase = "waiting" | "idle" | "play" | "done";
 
 // Play once, the first time the element is mostly on screen.
 export function useRevealOnce(ref: React.RefObject<Element | null>, threshold = 0.3): RevealPhase {
-  const [phase, setPhase] = useState<RevealPhase>("idle");
+  const [phase, setPhase] = useState<RevealPhase>("waiting");
 
   useEffect(() => {
     const element = ref.current;
@@ -24,6 +24,7 @@ export function useRevealOnce(ref: React.RefObject<Element | null>, threshold = 
       },
       { threshold },
     );
+    setPhase("idle");
     observer.observe(element);
     return () => observer.disconnect();
   }, [ref, threshold]);

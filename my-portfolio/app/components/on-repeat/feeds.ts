@@ -1,6 +1,7 @@
 import type { NowPlayingData, RecentTrack, SpotifyTrack } from "app/lib/spotify";
 
 export const POLL_MS = 30_000;
+const TIMEOUT_MS = 10_000;
 
 export type RankingId = "short_term" | "medium_term" | "long_term";
 
@@ -13,9 +14,17 @@ export const RANKINGS: { id: RankingId; label: string }[] = [
 // missing = not loaded, null = failed
 export type Rankings = Partial<Record<RankingId, SpotifyTrack[] | null>>;
 
+// A request that never answers would leave the loading placeholders up for good
+// AbortSignal.timeout is missing before Safari 16, which Next still supports
+function fetchWithTimeout(url: string) {
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), TIMEOUT_MS);
+  return fetch(url, { signal: controller.signal });
+}
+
 async function fetchTracks(url: string): Promise<SpotifyTrack[] | null> {
   try {
-    const res = await fetch(url);
+    const res = await fetchWithTimeout(url);
     if (!res.ok) return null;
     const json: { items?: SpotifyTrack[] } = await res.json();
     return json.items ?? null;
@@ -26,7 +35,7 @@ async function fetchTracks(url: string): Promise<SpotifyTrack[] | null> {
 
 export async function fetchNowPlaying(): Promise<NowPlayingData | null> {
   try {
-    const res = await fetch("/api/spotify/now-playing");
+    const res = await fetchWithTimeout("/api/spotify/now-playing");
     if (!res.ok) return null;
     return (await res.json()) as NowPlayingData;
   } catch {
@@ -41,7 +50,7 @@ export async function fetchRanking(id: RankingId, limit: number): Promise<Spotif
 
 export async function fetchLastPlayed(): Promise<RecentTrack | null> {
   try {
-    const res = await fetch("/api/spotify/recently-played?limit=1");
+    const res = await fetchWithTimeout("/api/spotify/recently-played?limit=1");
     if (!res.ok) return null;
     const json: { items?: RecentTrack[] } = await res.json();
     return json.items?.[0] ?? null;

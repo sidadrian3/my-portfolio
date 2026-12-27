@@ -4,10 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { playCue } from "app/lib/sound";
 
 const RESET_MS = 1500;
-const label =
+const layer =
   "col-start-1 row-start-1 transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none";
 
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({
+  email,
+  label = "copy",
+  className = "-mr-2 justify-items-end px-2 text-[15px]",
+}: {
+  email: string;
+  label?: string;
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -32,17 +40,17 @@ export function CopyEmailButton({ email }: { email: string }) {
         type="button"
         data-own-sound
         onClick={copy}
-        className="press -mr-2 inline-grid min-h-10 min-w-10 items-center justify-items-end px-2 text-[15px] text-mute hover:text-ink"
+        className={`press inline-grid min-h-11 min-w-10 items-center text-mute hover:text-ink no-js:hidden ${className}`}
       >
         <span
           aria-hidden={copied}
-          className={`${label} ${copied ? "opacity-0 blur-[2px]" : "opacity-100 blur-0"}`}
+          className={`${layer} ${copied ? "opacity-0 blur-[2px]" : "opacity-100 blur-0"}`}
         >
-          copy
+          {label}
         </span>
         <span
           aria-hidden={!copied}
-          className={`${label} ${copied ? "opacity-100 blur-0" : "opacity-0 blur-[2px]"}`}
+          className={`${layer} ${copied ? "opacity-100 blur-0" : "opacity-0 blur-[2px]"}`}
         >
           copied
         </span>

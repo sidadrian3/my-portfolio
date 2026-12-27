@@ -6,15 +6,15 @@ import { ProjectMeta } from "./ProjectMeta";
 import { ProjectPoster } from "./ProjectPoster";
 import { TechPills } from "./TechPills";
 
-export function FeaturedProject({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
     // Taller than a phone screen's remainder, so the default 30% would leave a visible blank
     <RevealOnce threshold={0}>
       <article
-        className="pr-row reveal-rise overflow-hidden rounded-2xl bg-surface"
+        className="pr-card reveal-rise overflow-hidden rounded-2xl bg-surface"
         style={accentVars(project) as React.CSSProperties}
       >
-        <ProjectPoster project={project} large />
+        {project.image && <ProjectPoster src={project.image} alt={project.imageAlt ?? ""} />}
         <div className="space-y-3 px-4 pb-3 pt-4 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-[18px] font-[650] leading-tight tracking-[-0.01em] text-ink">
@@ -34,6 +34,7 @@ export function FeaturedProject({ project }: { project: Project }) {
             <details className="group">
               <summary className="ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[14px] text-mute hover:text-ink [&::-webkit-details-marker]:hidden">
                 how it works
+                <span className="sr-only"> for {project.title}</span>
                 <span aria-hidden className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none">
                   ↓
                 </span>

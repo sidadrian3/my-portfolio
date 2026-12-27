@@ -64,8 +64,8 @@ export function ShippingHint() {
         visible ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
-      <span className="[@media(hover:none)]:hidden">psst, click for sounds</span>
-      <span className="hidden [@media(hover:none)]:inline">psst, tap for sounds</span>
+      <span className="[@media(hover:none)]:hidden">psst, click to hear it</span>
+      <span className="hidden [@media(hover:none)]:inline">psst, tap to hear it</span>
     </button>
   );
 }

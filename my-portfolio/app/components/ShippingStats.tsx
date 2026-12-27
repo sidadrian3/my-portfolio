@@ -23,13 +23,23 @@ export function ShippingStats({ stats, phase, active, onPress }: ShippingStatsPr
           aria-pressed={active === key}
           aria-label={`${label}, ${formatNumber(value)}, show on the board`}
           style={{ "--i": index } as React.CSSProperties}
-          className={`reveal-rise min-h-11 border-t-2 pt-3 text-left transition-colors duration-200 ${
-            active === key ? "border-ink" : "border-line hover:border-faint"
+          className={`reveal-rise min-h-11 border-t-2 pt-3 text-left transition-colors duration-200 no-js:pointer-events-none ${
+            active === key ? "border-ink" : "border-faint"
           }`}
           onClick={() => onPress(key)}
         >
-          <span className="block text-[26px] font-[650] leading-tight tracking-[-0.03em] tabular-nums text-ink">
-            {formatNumber(value)}
+          <span className="flex items-center gap-1.5">
+            <span className="text-[26px] font-[650] leading-tight tracking-[-0.03em] tabular-nums text-ink">
+              {formatNumber(value)}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`text-[15px] text-mute transition-transform duration-150 motion-reduce:transition-none no-js:hidden ${
+                active === key ? "rotate-180" : ""
+              }`}
+            >
+              ↑
+            </span>
           </span>
           <span className="block text-[13px] text-mute">{label}</span>
           <span className="block text-[13px] text-faint">{sub}</span>

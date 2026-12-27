@@ -165,7 +165,10 @@ export function useOnRepeat(limit: number): {
     check &&
     (check.playing ||
       (lastPlayed !== undefined && (featured || rankings.short_term !== undefined)));
-  const unreachable = check && !featured && !check.reached && rankings.short_term === null;
+  const noRanking = rankings.short_term === null && !Object.values(rankings).some(Boolean);
+  // Nothing to show: now playing is down, or it answered and there is no last played song either
+  const unreachable =
+    check && !featured && noRanking && (!check.reached || lastPlayed !== undefined);
   // The whole-card failure stays until its retry settles, so its button keeps focus
   const held = holdBreak && retryState === "trying";
   const status = held || unreachable ? "failed" : certain ? "ready" : "loading";

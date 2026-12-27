@@ -1,0 +1,24 @@
+# Spotify Quota Fix Plan
+
+Vercel logs, 2026-12-27: `/api/spotify/top-tracks` and `/api/spotify/recently-played` answer 429 on production and preview. Spotify returns `reason: QUOTA_EXCEEDED` with `Retry-After: 17801`; now playing still works.
+
+## Design
+
+| Root cause | Fix |
+|---|---|
+| Next's fetch cache key includes the `Authorization` header, so each new token or server instance starts empty | Cache the parsed tracks with `unstable_cache`, keyed by ranking, not by token |
+| Errors are not cached and nothing backs off, so every visitor request reaches Spotify during a block | After a 429, make no more calls to that endpoint until `Retry-After` has passed |
+| Home asks for 3 tracks and About for 10, so one ranking is fetched twice | Always fetch 10 and trim |
+
+Last played is cached for 5 minutes instead of 60 seconds. Top tracks stay at 1 hour.
+
+Confirmed with a fake Spotify that counts upstream calls: 10 requests made 10 calls, both while blocked and with a new token each time, and cached tracks were not served during a block.
+
+Limits of the fix: the pause is remembered per server instance, so each new instance can make one call during a block. An old cached entry is served while it refreshes, so the first visitor after a quiet spell may see an older song. What spent the quota is unknown: Spotify publishes no numbers, and the count is shared by every app on the developer account.
+
+## Tasks
+
+- [ ] `app/lib/spotify.ts`: pause an endpoint after a 429.
+- [ ] `app/lib/spotify.ts`: cache top tracks and recently played by their arguments, fetching 10.
+- [ ] Re-run the fake Spotify harness, `npm run typecheck` and `npm run build` in a temporary copy.
+- [ ] Commit: `fix(spotify): stop exhausting the Spotify quota`.

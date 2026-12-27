@@ -8,6 +8,7 @@ import { SayHi } from "./components/SayHi";
 import { ExperienceRows } from "./components/ExperienceRows";
 import { ProjectCard } from "./components/projects/ProjectCard";
 import { ContributionGraph } from "./components/ContributionGraph";
+import { RevealOnce } from "./components/RevealOnce";
 import { ShippingHint, ShippingHintProvider } from "./components/ShippingHint";
 import { CurrentTrack } from "./components/on-repeat/CurrentTrack";
 
@@ -59,24 +60,35 @@ export default function Page() {
 
       <Section
         label="On repeat"
+        className="[animation:none]"
         aside={
           <Link href="/about#on-repeat" className={SECTION_LINK}>
             more music →
           </Link>
         }
       >
-        <CurrentTrack />
+        {/* Taller than a phone screen's remainder, so the default 30% would leave a visible blank */}
+        <RevealOnce threshold={0}>
+          <div className="reveal-rise">
+            <CurrentTrack />
+          </div>
+        </RevealOnce>
       </Section>
 
       <Section
         label="Say hi"
+        className="[animation:none]"
         aside={
           <Link href="/contact" className={SECTION_LINK}>
             write me a note →
           </Link>
         }
       >
-        <SayHi email={socialLinks.email} />
+        <RevealOnce>
+          <div className="reveal-rise">
+            <SayHi email={socialLinks.email} />
+          </div>
+        </RevealOnce>
       </Section>
     </div>
   );

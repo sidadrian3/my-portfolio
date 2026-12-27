@@ -26,7 +26,7 @@ export const projects: Project[] = [
     year: 2026,
     status: "beta",
     summary: "know what's safe to spend, after every bill and goal.",
-    note: "planned for me, my girlfriend and our family to use, maybe for everyone someday. still in development: this beta works, but expect bugs.",
+    note: "planned for me, my girlfriend and our family to use, maybe for everyone someday. expect bugs.",
     description:
       "a household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. safe to spend is the month's expected income, less what bills, category plans and savings already claim. households have owners and members, and it installs as a PWA. its AI advisor answers questions about your spending: claude decides what to look up, and the database does the adding.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],

@@ -20,6 +20,7 @@ import type { ContributionCalendar } from "app/lib/github";
 import { clamp } from "app/lib/math";
 import { boardWords, dayNote, statsOf, viewNote } from "app/lib/shippingText";
 import { playCue } from "app/lib/sound";
+import { BoardLegend } from "./BoardLegend";
 import { FlipBoard } from "./FlipBoard";
 import { useShippingHint } from "./ShippingHint";
 import { ShippingStats } from "./ShippingStats";
@@ -87,7 +88,7 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     const columns = turningColumns(faces[from], faces[to], layout);
     if (playFlipSound({ columns, cols: layout.cols, ms, cause })) markHeard();
   };
-  const { flip, show, settled } = useBoardFlip({ phase, onFlip: sound });
+  const { flip, show, hold, settled } = useBoardFlip({ phase, onFlip: sound });
 
   // Until something flips, the words around the board already describe the total it opens on.
   const view = flip.id === 0 && !settled ? "total" : flip.to;
@@ -116,12 +117,14 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
     show(next);
   };
 
+  // For controls that hide once used: keyboard focus moves to the board they flipped.
+  const flipFromControl = (next: BoardView, fromKeyboard: boolean) => {
+    if (fromKeyboard) board.current?.focus({ preventScroll: true });
+    flipTo(next);
+  };
+
   useEffect(() => {
-    setPress((fromKeyboard) => {
-      // The hint hides once heard, so keyboard focus moves to the board it flipped.
-      if (fromKeyboard) board.current?.focus({ preventScroll: true });
-      flipTo(view === "year" ? "total" : "year");
-    });
+    setPress((fromKeyboard) => flipFromControl(view === "year" ? "total" : "year", fromKeyboard));
     return () => setPress(null);
   });
 
@@ -173,6 +176,9 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         className="-mx-1.5 -mt-1.5 cursor-pointer rounded-[10px] bg-board-panel px-3 py-2 sm:-mx-2 sm:-mt-2 sm:px-3.5 sm:pb-2.5 sm:pt-[18px]"
         onKeyDown={onKeyDown}
         onBlur={() => setActive(null)}
+        onPointerMove={(event) => {
+          if (event.pointerType !== "touch") hold();
+        }}
       >
         <div className="hidden sm:block">
           <FlipBoard {...wide} {...boardProps} />
@@ -187,14 +193,17 @@ export function ShippingPanel({ calendar, summary }: ShippingPanelProps) {
         <p aria-live="polite" className="sr-only">
           {announced && note}
         </p>
-        <button
-          type="button"
-          data-own-sound
-          className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink no-js:hidden"
-          onClick={() => flipTo(view === "year" ? "total" : "year")}
-        >
-          {view === "year" ? "show the total" : "show the year"}
-        </button>
+        {view === "year" && <BoardLegend />}
+        {view !== "year" && (settled || flip.cause === "press") && (
+          <button
+            type="button"
+            data-own-sound
+            className="press h-11 flex-none rounded-full border border-faint px-4 text-[14px] text-ink"
+            onClick={(event) => flipFromControl("year", event.detail === 0)}
+          >
+            show the year
+          </button>
+        )}
       </div>
 
       <ShippingStats

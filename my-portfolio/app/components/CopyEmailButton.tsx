@@ -9,11 +9,9 @@ const layer =
 
 export function CopyEmailButton({
   email,
-  label = "copy",
-  className = "-mr-2 justify-items-end px-2 text-[15px]",
+  className = "-mr-2 justify-items-end whitespace-nowrap px-2 text-[14px]",
 }: {
   email: string;
-  label?: string;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -46,7 +44,7 @@ export function CopyEmailButton({
           aria-hidden={copied}
           className={`${layer} ${copied ? "opacity-0 blur-[2px]" : "opacity-100 blur-0"}`}
         >
-          {label}
+          copy email
         </span>
         <span
           aria-hidden={!copied}

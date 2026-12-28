@@ -12,7 +12,7 @@ export const photos: Photo[] = [
     src: "/photos/photo2.jpg",
     alt: "A group selfie in a computer lab, with a smiling student in front giving a thumbs up and others behind making hand signs",
     caption:
-      " Quick selife with classmates during a lab exercise for a Networking class.",
+      " Quick selfie with classmates during a lab exercise for a Networking class.",
   },
   {
     src: "/photos/photo3.jpg",
@@ -63,7 +63,7 @@ export const photos: Photo[] = [
   {
     src: "/photos/photo12.jpg",
     alt: "A team announcement graphic titled Meet the ADTO Team, listing the members of a student systems development group by role",
-    caption: " The ADTO team, and me as their Back-End Developers.",
+    caption: " The ADTO team, and me as one of their Back-End Developers.",
   },
   {
     src: "/photos/photo13.jpg",

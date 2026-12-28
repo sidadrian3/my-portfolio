@@ -148,7 +148,7 @@ body::after {
   }
 }
 
-/* Hero typing: text is in the DOM from first paint; clip-path reveals it, a cursor rides the edge, blinks 3 times and goes */
+/* Hero typing: text is in the DOM from first paint; clip-path reveals it, a cursor rides the edge and leaves as the pen takes over */
 .type-once {
   position: relative;
   display: inline-block;
@@ -170,12 +170,12 @@ body::after {
   .type-once::after {
     display: block;
     animation:
-      cursor-move 650ms steps(13, end) 200ms both,
-      cursor-blink 1s steps(1) 200ms 3 forwards;
+      cursor-move 400ms steps(8, end) 200ms both,
+      cursor-blink 1s steps(1) 200ms forwards;
   }
 
   .type-once-text {
-    animation: type-reveal 650ms steps(13, end) 200ms both;
+    animation: type-reveal 400ms steps(8, end) 200ms both;
   }
 
   /* vertical slack keeps descenders from being clipped */
@@ -208,6 +208,82 @@ body::after {
     50%,
     100% {
       opacity: 0;
+    }
+  }
+}
+
+/* Hero signature: everything is placed in --u, the drawing's own unit, so photo, words and ink scale together */
+.signature {
+  --u: min(0.79px, (100vw - 2rem) / 400);
+  --photo-scale: 1.2;
+  position: relative;
+  width: calc(400 * var(--u));
+  height: calc(358 * var(--u));
+}
+
+/* Centred over the name (x 198) and grown from the line he leans on, so --photo-scale is the only number to change */
+.signature-photo {
+  position: absolute;
+  left: calc((198 - 121.2 * var(--photo-scale)) * var(--u));
+  top: calc((229 - 220.5 * var(--photo-scale)) * var(--u));
+  width: calc(245 * var(--photo-scale) * var(--u));
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.signature-hey {
+  position: absolute;
+  bottom: calc(14 * var(--u));
+  left: 0;
+  font-size: calc(43 * var(--u));
+}
+
+.signature-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: rgb(var(--ink));
+  pointer-events: none;
+}
+
+.signature-pen,
+.signature-dot {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signature-pen {
+  stroke: #fff;
+  stroke-width: 8;
+}
+
+.signature-dot {
+  stroke: rgb(var(--ink));
+  stroke-width: 4.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-photo {
+    animation: fade-in 600ms ease-out backwards;
+  }
+
+  .signature-pen {
+    stroke-dasharray: 1 2;
+    animation: pen-write 1200ms cubic-bezier(0.4, 0.1, 0.5, 0.95) 250ms backwards;
+  }
+
+  .signature-dot {
+    animation: fade-in 80ms linear 1450ms backwards;
+  }
+
+  /* Starts just past a full dash, so the round cap leaves no dot before the pen moves */
+  @keyframes pen-write {
+    from {
+      stroke-dashoffset: 1.02;
     }
   }
 }

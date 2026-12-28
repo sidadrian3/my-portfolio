@@ -57,7 +57,7 @@ Undecided or missing:
 - **Projects:** `app/lib/content/projects.ts`, with a BLOOM screenshot using demo data at `public/projects/finance-app-screens.png`.
 - **Experience:** BANSAG (on hold), SAMAHAN Systems and Development, and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
 - **Activity:** live GitHub contribution counts.
-- **Photos:** a portrait at `public/portrait.jpg` and 13 photos in `public/photos/`.
+- **Photos:** the home page portrait in `public/hero/` (dark and light versions) and 13 photos in `public/photos/`.
 
 There are no testimonials, user numbers, outcome metrics, case studies or press. Do not invent them.
 

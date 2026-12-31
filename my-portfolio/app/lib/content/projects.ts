@@ -64,9 +64,9 @@ export const projects: Project[] = [
       "Resend",
     ],
     image: {
-      src: "/projects/apartment-system-dashboard.png",
-      phoneSrc: "/projects/apartment-system-phones.png",
-      alt: "Apartment System with demo data: the owner's dashboard, and the bills page a tenant sees on a phone.",
+      src: "/projects/apartment-system-pages.png",
+      phoneSrc: "/projects/apartment-system-pages-phone.png",
+      alt: "Apartment System with demo data: the owner's dashboard and collections pages, and the bills page a tenant sees on a phone.",
     },
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },
   },

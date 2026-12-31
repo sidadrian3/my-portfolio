@@ -40,8 +40,8 @@ export const projects: Project[] = [
       { label: "Open app (sign-in)", url: "https://finance-app-wluh-eight.vercel.app" },
     ],
     image: {
-      src: "/projects/finance-app-home-accounts.png",
-      phoneSrc: "/projects/finance-app-phones.png",
+      src: "/projects/finance-app-card.png",
+      phoneSrc: "/projects/finance-app-card-phone.png",
       alt: "BLOOM Finance App with demo data: what is safe to spend this month, and the accounts page with a card for each bank.",
     },
     accent: { dark: "#8fae86", light: "#123351" },
@@ -64,8 +64,8 @@ export const projects: Project[] = [
       "Resend",
     ],
     image: {
-      src: "/projects/apartment-system-pages.png",
-      phoneSrc: "/projects/apartment-system-pages-phone.png",
+      src: "/projects/apartment-system-card.png",
+      phoneSrc: "/projects/apartment-system-card-phone.png",
       alt: "Apartment System with demo data: the owner's dashboard and collections pages, and the bills page a tenant sees on a phone.",
     },
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },

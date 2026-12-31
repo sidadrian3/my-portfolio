@@ -4,6 +4,7 @@ import { accentVars } from "./accentVars";
 import { ProjectLinks } from "./ProjectLinks";
 import { ProjectMeta } from "./ProjectMeta";
 import { ProjectPoster } from "./ProjectPoster";
+import { ProjectScreens } from "./ProjectScreens";
 import { TechPills } from "./TechPills";
 
 type ProjectCardProps = { project: Project; priority?: boolean };
@@ -36,7 +37,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
             )}
             <details className="group">
               <summary className="ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[14px] text-mute hover:text-ink [&::-webkit-details-marker]:hidden">
-                How it works
+                How it works{project.screens && " + more screens"}
                 <span className="sr-only"> for {project.title}</span>
                 <span aria-hidden className="transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none">
                   ↓
@@ -45,6 +46,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               <p className="text-pretty pb-2 pt-1 text-[15px] leading-relaxed text-mute">
                 {project.description}
               </p>
+              {project.screens && <ProjectScreens screens={project.screens} />}
             </details>
           </div>
         </div>

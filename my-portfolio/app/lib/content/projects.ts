@@ -5,6 +5,8 @@ export type ProjectLink = { label: string; url: string };
 // phoneSrc is a 4:3 crop, because the 2:1 image is unreadable on a small screen
 export type ProjectImage = { src: string; phoneSrc: string; alt: string };
 
+export type ProjectScreen = ProjectImage & { caption: string };
+
 export type ProjectStatus = "beta" | "in progress";
 
 export type Project = {
@@ -20,6 +22,8 @@ export type Project = {
   stack: Tech[];
   links?: ProjectLink[];
   image?: ProjectImage;
+  // Shown inside "how it works"
+  screens?: ProjectScreen[];
   accent: { dark: string; light: string };
 };
 
@@ -40,8 +44,8 @@ export const projects: Project[] = [
       { label: "Open app (sign-in)", url: "https://finance-app-wluh-eight.vercel.app" },
     ],
     image: {
-      src: "/projects/finance-app-screens.png",
-      phoneSrc: "/projects/finance-app-phone.png",
+      src: "/projects/finance-app-dashboard.png",
+      phoneSrc: "/projects/finance-app-dashboard-phone.png",
       alt: "BLOOM Finance App with demo data: the total balance and what is safe to spend this month.",
     },
     accent: { dark: "#8fae86", light: "#123351" },
@@ -64,10 +68,30 @@ export const projects: Project[] = [
       "Resend",
     ],
     image: {
-      src: "/projects/apartment-system-login.png",
-      phoneSrc: "/projects/apartment-system-login-phone.png",
-      alt: "Apartment System sign-in page, with the Anita's Apartment logo above the email and password fields.",
+      src: "/projects/apartment-system-dashboard.png",
+      phoneSrc: "/projects/apartment-system-dashboard-phone.png",
+      alt: "Apartment System with demo data: the owner's dashboard, and the bills page a tenant sees on a phone.",
     },
+    screens: [
+      {
+        src: "/projects/apartment-system-collections.png",
+        phoneSrc: "/projects/apartment-system-collections-phone.png",
+        alt: "Collections page with demo data: rent, water and charges collected in December, and what each tenant still owes.",
+        caption: "Collections: who has paid this month, and who still owes.",
+      },
+      {
+        src: "/projects/apartment-system-water-billing.png",
+        phoneSrc: "/projects/apartment-system-water-billing-phone.png",
+        alt: "Water billing page with demo data: the steps from reading meters to generating bills, above a list of past periods.",
+        caption: "Water billing: read the meters, enter the water district's bill, generate everyone's bills.",
+      },
+      {
+        src: "/projects/apartment-system-units.png",
+        phoneSrc: "/projects/apartment-system-units-phone.png",
+        alt: "Units page with demo data: each unit's rent, status and tenant.",
+        caption: "Units: rent, status and tenant for each one.",
+      },
+    ],
     accent: { dark: "#8fa4ec", light: "#1e3a8a" },
   },
 ];

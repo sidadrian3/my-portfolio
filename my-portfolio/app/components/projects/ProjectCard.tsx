@@ -1,9 +1,9 @@
 import type { Project } from "app/lib/content/projects";
 import { RevealOnce } from "../RevealOnce";
 import { accentVars } from "./accentVars";
+import { ProjectGallery } from "./ProjectGallery";
 import { ProjectLinks } from "./ProjectLinks";
 import { ProjectMeta } from "./ProjectMeta";
-import { ProjectPoster } from "./ProjectPoster";
 import { TechPills } from "./TechPills";
 
 type ProjectCardProps = { project: Project; priority?: boolean };
@@ -16,7 +16,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         className="pr-card reveal-rise overflow-hidden rounded-2xl bg-surface"
         style={accentVars(project) as React.CSSProperties}
       >
-        {project.image && <ProjectPoster image={project.image} priority={priority} />}
+        <ProjectGallery title={project.title} screens={project.screens} priority={priority} />
         <div className="space-y-3 px-4 pb-3 pt-4 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-[18px] font-[650] leading-tight tracking-[-0.01em] text-ink">

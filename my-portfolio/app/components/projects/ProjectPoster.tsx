@@ -1,13 +1,14 @@
 import { getImageProps } from "next/image";
 import type { ProjectImage } from "app/lib/content/projects";
 
-type ProjectPosterProps = { image: ProjectImage; priority: boolean };
+type ProjectPosterProps = { image: ProjectImage; priority: boolean; eager?: boolean };
 
-export function ProjectPoster({ image, priority }: ProjectPosterProps) {
+export function ProjectPoster({ image, priority, eager = false }: ProjectPosterProps) {
   const shared = {
     alt: image.alt,
     fill: true,
     priority,
+    loading: eager && !priority ? ("eager" as const) : undefined,
     fetchPriority: priority ? ("high" as const) : undefined,
     className: "object-cover",
   };

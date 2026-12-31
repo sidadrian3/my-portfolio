@@ -48,6 +48,14 @@ export const projects: Project[] = [
       phoneSrc: "/projects/finance-app-dashboard-phone.png",
       alt: "BLOOM Finance App with demo data: the total balance and what is safe to spend this month.",
     },
+    screens: [
+      {
+        src: "/projects/finance-app-accounts.png",
+        phoneSrc: "/projects/finance-app-accounts-phone.png",
+        alt: "Accounts page with demo data: a card in each bank's or e-wallet's own colours, with its logo and balance.",
+        caption: "Accounts: every bank and e-wallet on its own card, with one total.",
+      },
+    ],
     accent: { dark: "#8fae86", light: "#123351" },
   },
   {

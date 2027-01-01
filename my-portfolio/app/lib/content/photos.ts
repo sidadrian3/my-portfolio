@@ -2,6 +2,7 @@ export type Photo = { src: string; alt: string; caption: string };
 
 // const caption = "[event] · [place] · [date]";
 
+// About's photo fan shows the first four
 export const photos: Photo[] = [
   {
     src: "/photos/photo1.jpg",
@@ -9,15 +10,25 @@ export const photos: Photo[] = [
     caption: "Picture with the host of a workshop about research ideas.",
   },
   {
-    src: "/photos/photo2.jpg",
-    alt: "A group selfie in a computer lab, with a smiling student in front giving a thumbs up and others behind making hand signs",
-    caption:
-      " Quick selfie with classmates during a lab exercise for a Networking class.",
+    src: "/photos/photo14.jpg",
+    alt: "A student developer team in navy shirts and ID lanyards posing in a row in front of a whiteboard",
+    caption: "With the SysDev team.",
   },
   {
     src: "/photos/photo3.jpg",
     alt: "A speaker standing at a podium facing a seated audience in a dark auditorium, with an IT Week 2025 banner across the bottom",
     caption: " IT WEEK 2025",
+  },
+  {
+    src: "/photos/photo16.jpg",
+    alt: "A group holding internship certificates behind a dining table, in front of a screen showing the O&B logo",
+    caption: "Certificates from the Orange & Bronze internship.",
+  },
+  {
+    src: "/photos/photo2.jpg",
+    alt: "A group selfie in a computer lab, with a smiling student in front giving a thumbs up and others behind making hand signs",
+    caption:
+      " Quick selfie with classmates during a lab exercise for a Networking class.",
   },
   {
     src: "/photos/photo4.jpg",
@@ -69,5 +80,15 @@ export const photos: Photo[] = [
     src: "/photos/photo13.jpg",
     alt: "A large group of students in light blue uniforms posed on a wide staircase beside tall glass windows",
     caption: " CS - 4A Class Photo (Aura).",
+  },
+  {
+    src: "/photos/photo15.jpg",
+    alt: "Three students and two faculty members standing beside a projected thesis title slide about adaptive traffic signal control",
+    caption: "Thesis 2: traffic signals that learn to give public transport priority.",
+  },
+  {
+    src: "/photos/photo17.jpg",
+    alt: "People seated on both sides of a long dining table set with plates and shared dishes, under brass lamps",
+    caption: "Lunch with the Orange & Bronze interns.",
   },
 ];

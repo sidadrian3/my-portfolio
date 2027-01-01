@@ -15,7 +15,7 @@ export type Project = {
   year: number;
   status: ProjectStatus;
   summary: string;
-  // One concrete engineering fact, shown without opening "how it works"
+  // One concrete fact, shown without opening "More"
   detail: string;
   note?: string;
   description: string;
@@ -33,11 +33,9 @@ export const projects: Project[] = [
     year: 2026,
     status: "beta",
     summary: "Know what's safe to spend, after every bill and goal.",
-    detail:
-      "Ask its AI advisor about your spending: Claude decides what to look up, and the database does the adding.",
-    note: "Planned for me, my girlfriend and our family to use, maybe for everyone someday. Expect bugs.",
-    description:
-      "A household finance app built around one loop: plan the month, see what's safe to spend, then track plan against actual as it goes. Safe to spend is the month's expected income, less what bills, category plans and savings already claim. Households have owners and members, and it installs as a PWA.",
+    detail: "Ask its AI advisor, powered by Claude, about your spending.",
+    note: "Planned for my family first. Expect bugs.",
+    description: "Plan the month, see what's safe to spend, and track it as you go.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
       { label: "Open app (sign-in)", url: "https://finance-app-wluh-eight.vercel.app" },
@@ -90,7 +88,7 @@ export const projects: Project[] = [
     summary: "Rent and metered water billing, built for one client's rental property.",
     detail: "The owner, staff and tenants each get their own portal.",
     description:
-      "A management system I custom-built for a client who owns a small rental property. It's for that property only, not open to the public. Rent is billed on each tenant's own rent day; water is billed for every unit at once, from sub-meter readings and the water district's bill. Tenants pay in cash or by transfer and report it, staff confirm it, and reminders go out by email and in the app. Still in progress, and the code stays private.",
+      "Custom-built for a client's small rental property. It handles rent, water bills, payments and reminders. Still in progress, and the code is private.",
     stack: [
       "Next.js",
       "NestJS",

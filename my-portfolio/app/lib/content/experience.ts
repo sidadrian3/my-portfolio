@@ -32,10 +32,8 @@ const orangeAndBronze: TimelineEntry = {
   line: "A workshop-based internship. Our mentor gave us a codebase and challenged us to spot the code smells, then refactor it into a cleaner design that follows good coding principles.",
 };
 
-// Newest first, for About's timeline
+// Newest first
 export const experience = [samahan, orangeAndBronze];
-
-export const homeExperience = experience;
 
 export const education: TimelineEntry[] = [
   {

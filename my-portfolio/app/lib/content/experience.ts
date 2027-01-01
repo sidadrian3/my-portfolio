@@ -5,7 +5,6 @@ export type TimelineEntry = {
   end?: string;
   line: string;
   summary?: string;
-  status?: "On hold";
   current?: boolean;
 };
 
@@ -13,15 +12,6 @@ export function yearsLabel({ start, end, current }: TimelineEntry): string {
   if (end) return `${start}–${end}`;
   return current ? `${start}–now` : start;
 }
-
-const bansag: TimelineEntry = {
-  org: "BANSAG",
-  role: "Full-stack developer",
-  start: "2026",
-  line: "A startup a few of us from school started, to build systems for our community.",
-  summary: "A few of us from school started it to build systems for our community.",
-  status: "On hold",
-};
 
 const samahan: TimelineEntry = {
   org: "SAMAHAN Systems and Development",
@@ -42,11 +32,8 @@ const orangeAndBronze: TimelineEntry = {
   line: "A workshop-based internship. Our mentor gave us a codebase and challenged us to spot the code smells, then refactor it into a cleaner design that follows good coding principles.",
 };
 
-// Newest first, for About's timeline
-export const experience = [bansag, samahan, orangeAndBronze];
-
-// Home opens on the role with the most to show
-export const homeExperience = [samahan, bansag, orangeAndBronze];
+// Newest first
+export const experience = [samahan, orangeAndBronze];
 
 export const education: TimelineEntry[] = [
   {

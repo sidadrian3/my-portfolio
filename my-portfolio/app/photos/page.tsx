@@ -24,7 +24,7 @@ export default function Photos() {
               sizes="(min-width: 640px) 33vw, 50vw"
               className="aspect-square w-full rounded-[4px] object-cover"
             />
-            <figcaption className="mt-2 text-sm text-faint">{photo.caption}</figcaption>
+            <figcaption className="mt-2 text-pretty text-sm text-faint">{photo.caption}</figcaption>
           </figure>
         ))}
       </div>

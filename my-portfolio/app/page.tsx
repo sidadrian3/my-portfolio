@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { socialLinks } from "./config";
-import { homeExperience } from "./lib/content/experience";
+import { experience } from "./lib/content/experience";
 import { projects } from "./lib/content/projects";
 import { Hero } from "./components/Hero";
 import { Section, SECTION_LINK } from "./components/Section";
@@ -33,7 +33,7 @@ export default function Page() {
           </Link>
         }
       >
-        <ExperienceRows entries={homeExperience} />
+        <ExperienceRows entries={experience} />
       </Section>
 
       <ShippingHintProvider>

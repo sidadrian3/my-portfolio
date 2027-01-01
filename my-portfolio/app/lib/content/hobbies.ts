@@ -3,7 +3,7 @@ export type Hobby = { title: string; line: string };
 export const hobbies: Hobby[] = [
   {
     title: "Gym & running",
-    line: "The only reason I can justify the chicken and steak.",
+    line: "The only reason I can justify the chicken and steak. Running makes me feel free, and it challenges my mental endurance too.",
   },
   {
     title: "Games",
@@ -11,10 +11,6 @@ export const hobbies: Hobby[] = [
   },
   {
     title: "Music",
-    line: "Random, depends on the mood. Always settles on Daniel Caesar.",
-  },
-  {
-    title: "Food",
-    line: "Chicken or steak. That's the whole menu.",
+    line: "My liked songs, always on shuffle.",
   },
 ];

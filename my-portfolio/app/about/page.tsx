@@ -51,7 +51,6 @@ function TimelineRail({ entries }: { entries: TimelineEntry[] }) {
               <div className="tl-text pb-7 group-last:pb-0 transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                 <p className="text-[15px] font-medium text-ink">
                   {entry.org}
-                  {entry.status && <span className="font-normal text-faint"> · {entry.status}</span>}
                 </p>
                 <p className="text-[15px] text-mute transition-colors duration-200 group-hover:text-ink/85">
                   {entry.role}
@@ -102,11 +101,11 @@ export default function About() {
       </Section>
       <Section label="Off the clock">
         <RevealOnce threshold={0}>
-          <div className="reveal-rise grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <div className="reveal-rise grid gap-6 sm:grid-cols-3">
             {hobbies.map((hobby) => (
               <div key={hobby.title}>
                 <h3 className="text-[15px] font-medium text-ink">{hobby.title}</h3>
-                <p className="mt-1 text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
+                <p className="mt-1 text-pretty text-[14px] leading-[1.45] text-mute">{hobby.line}</p>
               </div>
             ))}
           </div>

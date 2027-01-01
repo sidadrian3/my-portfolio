@@ -40,7 +40,7 @@ export const projects: Project[] = [
       "A household finance app. Plan the month's bills, budgets and savings, see what's left that's safe to spend, then track your spending against the plan. Family members can share one household, and you can install it on your phone like an app.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
-      { label: "Open app (sign-in)", url: "https://finance-app-wluh-eight.vercel.app" },
+      { label: "Open app (sign-in)", url: "https://bloomfinance.vercel.app" },
     ],
     screens: [
       {

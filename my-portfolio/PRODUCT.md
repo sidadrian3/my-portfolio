@@ -43,7 +43,6 @@ Undecided or missing:
 - The public site address. The one in `app/config.ts` is dead.
 - The résumé PDF. Its button stays hidden until the file exists.
 - Brokenshire's end year. Only its start year shows.
-- Photo captions. All 13 are placeholders.
 - Whether the SAMAHAN team agrees to having its pull requests linked.
 
 ## Brand Commitments
@@ -55,9 +54,9 @@ Undecided or missing:
 ## Evidence on Hand
 
 - **Projects:** `app/lib/content/projects.ts`, with a gallery of BLOOM and Apartment System screens in `public/projects/`, all using demo data.
-- **Experience:** BANSAG (on hold), SAMAHAN Systems and Development, and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
+- **Experience:** SAMAHAN Systems and Development and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
 - **Activity:** live GitHub contribution counts.
-- **Photos:** the home page portrait in `public/hero/` (dark and light versions) and 13 photos in `public/photos/`.
+- **Photos:** the home page portrait in `public/hero/` (dark and light versions) and 17 photos in `public/photos/`.
 
 There are no testimonials, user numbers, outcome metrics, case studies or press. Do not invent them.
 

@@ -33,9 +33,11 @@ export const projects: Project[] = [
     year: 2026,
     status: "beta",
     summary: "Know what's safe to spend, after every bill and goal.",
-    detail: "Ask its AI advisor, powered by Claude, about your spending.",
-    note: "Planned for my family first. Expect bugs.",
-    description: "Plan the month, see what's safe to spend, and track it as you go.",
+    detail:
+      "Its AI advisor, powered by Claude, answers questions about your spending using your own data.",
+    note: "Planned for me and my family first, maybe for everyone someday. Expect bugs.",
+    description:
+      "A household finance app. Plan the month's bills, budgets and savings, see what's left that's safe to spend, then track your spending against the plan. Family members can share one household, and you can install it on your phone like an app.",
     stack: ["Next.js", "Supabase", "Drizzle", "TanStack Query", "Claude"],
     links: [
       { label: "Open app (sign-in)", url: "https://finance-app-wluh-eight.vercel.app" },
@@ -88,7 +90,7 @@ export const projects: Project[] = [
     summary: "Rent and metered water billing, built for one client's rental property.",
     detail: "The owner, staff and tenants each get their own portal.",
     description:
-      "Custom-built for a client's small rental property. It handles rent, water bills, payments and reminders. Still in progress, and the code is private.",
+      "A management system I custom-built for a client who owns a small rental property. It bills rent and water, keeps track of payments, and sends reminders by email and in the app. Tenants can see their bills and report a payment, then staff confirm it. Still in progress, and the code is private.",
     stack: [
       "Next.js",
       "NestJS",

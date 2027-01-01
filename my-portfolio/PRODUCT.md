@@ -55,7 +55,7 @@ Undecided or missing:
 ## Evidence on Hand
 
 - **Projects:** `app/lib/content/projects.ts`, with a gallery of BLOOM and Apartment System screens in `public/projects/`, all using demo data.
-- **Experience:** BANSAG (on hold), SAMAHAN Systems and Development, and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
+- **Experience:** SAMAHAN Systems and Development and an Orange & Bronze internship, in `app/lib/content/experience.ts`.
 - **Activity:** live GitHub contribution counts.
 - **Photos:** the home page portrait in `public/hero/` (dark and light versions) and 13 photos in `public/photos/`.
 

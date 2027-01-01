@@ -17,12 +17,6 @@ export function ExperienceRows({ entries }: { entries: TimelineEntry[] }) {
             </p>
             <p className="col-span-2 text-mute sm:col-span-1 sm:col-start-2">
               {entry.org}
-              {entry.status && (
-                <span className="text-faint">
-                  {"\u00a0· "}
-                  <span className="whitespace-nowrap">{entry.status}</span>
-                </span>
-              )}
             </p>
             {entry.summary && (
               <p className="col-span-2 mt-1 text-pretty text-mute sm:col-span-1 sm:col-start-2">
